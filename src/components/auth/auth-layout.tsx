@@ -63,7 +63,8 @@ export default function AuthLayout({
   return (
     <main className="grid h-dvh w-full grid-cols-1 overflow-hidden bg-white p-0 lg:grid-cols-[42.3%_57.7%] lg:gap-0 lg:p-[14px]">
       {/* Form section */}
-      <section className="flex h-full min-h-0 flex-col overflow-y-auto px-6 py-6 sm:px-8 lg:overflow-hidden lg:px-9 lg:py-2">
+      <section className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-y-contain px-4 pt-8 pb-5 sm:px-8 sm:pt-10 lg:overflow-hidden lg:px-9 lg:py-2">
+        {/* Header */}
         <header className="flex shrink-0 items-center justify-between gap-3">
           <Link href="/" aria-label="Vendbaze home">
             <Image
@@ -90,16 +91,31 @@ export default function AuthLayout({
           </div>
         </header>
 
-        <div className="flex min-h-0 flex-1 items-center justify-center py-6 lg:py-3">
-          <div className="w-full max-w-[326px]">{children}</div>
+        {/* Authentication form container */}
+        <div className="flex w-full flex-1 flex-col justify-start py-8 lg:min-h-0 lg:items-center lg:justify-center lg:py-3">
+          <div className="w-full max-w-[420px] rounded-xl border border-[#E5E5E5] bg-white p-5 sm:p-7 lg:max-w-[326px] lg:rounded-none lg:border-0 lg:p-0">
+            {children}
+          </div>
         </div>
 
+        {/* Footer */}
         <footer className="flex shrink-0 flex-col items-center justify-between gap-2 pb-1 text-[11px] text-[#666666] sm:flex-row">
           <p>2026 Vendbaze. All rights reserved.</p>
 
           <div className="flex items-center gap-2.5">
-            <span>Terms of Service</span>
-            <span>Privacy</span>
+            <Link
+              href="/terms-of-service"
+              className="transition hover:text-[#F75221]"
+            >
+              Terms of Service
+            </Link>
+
+            <Link
+              href="/privacy-policy"
+              className="transition hover:text-[#F75221]"
+            >
+              Privacy
+            </Link>
           </div>
         </footer>
       </section>
@@ -129,29 +145,6 @@ export default function AuthLayout({
           </div>
         </div>
       </aside>
-
-      {/* Mobile hero */}
-      <div className="relative mx-4 mb-4 h-[224px] shrink-0 overflow-hidden rounded-xl bg-[#29231e] lg:hidden">
-        <Image
-          src="/hero1.webp"
-          alt="A business owner in his clothing store"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/80" />
-
-        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-          <h2 className="text-base font-bold leading-tight">
-            {page.headline}
-          </h2>
-
-          <p className="mt-2 text-[11px] leading-relaxed text-white/75">
-            {page.description}
-          </p>
-        </div>
-      </div>
     </main>
   );
 }

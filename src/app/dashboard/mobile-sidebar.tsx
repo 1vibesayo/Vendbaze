@@ -43,7 +43,8 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "My Store", href: "/dashboard/stores", icon: Store },
   { name: "Products", href: "/dashboard/products", icon: Package },
-  { name: "Orders", icon: ShoppingBag },
+  { name: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
+  { name: "Logistics", href: "/dashboard/logistics", icon: Truck },
   { name: "Analytics", icon: ChartNoAxesCombined },
   { name: "My VendTag", icon: Tag },
 ];

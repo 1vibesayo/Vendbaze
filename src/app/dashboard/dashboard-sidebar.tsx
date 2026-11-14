@@ -48,7 +48,8 @@ const navigation: NavigationItem[] = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "My Store", href: "/dashboard/stores", icon: Store },
   { name: "Products", href: "/dashboard/products", icon: Package },
-  { name: "Orders", icon: ShoppingBag },
+  { name: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
+  { name: "Logistics", href: "/dashboard/logistics", icon: Truck },
   { name: "Analytics", icon: ChartNoAxesCombined },
   { name: "My VendTag", icon: Tag },
   {
@@ -244,7 +245,7 @@ export default function DashboardSidebar({
             </div>
           </nav>
 
-          {/* Store switcher in normal mode, store logo only in settings mode */}
+          {/* Store switcher */}
           <div className="shrink-0 border-t border-[#eeeeee]">
             {isSettingsMode ? (
               <div className="flex h-[68px] items-center justify-center">
@@ -331,7 +332,7 @@ export default function DashboardSidebar({
         </aside>
       </div>
 
-      {/* Dashboard content shifts smoothly with the sidebar */}
+      {/* Dashboard content */}
       <div
         className={`min-h-dvh transition-[padding-left] duration-300 ease-in-out ${
           isSettingsMode ? "lg:pl-[284px]" : "lg:pl-[223px]"

@@ -1207,53 +1207,53 @@ export default function ProductsTable({
       </div>
 
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2 overflow-x-auto rounded-xl border border-[#E6E6E6] bg-white px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.14)]">
-          <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#333333]">
-            {selectedIds.length} Selected
-          </span>
+        <div className="fixed bottom-6 left-1/2 z-40 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center justify-between gap-0 rounded-xl border border-[#333333] bg-[#1F1F1F] p-1 shadow-[0_8px_35px_rgba(0,0,0,0.3)] sm:gap-3 sm:pl-4 sm:pr-1">
+  <span className="shrink-0 whitespace-nowrap px-2 text-[12px] font-semibold text-white sm:px-0 sm:text-[13px]">
+    {selectedIds.length}
+  </span>
 
-          <div className="mx-1 h-6 w-px shrink-0 bg-[#eeeeee]" />
+  <div className="h-5 w-px shrink-0 bg-[#444444]" />
 
-          <button
-            type="button"
-            onClick={handleExportSelected}
-            disabled={isPending}
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[#dedede] px-3 text-[13px] font-medium text-[#444444] transition hover:bg-[#f8f8f8] disabled:opacity-50"
-          >
-            <Download size={15} />
-            Export
-          </button>
+  <button
+    type="button"
+    onClick={handleExportSelected}
+    disabled={isPending}
+    className="inline-flex h-8 shrink items-center justify-center gap-1 rounded-lg px-2 text-[12px] font-medium text-[#D1D1D1] transition hover:bg-[#333333] disabled:opacity-50 sm:shrink-0 sm:gap-2 sm:px-3"
+  >
+    <Download size={14} />
+    Export
+  </button>
 
-          <button
-            type="button"
-            onClick={openBulkEdit}
-            disabled={isPending}
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[#dedede] px-3 text-[13px] font-medium text-[#444444] transition hover:bg-[#f8f8f8] disabled:opacity-50"
-          >
-            <Pencil size={14} />
-            Edit Info
-          </button>
+  <button
+    type="button"
+    onClick={openBulkEdit}
+    disabled={isPending}
+    className="inline-flex h-8 shrink items-center justify-center gap-1 rounded-lg px-2 text-[12px] font-medium text-[#D1D1D1] transition hover:bg-[#333333] disabled:opacity-50 sm:shrink-0 sm:gap-2 sm:px-3"
+  >
+    <Pencil size={14} />
+    Edit Info
+  </button>
 
-          <button
-            type="button"
-            onClick={handleBulkDelete}
-            disabled={isPending}
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[#dedede] px-3 text-[13px] font-medium text-[#444444] transition hover:border-[#F2CACA] hover:bg-[#FFF4F4] hover:text-[#B42318] disabled:opacity-50"
-          >
-            <Trash2 size={15} />
-            Delete
-          </button>
+  <button
+    type="button"
+    onClick={handleBulkDelete}
+    disabled={isPending}
+    className="inline-flex h-8 shrink items-center justify-center gap-1 rounded-lg px-2 text-[12px] font-medium text-[#D1D1D1] transition hover:bg-[#333333] disabled:opacity-50 sm:shrink-0 sm:gap-2 sm:px-3"
+  >
+    <Trash2 size={14} />
+    Delete
+  </button>
 
-          <button
-            type="button"
-            onClick={clearSelection}
-            disabled={isPending}
-            aria-label="Clear selection"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#777777] transition hover:bg-[#f5f5f5]"
-          >
-            <X size={17} />
-          </button>
-        </div>
+  <button
+    type="button"
+    onClick={clearSelection}
+    disabled={isPending}
+    aria-label="Clear selection"
+    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#A3A3A3] transition hover:bg-[#333333] hover:text-white disabled:opacity-50"
+  >
+    <X size={15} />
+  </button>
+</div>
       )}
 
       {editOpen && (
