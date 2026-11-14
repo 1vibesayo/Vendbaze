@@ -6,14 +6,12 @@ import { revalidatePath } from "next/cache";
 
 export type OrderStatus =
   | "pending"
-  | "confirmed"
   | "processing"
   | "completed"
   | "cancelled";
 
 const ORDER_STATUSES: OrderStatus[] = [
   "pending",
-  "confirmed",
   "processing",
   "completed",
   "cancelled",

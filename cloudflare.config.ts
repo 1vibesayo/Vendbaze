@@ -10,22 +10,29 @@ export default defineConfig({
     compatibilityDate: "2026-11-11",
     compatibilityFlags: ["nodejs_compat"],
     previewUrls: true,
+
     observability: {
       enabled: true,
     },
+
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
+
     env: {
       ASSETS: bindings.assets(),
+
       NEXT_PUBLIC_SUPABASE_URL: bindings.text(
         process.env.NEXT_PUBLIC_SUPABASE_URL!
       ),
+
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: bindings.text(
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
       ),
+
+      SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
     },
   }),
 });

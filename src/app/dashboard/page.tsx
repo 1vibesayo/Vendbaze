@@ -74,7 +74,7 @@ async function DashboardContent() {
     <div className="space-y-8">
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-[11px] font-medium text-[#999]">
+          <p className="text-[13px] font-medium text-[#999]">
             YOUR BUSINESS WORKSPACE
           </p>
 
@@ -89,7 +89,7 @@ async function DashboardContent() {
 
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#e8e8e8] bg-white px-3 py-2">
           <span className="h-2 w-2 rounded-full bg-[#24a36b]" />
-          <span className="text-[10px] font-medium text-[#666]">
+          <span className="text-[13px] font-medium text-[#666]">
             Account active
           </span>
         </div>
@@ -101,7 +101,7 @@ async function DashboardContent() {
         <div className="relative max-w-[560px]">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5">
             <Sparkles size={13} className="text-[#ff956f]" />
-            <span className="text-[10px] font-medium text-white/80">
+            <span className="text-[13px] font-medium text-white/80">
               LET&apos;S GET YOU STARTED
             </span>
           </div>
@@ -116,7 +116,7 @@ async function DashboardContent() {
             sell.
           </p>
 
-          <div className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-[11px] font-semibold text-white/80">
+          <div className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-[13px] font-semibold text-white/80">
             <Store size={15} />
             Store creation is coming next
           </div>
@@ -129,12 +129,12 @@ async function DashboardContent() {
             <h2 className="text-[16px] font-bold tracking-tight text-[#222]">
               Getting started
             </h2>
-            <p className="mt-1 text-[11px] text-[#999]">
+            <p className="mt-1 text-[13px] text-[#999]">
               A few steps to get your online business up and running.
             </p>
           </div>
 
-          <span className="text-[10px] font-medium text-[#999]">
+          <span className="text-[13px] font-medium text-[#999]">
             0 of 4 completed
           </span>
         </div>
@@ -165,7 +165,7 @@ async function DashboardContent() {
                     )}
                   </div>
 
-                  <p className="mt-1.5 text-[10px] leading-5 text-[#999]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#999]">
                     {step.description}
                   </p>
 
@@ -185,7 +185,7 @@ async function DashboardContent() {
           <h2 className="text-[16px] font-bold tracking-tight text-[#222]">
             Your workspace
           </h2>
-          <p className="mt-1 text-[11px] text-[#999]">
+          <p className="mt-1 text-[13px] text-[#999]">
             Your business management tools will be available here.
           </p>
         </div>
@@ -229,7 +229,7 @@ async function DashboardContent() {
                   {item.title}
                 </h3>
 
-                <p className="mt-1 text-[10px] leading-5 text-[#999]">
+                <p className="mt-1 text-[13px] leading-5 text-[#999]">
                   {item.description}
                 </p>
               </div>
