@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 :root {
@@ -49,4 +48,442 @@ a {
 ::selection {
   background: #f7522130;
   color: #171717;
+}
+
+/* ========================================
+   VENDBAZE FULL-SCREEN HERO
+======================================== */
+
+.vb-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background-image: url("/hero-image.png");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  font-family: inherit;
+}
+
+.vb-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.58) 0%,
+      rgba(0, 0, 0, 0.63) 55%,
+      rgba(0, 0, 0, 0.76) 100%
+    ),
+    rgba(0, 0, 0, 0.18);
+}
+
+/*
+  Scale the navigation and hero copy together by 20%.
+  The 125% width compensates for the 0.8 scale so the
+  scaled wrapper still spans the full viewport width.
+*/
+.vb-hero-scaled {
+  position: relative;
+  z-index: 1;
+  width: 125%;
+  margin-left: -12.5%;
+  transform: scale(0.8);
+  transform-origin: top center;
+}
+
+/* Navigation */
+
+.vb-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  min-height: 100px;
+  padding: 22px 6.25%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: white;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.vb-brand svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.vb-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-left: 30px;
+}
+
+.vb-nav-links a,
+.vb-login-link {
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.vb-nav-links a:hover,
+.vb-login-link:hover {
+  opacity: 0.75;
+}
+
+.vb-product-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vb-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid white;
+  border-bottom: 1.5px solid white;
+  transform: rotate(45deg) translateY(-3px);
+}
+
+.vb-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.vb-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  background: #ff4b1f;
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vb-button:hover {
+  background: #e94118;
+  transform: translateY(-2px);
+}
+
+.vb-button-nav {
+  min-height: 48px;
+  padding: 0 22px;
+}
+
+.vb-login-link {
+  font-size: 15px;
+}
+
+/* Hero content */
+
+.vb-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(220px, 38vh, 340px) 6.25% 80px;
+}
+
+.vb-rating {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 29px;
+}
+
+.vb-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.vb-avatar {
+  display: block;
+  width: 43px;
+  height: 44px;
+  margin-left: -7px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+}
+
+.vb-avatar:first-child {
+  margin-left: 0;
+}
+
+.vb-avatar-one {
+  background: linear-gradient(145deg, #e8c3a7, #73564c);
+}
+
+.vb-avatar-two {
+  background: linear-gradient(145deg, #d5c8a5, #4d5140);
+}
+
+.vb-avatar-three {
+  background: linear-gradient(145deg, #d8b9a0, #57443a);
+}
+
+.vb-avatar-four {
+  background: linear-gradient(145deg, #a88b73, #292b25);
+}
+
+.vb-rating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vb-rating-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vb-stars {
+  color: #ffbd35;
+  font-size: 24px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.vb-rating-score {
+  font-size: 15px;
+}
+
+.vb-review-count {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.vb-hero-content h1 {
+  max-width: 1100px;
+  font-size: clamp(48px, 5.15vw, 88px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -3.5px;
+  margin-bottom: 27px;
+  color: white;
+}
+
+.vb-hero-content p {
+  max-width: 900px;
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.vb-button-nav,
+.vb-hero-button {
+  cursor: pointer;
+}
+
+.vb-hero-button {
+  min-height: 52px;
+  padding: 0 23px;
+  border-radius: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .vb-navbar {
+    padding-inline: 5%;
+  }
+
+  .vb-nav-links {
+    gap: 20px;
+    margin-left: 15px;
+  }
+
+  .vb-nav-links a {
+    font-size: 13px;
+  }
+
+  .vb-brand {
+    font-size: 23px;
+  }
+
+  .vb-brand svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .vb-nav-actions {
+    gap: 15px;
+  }
+
+  .vb-login-link {
+    font-size: 14px;
+  }
+
+  .vb-button-nav {
+    min-height: 44px;
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+
+  .vb-hero-content {
+    padding-inline: 5%;
+  }
+
+  .vb-hero-content h1 {
+    font-size: clamp(52px, 6vw, 70px);
+    letter-spacing: -2.5px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .vb-hero {
+    min-height: 100svh;
+    background-position: 56% center;
+  }
+
+  .vb-hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.58) 0%,
+        rgba(0, 0, 0, 0.57) 45%,
+        rgba(0, 0, 0, 0.8) 100%
+      );
+  }
+
+  .vb-hero-scaled {
+    min-height: 125svh;
+  }
+
+  .vb-navbar {
+    min-height: 78px;
+    padding: 17px 6%;
+  }
+
+  .vb-brand {
+    font-size: 23px;
+    gap: 6px;
+  }
+
+  .vb-brand svg {
+    width: 33px;
+    height: 33px;
+  }
+
+  .vb-nav-links,
+  .vb-login-link {
+    display: none;
+  }
+
+  .vb-nav-actions {
+    gap: 0;
+  }
+
+  .vb-button-nav {
+    min-height: 43px;
+    padding: 0 15px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  .vb-hero-content {
+    min-height: 125svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 125px 6% 65px;
+  }
+
+  .vb-rating {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .vb-avatar {
+    width: 35px;
+    height: 36px;
+    border-radius: 10px;
+    margin-left: -8px;
+  }
+
+  .vb-stars {
+    font-size: 19px;
+  }
+
+  .vb-rating-score {
+    font-size: 14px;
+  }
+
+  .vb-review-count {
+    font-size: 12px;
+  }
+
+  .vb-hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(43px, 10vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+
+  .vb-hero-content p {
+    max-width: 500px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .vb-desktop-break {
+    display: none;
+  }
+
+  .vb-hero-button {
+    min-height: 49px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    align-self: flex-start;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+  .vb-brand {
+    font-size: 20px;
+  }
+
+  .vb-button-nav {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+
+  .vb-hero-content h1 {
+    font-size: 41px;
+  }
 }

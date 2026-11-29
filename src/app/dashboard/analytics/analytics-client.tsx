@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -183,7 +183,7 @@ function formatCustomDateLabel(start: string, end: string) {
     year: "numeric",
   });
 
-  return `${startLabel} â€“ ${endLabel}`;
+  return `${startLabel} – ${endLabel}`;
 }
 
 function normalizeCountry(value: string) {
@@ -374,7 +374,7 @@ function TrafficChart({
                 {formatDate(activePoint.date, { year: "numeric" })}
               </span>
 
-              <span className="mx-2">Â·</span>
+              <span className="mx-2">·</span>
 
               <span>
                 {formatNumber(activePoint.visitors)} visitors
@@ -382,7 +382,7 @@ function TrafficChart({
 
               {compareEnabled && (
                 <span className="ml-2">
-                  Â· Previous: {formatNumber(activePoint.previousVisitors)}
+                  · Previous: {formatNumber(activePoint.previousVisitors)}
                 </span>
               )}
             </>
@@ -1216,7 +1216,7 @@ export default function AnalyticsClient({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-[#F3F3F3] px-3 py-3">
+                <div className="rounded-lg bg-[#f7f7f7] px-3 py-3">
                   <div className="flex min-h-[29px] items-center justify-between gap-2">
                     <p className="text-[23px] font-semibold tracking-[-0.03em] text-[#222222] tabular-nums">
                       {loading ? (

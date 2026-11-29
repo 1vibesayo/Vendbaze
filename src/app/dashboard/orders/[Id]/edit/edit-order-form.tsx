@@ -3,9 +3,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
-  ArrowLeft,
   Check,
   ChevronDown,
   LoaderCircle,
@@ -109,9 +107,11 @@ function getUnitPrice(product: Product, variant?: Variant) {
   if (variant) return variant.sale_price ?? variant.price;
 
   const now = Date.now();
+
   const starts = product.sale_start_date
     ? new Date(product.sale_start_date).getTime()
     : null;
+
   const ends = product.sale_end_date
     ? new Date(product.sale_end_date).getTime()
     : null;
@@ -136,7 +136,10 @@ function Dropdown({
   placeholder?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const selected = options.find((option) => option.value === value);
+
+  const selected = options.find(
+    (option) => option.value === value
+  );
 
   return (
     <div className="relative">
@@ -144,15 +147,20 @@ function Dropdown({
         type="button"
         onClick={() => setOpen((current) => !current)}
         className={`flex h-9 w-full items-center justify-between rounded-lg border bg-white px-4 text-left text-[13px] outline-none transition ${
-          open ? "border-[#F75221]" : "border-[#E7E5E4] hover:border-[#CFCAC5]"
+          open
+            ? "border-[#F75221]"
+            : "border-[#E7E5E4] hover:border-[#CFCAC5]"
         }`}
       >
         <span className={selected ? "text-[#292524]" : "text-[#A8A29E]"}>
           {selected?.label || placeholder}
         </span>
+
         <ChevronDown
           size={15}
-          className={`text-[#78716C] transition ${open ? "rotate-180" : ""}`}
+          className={`text-[#78716C] transition ${
+            open ? "rotate-180" : ""
+          }`}
         />
       </button>
 
@@ -164,6 +172,7 @@ function Dropdown({
             className="fixed inset-0 z-10 cursor-default"
             onClick={() => setOpen(false)}
           />
+
           <div className="absolute left-0 right-0 top-[calc(100%+5px)] z-20 max-h-56 overflow-y-auto rounded-lg border border-[#E7E5E4] bg-white p-1 shadow-[0_8px_24px_rgba(0,0,0,0.10)]">
             {options.map((option) => (
               <button
@@ -180,6 +189,7 @@ function Dropdown({
                 }`}
               >
                 {option.label}
+
                 {value === option.value && (
                   <Check size={14} className="text-[#F75221]" />
                 )}
@@ -198,32 +208,50 @@ export default function EditOrderForm({
   currency,
 }: Props) {
   const router = useRouter();
+
   const [isPending, startTransition] = useTransition();
 
   const [search, setSearch] = useState("");
   const [showProductResults, setShowProductResults] = useState(false);
+
   const [items, setItems] = useState<CartItem[]>(order.items);
 
-  const [customerName, setCustomerName] = useState(order.customer_name || "");
-  const [customerEmail, setCustomerEmail] = useState(order.customer_email || "");
-  const [customerPhone, setCustomerPhone] = useState(order.customer_phone || "");
+  const [customerName, setCustomerName] = useState(
+    order.customer_name || ""
+  );
+
+  const [customerEmail, setCustomerEmail] = useState(
+    order.customer_email || ""
+  );
+
+  const [customerPhone, setCustomerPhone] = useState(
+    order.customer_phone || ""
+  );
 
   const [deliveryMethod, setDeliveryMethod] = useState(
     order.delivery_method || ""
   );
+
   const [deliveryAddress, setDeliveryAddress] = useState(
     order.delivery_address || ""
   );
-  const [deliveryCity, setDeliveryCity] = useState(order.delivery_city || "");
+
+  const [deliveryCity, setDeliveryCity] = useState(
+    order.delivery_city || ""
+  );
+
   const [deliveryState, setDeliveryState] = useState(
     order.delivery_state || ""
   );
+
   const [deliveryPostalCode, setDeliveryPostalCode] = useState(
     order.delivery_postal_code || ""
   );
+
   const [deliveryCountry, setDeliveryCountry] = useState(
     order.delivery_country || "Nigeria"
   );
+
   const [deliveryFee, setDeliveryFee] = useState(
     String(order.delivery_fee || 0)
   );
@@ -231,15 +259,19 @@ export default function EditOrderForm({
   const [discount, setDiscount] = useState(
     String(order.discount_amount || 0)
   );
+
   const [paymentStatus, setPaymentStatus] = useState(
     order.payment_status === "paid" ? "paid" : "pending"
   );
+
   const [paymentMethod, setPaymentMethod] = useState(
     order.payment_method || ""
   );
+
   const [customerNote, setCustomerNote] = useState(
     order.customer_note || ""
   );
+
   const [merchantNote, setMerchantNote] = useState(
     order.merchant_note || ""
   );
@@ -266,9 +298,12 @@ export default function EditOrderForm({
           (entry) => entry.id === item.product_id
         );
 
-        const variant = product && item.variant_id
-          ? product.variants.find((entry) => entry.id === item.variant_id)
-          : undefined;
+        const variant =
+          product && item.variant_id
+            ? product.variants.find(
+                (entry) => entry.id === item.variant_id
+              )
+            : undefined;
 
         const unitPrice = product
           ? getUnitPrice(product, variant)
@@ -285,10 +320,30 @@ export default function EditOrderForm({
     [items, products]
   );
 
-  const subtotal = cart.reduce((sum, item) => sum + item.lineTotal, 0);
+  // Check whether at least one physical product exists in the cart.
+  // Digital-only orders do not require delivery information.
+  const hasPhysicalProducts = cart.some(
+    (item) =>
+      item.product &&
+      item.product.product_type !== "digital"
+  );
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.lineTotal,
+    0
+  );
+
   const fee = Math.max(0, Number(deliveryFee) || 0);
-  const discountValue = Math.max(0, Number(discount) || 0);
-  const total = Math.max(0, subtotal + fee - discountValue);
+
+  const discountValue = Math.max(
+    0,
+    Number(discount) || 0
+  );
+
+  const total = Math.max(
+    0,
+    subtotal + (hasPhysicalProducts ? fee : 0) - discountValue
+  );
 
   function addProduct(product: Product) {
     setError("");
@@ -328,7 +383,9 @@ export default function EditOrderForm({
 
     setItems((current) =>
       current.map((item, itemIndex) =>
-        itemIndex === index ? { ...item, quantity } : item
+        itemIndex === index
+          ? { ...item, quantity }
+          : item
       )
     );
   }
@@ -337,17 +394,24 @@ export default function EditOrderForm({
     setItems((current) =>
       current.map((item, itemIndex) =>
         itemIndex === index
-          ? { ...item, variant_id: variantId || null }
+          ? {
+              ...item,
+              variant_id: variantId || null,
+            }
           : item
       )
     );
   }
 
   function removeItem(index: number) {
-    setItems((current) => current.filter((_, itemIndex) => itemIndex !== index));
+    setItems((current) =>
+      current.filter((_, itemIndex) => itemIndex !== index)
+    );
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
     setError("");
 
@@ -361,19 +425,27 @@ export default function EditOrderForm({
       return;
     }
 
-    const missingProduct = cart.find((item) => !item.product);
+    const missingProduct = cart.find(
+      (item) => !item.product
+    );
 
     if (missingProduct) {
-      setError("One or more products in this order are no longer available.");
+      setError(
+        "One or more products in this order are no longer available."
+      );
       return;
     }
 
     const missingVariant = cart.find(
-      (item) => item.product!.variants.length > 0 && !item.variant_id
+      (item) =>
+        item.product!.variants.length > 0 &&
+        !item.variant_id
     );
 
     if (missingVariant) {
-      setError(`Choose a variant for ${missingVariant.product!.name}.`);
+      setError(
+        `Choose a variant for ${missingVariant.product!.name}.`
+      );
       return;
     }
 
@@ -385,46 +457,61 @@ export default function EditOrderForm({
     );
 
     if (invalidQuantity) {
-      setError(`Check the order quantity for ${invalidQuantity.product!.name}.`);
+      setError(
+        `Check the order quantity for ${invalidQuantity.product!.name}.`
+      );
       return;
     }
 
-    if (discountValue > subtotal + fee) {
+    if (discountValue > subtotal + (hasPhysicalProducts ? fee : 0)) {
       setError("Discount cannot exceed the order amount.");
       return;
     }
 
     startTransition(async () => {
-      const result = await updateManualOrder(order.id, {
-        items: items.map((item) => ({
-          product_id: item.product_id,
-          variant_id: item.variant_id,
-          quantity: item.quantity,
-        })),
-        customer_name: customerName,
-        customer_email: customerEmail,
-        customer_phone: customerPhone,
-        delivery_method: deliveryMethod,
-        delivery_address: deliveryAddress,
-        delivery_city: deliveryCity,
-        delivery_state: deliveryState,
-        delivery_postal_code: deliveryPostalCode,
-        delivery_country: deliveryCountry,
-        delivery_fee: fee,
-        discount_amount: discountValue,
-        payment_status: paymentStatus as "pending" | "paid",
-        payment_method: paymentMethod,
-        customer_note: customerNote,
-        merchant_note: merchantNote,
-      });
+      try {
+        const result = await updateManualOrder(order.id, {
+          items: items.map((item) => ({
+            product_id: item.product_id,
+            variant_id: item.variant_id,
+            quantity: item.quantity,
+          })),
 
-      if (!result.success) {
-        setError(result.error || "Unable to update this order.");
-        return;
+          customer_name: customerName.trim(),
+          customer_email: customerEmail.trim(),
+          customer_phone: customerPhone.trim(),
+
+          // Do not retain delivery information for digital-only orders.
+          delivery_method: hasPhysicalProducts ? deliveryMethod : "",
+          delivery_address: hasPhysicalProducts ? deliveryAddress.trim() : "",
+          delivery_city: hasPhysicalProducts ? deliveryCity.trim() : "",
+          delivery_state: hasPhysicalProducts ? deliveryState.trim() : "",
+          delivery_postal_code: hasPhysicalProducts
+            ? deliveryPostalCode.trim()
+            : "",
+          delivery_country: hasPhysicalProducts
+            ? deliveryCountry.trim()
+            : "",
+          delivery_fee: hasPhysicalProducts ? fee : 0,
+
+          discount_amount: discountValue,
+          payment_status: paymentStatus as "pending" | "paid",
+          payment_method: paymentMethod,
+          customer_note: customerNote,
+          merchant_note: merchantNote,
+        });
+
+        if (!result.success) {
+          setError(result.error || "Unable to update this order.");
+          return;
+        }
+
+        router.push("/dashboard/orders");
+        router.refresh();
+      } catch (submitError) {
+        console.error("Order update error:", submitError);
+        setError("Something went wrong. Please try again.");
       }
-
-      router.push("/dashboard/orders");
-      router.refresh();
     });
   }
 
@@ -450,7 +537,6 @@ export default function EditOrderForm({
     <div className="mx-auto w-full max-w-[1100px] pb-12">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-         
           <h1 className="text-[22px] font-bold tracking-[-0.6px] text-[#292524]">
             Edit order #{order.order_number}
           </h1>
@@ -478,6 +564,7 @@ export default function EditOrderForm({
                   <h2 className="text-[14px] font-bold text-[#292524]">
                     Products
                   </h2>
+
                   <p className="mt-1 text-[12px] text-[#78716C]">
                     Change products, variants and quantities.
                   </p>
@@ -493,6 +580,7 @@ export default function EditOrderForm({
                   size={15}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A8A29E]"
                 />
+
                 <input
                   value={search}
                   onChange={(event) => {
@@ -512,6 +600,7 @@ export default function EditOrderForm({
                       className="fixed inset-0 z-10 cursor-default"
                       onClick={() => setShowProductResults(false)}
                     />
+
                     <div className="absolute left-0 right-0 top-[calc(100%+5px)] z-20 max-h-64 overflow-y-auto rounded-xl border border-[#E7E5E4] bg-white p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.10)]">
                       {availableProducts.length ? (
                         availableProducts.map((product) => (
@@ -531,13 +620,22 @@ export default function EditOrderForm({
                               <p className="truncate text-[13px] font-semibold text-[#292524]">
                                 {product.name}
                               </p>
+
                               <p className="mt-0.5 text-[11px] text-[#78716C]">
-                                {product.sku ? `SKU: ${product.sku} · ` : ""}
-                                {formatMoney(getUnitPrice(product), currency)}
+                                {product.sku
+                                  ? `SKU: ${product.sku} · `
+                                  : ""}
+                                {formatMoney(
+                                  getUnitPrice(product),
+                                  currency
+                                )}
                               </p>
                             </div>
 
-                            <Plus size={16} className="text-[#F75221]" />
+                            <Plus
+                              size={16}
+                              className="text-[#F75221]"
+                            />
                           </button>
                         ))
                       ) : (
@@ -570,16 +668,26 @@ export default function EditOrderForm({
                           {formatMoney(item.unitPrice, currency)} each
                         </p>
 
+                        {item.product?.product_type === "digital" && (
+                          <p className="mt-1 text-[11px] text-[#78716C]">
+                            Digital product
+                          </p>
+                        )}
+
                         {item.product?.variants.length ? (
                           <div className="mt-2 max-w-[240px]">
                             <Dropdown
                               value={item.variant_id || ""}
                               placeholder="Choose variant"
-                              options={item.product.variants.map((variant) => ({
-                                label: variant.name,
-                                value: variant.id,
-                              }))}
-                              onChange={(value) => updateVariant(index, value)}
+                              options={item.product.variants.map(
+                                (variant) => ({
+                                  label: variant.name,
+                                  value: variant.id,
+                                })
+                              )}
+                              onChange={(value) =>
+                                updateVariant(index, value)
+                              }
                             />
                           </div>
                         ) : null}
@@ -591,7 +699,10 @@ export default function EditOrderForm({
                           min={1}
                           value={item.quantity}
                           onChange={(event) =>
-                            updateQuantity(index, Number(event.target.value))
+                            updateQuantity(
+                              index,
+                              Number(event.target.value)
+                            )
                           }
                           className="h-9 w-16 rounded-lg border border-[#E7E5E4] text-center text-[12px] font-semibold outline-none focus:border-[#F75221]"
                         />
@@ -617,6 +728,7 @@ export default function EditOrderForm({
                   <p className="text-[13px] font-semibold text-[#57534E]">
                     No products added
                   </p>
+
                   <p className="mt-1 text-[12px] text-[#A8A29E]">
                     Search above to add products to this order.
                   </p>
@@ -638,10 +750,13 @@ export default function EditOrderForm({
                   <label className={labelClass}>
                     Customer name <span className="text-[#F75221]">*</span>
                   </label>
+
                   <input
                     required
                     value={customerName}
-                    onChange={(event) => setCustomerName(event.target.value)}
+                    onChange={(event) =>
+                      setCustomerName(event.target.value)
+                    }
                     className={inputClass}
                     placeholder="Enter customer name"
                   />
@@ -649,10 +764,13 @@ export default function EditOrderForm({
 
                 <div>
                   <label className={labelClass}>Email address</label>
+
                   <input
                     type="email"
                     value={customerEmail}
-                    onChange={(event) => setCustomerEmail(event.target.value)}
+                    onChange={(event) =>
+                      setCustomerEmail(event.target.value)
+                    }
                     className={inputClass}
                     placeholder="customer@example.com"
                   />
@@ -660,9 +778,12 @@ export default function EditOrderForm({
 
                 <div>
                   <label className={labelClass}>Phone number</label>
+
                   <input
                     value={customerPhone}
-                    onChange={(event) => setCustomerPhone(event.target.value)}
+                    onChange={(event) =>
+                      setCustomerPhone(event.target.value)
+                    }
                     className={inputClass}
                     placeholder="+234 800 000 0000"
                   />
@@ -670,106 +791,126 @@ export default function EditOrderForm({
               </div>
             </section>
 
-            <section className={panelClass}>
-              <h2 className="text-[14px] font-bold text-[#292524]">
-                Delivery details
-              </h2>
+            {hasPhysicalProducts && (
+              <section className={panelClass}>
+                <h2 className="text-[14px] font-bold text-[#292524]">
+                  Delivery details
+                </h2>
 
-              <p className="mb-4 mt-1 text-[12px] text-[#78716C]">
-                Update the delivery method and destination.
-              </p>
+                <p className="mb-4 mt-1 text-[12px] text-[#78716C]">
+                  Update the delivery method and destination.
+                </p>
 
-              <div className="space-y-4">
-                <div>
-                  <label className={labelClass}>Delivery method</label>
-                  <Dropdown
-                    value={deliveryMethod}
-                    options={deliveryOptions}
-                    placeholder="Select delivery method"
-                    onChange={setDeliveryMethod}
-                  />
-                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className={labelClass}>
+                      Delivery method
+                    </label>
 
-                {deliveryMethod !== "pickup" && (
-                  <>
-                    <div>
-                      <label className={labelClass}>Delivery address</label>
-                      <input
-                        value={deliveryAddress}
-                        onChange={(event) =>
-                          setDeliveryAddress(event.target.value)
-                        }
-                        className={inputClass}
-                        placeholder="Street address, house number, etc."
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className={labelClass}>City</label>
-                        <input
-                          value={deliveryCity}
-                          onChange={(event) => setDeliveryCity(event.target.value)}
-                          className={inputClass}
-                          placeholder="City"
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>State</label>
-                        <input
-                          value={deliveryState}
-                          onChange={(event) => setDeliveryState(event.target.value)}
-                          className={inputClass}
-                          placeholder="State"
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>Postal code</label>
-                        <input
-                          value={deliveryPostalCode}
-                          onChange={(event) =>
-                            setDeliveryPostalCode(event.target.value)
-                          }
-                          className={inputClass}
-                          placeholder="Postal code"
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>Country</label>
-                        <input
-                          value={deliveryCountry}
-                          onChange={(event) =>
-                            setDeliveryCountry(event.target.value)
-                          }
-                          className={inputClass}
-                          placeholder="Country"
-                        />
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                <div>
-                  <label className={labelClass}>Delivery fee</label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-[#78716C]">
-                      {currency}
-                    </span>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={deliveryFee}
-                      onChange={(event) => setDeliveryFee(event.target.value)}
-                      className={`${inputClass} pl-14`}
+                    <Dropdown
+                      value={deliveryMethod}
+                      options={deliveryOptions}
+                      placeholder="Select delivery method"
+                      onChange={setDeliveryMethod}
                     />
                   </div>
+
+                  {deliveryMethod !== "pickup" && (
+                    <>
+                      <div>
+                        <label className={labelClass}>
+                          Delivery address
+                        </label>
+
+                        <input
+                          value={deliveryAddress}
+                          onChange={(event) =>
+                            setDeliveryAddress(event.target.value)
+                          }
+                          className={inputClass}
+                          placeholder="Street address, house number, etc."
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className={labelClass}>City</label>
+
+                          <input
+                            value={deliveryCity}
+                            onChange={(event) =>
+                              setDeliveryCity(event.target.value)
+                            }
+                            className={inputClass}
+                            placeholder="City"
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>State</label>
+
+                          <input
+                            value={deliveryState}
+                            onChange={(event) =>
+                              setDeliveryState(event.target.value)
+                            }
+                            className={inputClass}
+                            placeholder="State"
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>Postal code</label>
+
+                          <input
+                            value={deliveryPostalCode}
+                            onChange={(event) =>
+                              setDeliveryPostalCode(event.target.value)
+                            }
+                            className={inputClass}
+                            placeholder="Postal code"
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>Country</label>
+
+                          <input
+                            value={deliveryCountry}
+                            onChange={(event) =>
+                              setDeliveryCountry(event.target.value)
+                            }
+                            className={inputClass}
+                            placeholder="Country"
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div>
+                    <label className={labelClass}>Delivery fee</label>
+
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-[#78716C]">
+                        {currency}
+                      </span>
+
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={deliveryFee}
+                        onChange={(event) =>
+                          setDeliveryFee(event.target.value)
+                        }
+                        className={`${inputClass} pl-14`}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             <section className={panelClass}>
               <h2 className="text-[14px] font-bold text-[#292524]">
@@ -783,6 +924,7 @@ export default function EditOrderForm({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>Payment status</label>
+
                   <Dropdown
                     value={paymentStatus}
                     options={paymentOptions}
@@ -792,6 +934,7 @@ export default function EditOrderForm({
 
                 <div>
                   <label className={labelClass}>Payment method</label>
+
                   <Dropdown
                     value={paymentMethod}
                     options={paymentMethodOptions}
@@ -802,10 +945,13 @@ export default function EditOrderForm({
 
                 <div className="sm:col-span-2">
                   <label className={labelClass}>Customer note</label>
+
                   <textarea
                     rows={3}
                     value={customerNote}
-                    onChange={(event) => setCustomerNote(event.target.value)}
+                    onChange={(event) =>
+                      setCustomerNote(event.target.value)
+                    }
                     placeholder="Instructions or notes from the customer"
                     className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[13px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
                   />
@@ -813,10 +959,13 @@ export default function EditOrderForm({
 
                 <div className="sm:col-span-2">
                   <label className={labelClass}>Internal note</label>
+
                   <textarea
                     rows={3}
                     value={merchantNote}
-                    onChange={(event) => setMerchantNote(event.target.value)}
+                    onChange={(event) =>
+                      setMerchantNote(event.target.value)
+                    }
                     placeholder="Notes visible only to your store"
                     className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[13px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
                   />
@@ -834,30 +983,38 @@ export default function EditOrderForm({
               <div className="mt-5 space-y-3 text-[13px]">
                 <div className="flex items-center justify-between text-[#78716C]">
                   <span>Subtotal ({items.length} lines)</span>
+
                   <span className="font-medium text-[#44403C]">
                     {formatMoney(subtotal, currency)}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[#78716C]">
-                  <span>Delivery fee</span>
-                  <span className="font-medium text-[#44403C]">
-                    {formatMoney(fee, currency)}
-                  </span>
-                </div>
+                {hasPhysicalProducts && (
+                  <div className="flex items-center justify-between text-[#78716C]">
+                    <span>Delivery fee</span>
+
+                    <span className="font-medium text-[#44403C]">
+                      {formatMoney(fee, currency)}
+                    </span>
+                  </div>
+                )}
 
                 <div>
                   <label className={labelClass}>Discount</label>
+
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-[#78716C]">
                       {currency}
                     </span>
+
                     <input
                       type="number"
                       min="0"
                       step="0.01"
                       value={discount}
-                      onChange={(event) => setDiscount(event.target.value)}
+                      onChange={(event) =>
+                        setDiscount(event.target.value)
+                      }
                       className={`${inputClass} pl-14`}
                     />
                   </div>
@@ -868,6 +1025,7 @@ export default function EditOrderForm({
                     <span className="text-[13px] font-bold text-[#292524]">
                       Total
                     </span>
+
                     <span className="text-[18px] font-bold tracking-[-0.4px] text-[#292524]">
                       {formatMoney(total, currency)}
                     </span>
@@ -882,9 +1040,15 @@ export default function EditOrderForm({
               </h3>
 
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-[12px] text-[#78716C]">Amount paid</span>
+                <span className="text-[12px] text-[#78716C]">
+                  Amount paid
+                </span>
+
                 <span className="text-[13px] font-semibold text-[#292524]">
-                  {formatMoney(paymentStatus === "paid" ? total : 0, currency)}
+                  {formatMoney(
+                    paymentStatus === "paid" ? total : 0,
+                    currency
+                  )}
                 </span>
               </div>
 
@@ -892,6 +1056,7 @@ export default function EditOrderForm({
                 <span className="text-[12px] text-[#78716C]">
                   Payment status
                 </span>
+
                 <span
                   className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                     paymentStatus === "paid"

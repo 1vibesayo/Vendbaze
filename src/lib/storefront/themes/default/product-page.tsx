@@ -1,321 +1,542 @@
 
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type {
   StorefrontProductPageProps,
   StorefrontVariant,
 } from "../../types";
+import { addStorefrontCartItem } from "../../cart";
+import StorefrontCartButton from "./storefront-cart-button";
 
-function formatPrice(amount: number | string, currency: string) {
-  const value = Number(amount);
+function toNumber(value: unknown, fallback = 0): number {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : fallback;
+  }
 
-  if (!Number.isFinite(value)) return "";
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
+  return fallback;
+}
+
+function formatPrice(amount: unknown, currency: string) {
+  const numericAmount = toNumber(amount);
 
   try {
     return new Intl.NumberFormat("en-NG", {
       style: "currency",
-      currency,
+      currency: currency || "NGN",
       maximumFractionDigits: 2,
-    }).format(value);
+    }).format(numericAmount);
   } catch {
-    return `${currency} ${value.toLocaleString("en-NG")}`;
+    return `${currency || "NGN"} ${numericAmount.toLocaleString("en-NG")}`;
   }
 }
 
 function getSalePrice(
-  price: number | string,
-  salePrice: number | string | null,
-  startDate: string | null,
-  endDate: string | null
-) {
-  if (salePrice === null) return null;
+  price: unknown,
+  salePrice: unknown,
+  saleStartDate?: string | null,
+  saleEndDate?: string | null,
+): number | null {
+  const numericPrice = toNumber(price);
+  const numericSalePrice = toNumber(salePrice, -1);
 
-  const now = Date.now();
-  const start = startDate ? new Date(startDate).getTime() : null;
-  const end = endDate ? new Date(endDate).getTime() : null;
+  if (numericSalePrice <= 0 || numericSalePrice >= numericPrice) {
+    return null;
+  }
 
-  if (start !== null && now < start) return null;
-  if (end !== null && now > end) return null;
+  const now = new Date();
 
-  return Number(salePrice) < Number(price) ? salePrice : null;
+  if (saleStartDate && new Date(saleStartDate) > now) return null;
+  if (saleEndDate && new Date(saleEndDate) < now) return null;
+
+  return numericSalePrice;
 }
 
-export default function DefaultProductPage({
+export default function ProductPage({
   data,
   product,
 }: StorefrontProductPageProps) {
-  const { store } = data;
-
-  const images = product.image_urls?.filter(Boolean) ?? [];
+  const { store, categories } = data;
+  const variants = product.variants ?? [];
+  const images = product.image_urls ?? [];
 
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedVariantId, setSelectedVariantId] = useState(
-    product.variants[0]?.id ?? ""
+  const [selectedVariantId, setSelectedVariantId] = useState<string>(
+    variants[0]?.id ?? "",
   );
   const [quantity, setQuantity] = useState(
-    Math.max(1, product.minimum_order || 1)
+    Math.max(1, toNumber(product.minimum_order, 1)),
   );
+  const [added, setAdded] = useState(false);
 
   const selectedVariant = useMemo(
     () =>
-      product.variants.find(
-        (variant) => variant.id === selectedVariantId
-      ) ?? null,
-    [product.variants, selectedVariantId]
+      variants.find((variant) => variant.id === selectedVariantId) ?? null,
+    [variants, selectedVariantId],
   );
 
-  const basePrice = selectedVariant?.price ?? product.price;
-  const baseSalePrice =
-    selectedVariant?.sale_price ?? product.sale_price;
-
-  const salePrice = getSalePrice(
-    basePrice,
-    baseSalePrice,
-    product.sale_start_date,
-    product.sale_end_date
+  const basePrice = toNumber(
+    selectedVariant?.price ?? product.price,
   );
+
+  const salePrice = selectedVariant
+    ? getSalePrice(basePrice, selectedVariant.sale_price)
+    : getSalePrice(
+        basePrice,
+        product.sale_price,
+        product.sale_start_date,
+        product.sale_end_date,
+      );
 
   const currentPrice = salePrice ?? basePrice;
 
   const tracksInventory =
     selectedVariant?.track_inventory ?? product.track_inventory;
 
-  const stockQuantity =
-    selectedVariant?.stock_quantity ?? product.stock_quantity;
+  const stockQuantity = toNumber(
+    selectedVariant?.stock_quantity ?? product.stock_quantity,
+    0,
+  );
+
+  const hasBackorders = Boolean(product.allow_backorders);
 
   const isOutOfStock =
-    tracksInventory &&
-    stockQuantity !== null &&
-    stockQuantity <= 0 &&
-    !product.allow_backorders;
+    Boolean(tracksInventory) &&
+    !hasBackorders &&
+    stockQuantity <= 0;
+
+  const orderMaximumValue = toNumber(product.maximum_order);
+
+  const orderMaximum =
+    orderMaximumValue > 0 ? orderMaximumValue : null;
+
+  const stockMaximum =
+    tracksInventory && !hasBackorders
+      ? Math.max(0, stockQuantity)
+      : null;
 
   const maxQuantity =
-    product.maximum_order !== null
-      ? product.maximum_order
-      : tracksInventory &&
-          stockQuantity !== null &&
-          !product.allow_backorders
-        ? stockQuantity
-        : 99;
+    orderMaximum !== null && stockMaximum !== null
+      ? Math.min(orderMaximum, stockMaximum)
+      : orderMaximum ?? stockMaximum;
 
-  const canDecrease = quantity > Math.max(1, product.minimum_order || 1);
-  const canIncrease = quantity < maxQuantity;
+  const minimumOrder = Math.max(
+    1,
+    toNumber(product.minimum_order, 1),
+  );
+
+  const canDecrease = quantity > minimumOrder;
+
+  const canIncrease =
+    maxQuantity === null || quantity < maxQuantity;
+
+  const category = categories.find(
+    (item) => item.id === product.category_id,
+  );
+
+  const hasVariants = variants.length > 0;
+  const activeImage = images[selectedImage] ?? images[0] ?? null;
+
+  function handleVariantChange(variant: StorefrontVariant) {
+    setSelectedVariantId(variant.id);
+
+    const variantTracksInventory =
+      variant.track_inventory ?? product.track_inventory;
+
+    const variantStock = toNumber(
+      variant.stock_quantity ?? product.stock_quantity,
+    );
+
+    const variantStockMaximum =
+      variantTracksInventory && !hasBackorders
+        ? Math.max(0, variantStock)
+        : null;
+
+    const variantMaximum =
+      orderMaximum !== null && variantStockMaximum !== null
+        ? Math.min(orderMaximum, variantStockMaximum)
+        : orderMaximum ?? variantStockMaximum;
+
+    setQuantity(
+      variantMaximum !== null
+        ? Math.min(minimumOrder, variantMaximum)
+        : minimumOrder,
+    );
+
+    setAdded(false);
+  }
+
+  function handleAddToCart() {
+    if (
+      isOutOfStock ||
+      (maxQuantity !== null && maxQuantity < minimumOrder)
+    ) {
+      return;
+    }
+
+    const safeQuantity =
+      maxQuantity === null
+        ? quantity
+        : Math.min(quantity, maxQuantity);
+
+    addStorefrontCartItem(store.id, {
+      productId: product.id,
+      productSlug: product.slug,
+      productName: product.name,
+      productImage: activeImage,
+      variantId: selectedVariant?.id ?? null,
+      variantName: selectedVariant?.name ?? null,
+      sku: selectedVariant?.sku ?? product.sku ?? null,
+      price: currentPrice,
+      quantity: safeQuantity,
+      maxQuantity,
+    });
+
+    setAdded(true);
+
+    window.setTimeout(() => {
+      setAdded(false);
+    }, 2200);
+  }
 
   return (
-    <main className="min-h-screen bg-white text-[#222222]">
-      <header className="border-b border-[#EEEEEE]">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="/" className="flex min-w-0 items-center gap-3">
-            {store.logo_url ? (
-              <img
-                src={store.logo_url}
-                alt={`${store.name} logo`}
-                className="h-10 max-w-[160px] object-contain"
-              />
-            ) : (
-              <span className="truncate text-xl font-bold">
-                {store.name}
-              </span>
+    <main className="min-h-screen bg-white text-neutral-900">
+      <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <Link href="/" className="flex min-w-0 items-center gap-3">
+            {store.logo_url && (
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full">
+                <Image
+                  src={store.logo_url}
+                  alt={store.name}
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
+              </div>
             )}
-          </a>
 
-          <a
-            href="/"
-            className="text-sm font-medium text-[#555555] hover:text-[#F75221]"
-          >
-            Back to store
-          </a>
+            <span className="truncate text-base font-semibold tracking-tight">
+              {store.name}
+            </span>
+          </Link>
+
+          <div className="flex items-center gap-3 sm:gap-6">
+            <Link
+              href="/"
+              className="hidden text-sm text-neutral-600 transition hover:text-neutral-950 sm:block"
+            >
+              Back to store
+            </Link>
+
+            <StorefrontCartButton
+              storeId={store.id}
+              currency={store.currency}
+              products={data.products}
+            />
+          </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0">
-            <div className="aspect-square overflow-hidden rounded-xl bg-[#F5F5F5]">
-              {images.length > 0 ? (
-                <img
-                  src={images[selectedImage]}
+      <div className="mx-auto max-w-[1440px] px-5 pb-20 pt-6 sm:px-8 sm:pt-10 lg:px-12">
+        <nav className="mb-8 flex items-center gap-2 text-xs text-neutral-400">
+          <Link href="/" className="transition hover:text-neutral-900">
+            Home
+          </Link>
+
+          <span>/</span>
+
+          {category && (
+            <>
+              <span>{category.name}</span>
+              <span>/</span>
+            </>
+          )}
+
+          <span className="max-w-[220px] truncate text-neutral-700">
+            {product.name}
+          </span>
+        </nav>
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <section className="min-w-0">
+            <div className="relative aspect-[4/4.4] overflow-hidden rounded-2xl bg-neutral-100 sm:aspect-square">
+              {activeImage ? (
+                <Image
+                  src={activeImage}
                   alt={product.name}
-                  className="h-full w-full object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-sm text-[#999999]">
-                  No image available
+                <div className="flex h-full items-center justify-center text-sm text-neutral-400">
+                  No product image available
                 </div>
+              )}
+
+              {salePrice !== null && (
+                <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-900 shadow-sm">
+                  Sale
+                </span>
               )}
             </div>
 
             {images.length > 1 && (
-              <div className="mt-4 grid grid-cols-5 gap-3">
+              <div className="mt-4 grid grid-cols-5 gap-3 sm:grid-cols-6">
                 {images.map((image, index) => (
                   <button
                     key={`${image}-${index}`}
                     type="button"
                     onClick={() => setSelectedImage(index)}
                     aria-label={`View product image ${index + 1}`}
-                    aria-pressed={selectedImage === index}
-                    className={`aspect-square overflow-hidden rounded-lg border-2 ${
+                    className={`relative aspect-square overflow-hidden rounded-xl bg-neutral-100 ${
                       selectedImage === index
-                        ? "border-[#F75221]"
-                        : "border-transparent"
+                        ? "ring-2 ring-neutral-900 ring-offset-2"
+                        : "opacity-65 transition hover:opacity-100"
                     }`}
                   >
-                    <img
+                    <Image
                       src={image}
                       alt={`${product.name} image ${index + 1}`}
-                      className="h-full w-full object-cover"
+                      fill
+                      sizes="100px"
+                      className="object-cover"
                     />
                   </button>
                 ))}
               </div>
             )}
-          </div>
+          </section>
 
-          <div className="flex flex-col">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F75221]">
-              {product.product_type === "digital"
-                ? "Digital product"
-                : "Physical product"}
-            </p>
+          <section className="lg:sticky lg:top-[112px] lg:h-fit">
+            <div className="mb-5 flex items-center gap-2">
+              <span className="rounded-full bg-neutral-100 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-600">
+                {product.product_type === "digital"
+                  ? "Digital product"
+                  : "Physical product"}
+              </span>
 
-            <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              {product.name}
-            </h1>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              {salePrice !== null ? (
-                <>
-                  <span className="text-2xl font-bold">
-                    {formatPrice(salePrice, store.currency)}
-                  </span>
-                  <span className="text-lg text-[#999999] line-through">
-                    {formatPrice(basePrice, store.currency)}
-                  </span>
-                  <span className="rounded-full bg-[#FFF0EA] px-3 py-1 text-xs font-semibold text-[#F75221]">
-                    Sale
-                  </span>
-                </>
-              ) : (
-                <span className="text-2xl font-bold">
-                  {formatPrice(basePrice, store.currency)}
+              {category && (
+                <span className="text-xs text-neutral-400">
+                  {category.name}
                 </span>
               )}
             </div>
 
+            <h1 className="max-w-xl text-[30px] font-semibold leading-[1.15] tracking-tight text-neutral-950 sm:text-[38px]">
+              {product.name}
+            </h1>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <span className="text-xl font-semibold tracking-tight text-neutral-950">
+                {formatPrice(currentPrice, store.currency)}
+              </span>
+
+              {salePrice !== null && (
+                <>
+                  <span className="text-base text-neutral-400 line-through">
+                    {formatPrice(basePrice, store.currency)}
+                  </span>
+
+                  <span className="rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-600">
+                    {Math.round(
+                      ((basePrice - salePrice) / basePrice) * 100,
+                    )}
+                    % OFF
+                  </span>
+                </>
+              )}
+            </div>
+
             {product.description && (
-              <div className="mt-7 whitespace-pre-line text-sm leading-7 text-[#666666]">
+              <div className="mt-7 whitespace-pre-line text-sm leading-7 text-neutral-600">
                 {product.description}
               </div>
             )}
 
-            {product.variants.length > 0 && (
-              <div className="mt-8">
-                <label
-                  htmlFor="product-variant"
-                  className="mb-2 block text-sm font-semibold"
-                >
-                  Select option
-                </label>
+            <div className="my-8 h-px bg-neutral-100" />
 
-                <select
-                  id="product-variant"
-                  value={selectedVariantId}
-                  onChange={(event) => setSelectedVariantId(event.target.value)}
-                  className="h-12 w-full rounded-lg border border-[#DDDDDD] bg-white px-4 text-sm outline-none focus:border-[#F75221]"
-                >
-                  {product.variants.map((variant: StorefrontVariant) => (
-                    <option key={variant.id} value={variant.id}>
-                      {variant.name}
-                    </option>
-                  ))}
-                </select>
+            {hasVariants && (
+              <div className="mb-7">
+                <div className="mb-3 flex items-center justify-between">
+                  <label className="text-sm font-medium text-neutral-900">
+                    Choose an option
+                  </label>
+
+                  {selectedVariant && (
+                    <span className="text-xs text-neutral-500">
+                      {selectedVariant.name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {variants.map((variant) => {
+                    const isSelected =
+                      selectedVariantId === variant.id;
+
+                    const variantTracksInventory =
+                      variant.track_inventory ?? product.track_inventory;
+
+                    const variantStock = toNumber(
+                      variant.stock_quantity ?? product.stock_quantity,
+                    );
+
+                    const unavailable =
+                      Boolean(variantTracksInventory) &&
+                      !hasBackorders &&
+                      variantStock <= 0;
+
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        disabled={unavailable}
+                        onClick={() => handleVariantChange(variant)}
+                        className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-left text-xs transition ${
+                          isSelected
+                            ? "border-neutral-900 bg-neutral-900 text-white"
+                            : "border-neutral-200 text-neutral-700 hover:border-neutral-400"
+                        } disabled:cursor-not-allowed disabled:opacity-40`}
+                      >
+                        <span className="block font-medium">
+                          {variant.name}
+                        </span>
+
+                        {unavailable && (
+                          <span className="mt-1 block text-[10px]">
+                            Out of stock
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
 
-            <div className="mt-7">
-              <p className="mb-3 text-sm font-semibold">Quantity</p>
+            <div className="mb-7">
+              <label className="mb-3 block text-sm font-medium text-neutral-900">
+                Quantity
+              </label>
 
-              <div className="inline-flex h-12 items-center rounded-lg border border-[#DDDDDD]">
+              <div className="flex h-12 w-[148px] items-center justify-between rounded-full border border-neutral-200 px-2">
                 <button
                   type="button"
+                  onClick={() =>
+                    setQuantity((current) =>
+                      Math.max(minimumOrder, current - 1),
+                    )
+                  }
                   disabled={!canDecrease}
-                  onClick={() => setQuantity((value) => Math.max(
-                    Math.max(1, product.minimum_order || 1),
-                    value - 1
-                  ))}
-                  className="h-full w-12 text-lg disabled:cursor-not-allowed disabled:text-[#CCCCCC]"
                   aria-label="Decrease quantity"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-30"
                 >
                   −
                 </button>
 
-                <span className="w-12 text-center text-sm font-medium">
+                <span className="text-sm font-medium tabular-nums">
                   {quantity}
                 </span>
 
                 <button
                   type="button"
+                  onClick={() =>
+                    setQuantity((current) =>
+                      maxQuantity === null
+                        ? current + 1
+                        : Math.min(maxQuantity, current + 1),
+                    )
+                  }
                   disabled={!canIncrease}
-                  onClick={() => setQuantity((value) => Math.min(
-                    maxQuantity,
-                    value + 1
-                  ))}
-                  className="h-full w-12 text-lg disabled:cursor-not-allowed disabled:text-[#CCCCCC]"
                   aria-label="Increase quantity"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-30"
                 >
                   +
                 </button>
               </div>
+
+              {minimumOrder > 1 && (
+                <p className="mt-2 text-xs text-neutral-500">
+                  Minimum order: {minimumOrder}
+                </p>
+              )}
             </div>
 
-            {tracksInventory && stockQuantity !== null && (
+            {tracksInventory && !hasBackorders && (
               <p
-                className={`mt-4 text-xs font-medium ${
-                  isOutOfStock ? "text-red-600" : "text-[#777777]"
+                className={`mb-5 text-xs ${
+                  isOutOfStock ? "text-red-600" : "text-neutral-500"
                 }`}
               >
                 {isOutOfStock
                   ? "Out of stock"
-                  : stockQuantity <= 10
-                    ? `${stockQuantity} available`
-                    : "In stock"}
+                  : `${stockQuantity} available`}
               </p>
             )}
 
             <button
               type="button"
-              disabled={isOutOfStock}
-              className="mt-8 h-12 w-full rounded-lg bg-[#F75221] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#E84618] disabled:cursor-not-allowed disabled:bg-[#CCCCCC]"
+              onClick={handleAddToCart}
+              disabled={
+                isOutOfStock ||
+                (maxQuantity !== null && maxQuantity < minimumOrder)
+              }
+              className={`flex h-[54px] w-full items-center justify-center rounded-full px-6 text-sm font-semibold transition ${
+                added
+                  ? "bg-emerald-700 text-white"
+                  : "bg-neutral-900 text-white hover:bg-neutral-700"
+              } disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-400`}
             >
-              {isOutOfStock ? "Out of stock" : "Add to cart"}
+              {isOutOfStock
+                ? "Out of stock"
+                : added
+                  ? "Added to cart"
+                  : "Add to cart"}
             </button>
 
-            <div className="mt-8 border-t border-[#EEEEEE] pt-6">
-              {product.sku && (
-                <p className="text-xs text-[#777777]">
-                  SKU: {selectedVariant?.sku || product.sku}
-                </p>
-              )}
+            <p className="mt-3 text-center text-xs text-neutral-400">
+              Your item will be saved in your shopping cart.
+            </p>
 
-              {product.category_id && (
-                <p className="mt-2 text-xs text-[#777777]">
-                  Category:{" "}
-                  {data.categories.find(
-                    (category) => category.id === product.category_id
-                  )?.name ?? "Uncategorized"}
-                </p>
-              )}
+            <div className="mt-9 border-t border-neutral-100 pt-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-neutral-500">
+                {product.sku && (
+                  <span>
+                    SKU:{" "}
+                    <span className="text-neutral-800">
+                      {product.sku}
+                    </span>
+                  </span>
+                )}
+
+                {category && (
+                  <span>
+                    Category:{" "}
+                    <span className="text-neutral-800">
+                      {category.name}
+                    </span>
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
+          </section>
         </div>
       </div>
 
-      <footer className="border-t border-[#EEEEEE]">
-        <div className="mx-auto max-w-7xl px-5 py-8 text-center sm:px-8">
-          <p className="text-xs text-[#888888]">
-            © {new Date().getFullYear()} {store.name}. All rights reserved.
-          </p>
+      <footer className="border-t border-neutral-100">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 text-xs text-neutral-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <span>{store.name}</span>
+          <span>Powered by Vendbaze</span>
         </div>
       </footer>
     </main>

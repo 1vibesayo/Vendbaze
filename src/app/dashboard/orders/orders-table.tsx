@@ -253,7 +253,7 @@ function SummaryCard({
               </p>
             </div>
 
-            <div className="rounded-lg bg-[#F3F3F3] px-3 py-3">
+            <div className="rounded-lg bg-[#f7f7f7] px-3 py-3">
               <p className="text-[23px] font-semibold tracking-[-0.03em] text-[#222222] tabular-nums">
                 {value}
               </p>
@@ -695,6 +695,7 @@ function parseCsvLine(line: string) {
   return values;
 }
 
+
 function ImportOrdersModal({
   onClose,
 }: {
@@ -705,6 +706,9 @@ function ImportOrdersModal({
   const [preview, setPreview] = useState<string[][]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function handleFile(file?: File) {
     if (!file) return;
@@ -723,6 +727,7 @@ function ImportOrdersModal({
 
     try {
       const content = await file.text();
+
       const lines = content
         .replace(/^\uFEFF/, "")
         .split(/\r?\n/)
@@ -734,23 +739,31 @@ function ImportOrdersModal({
       }
 
       const parsedHeaders = parseCsvLine(lines[0]).map((header) =>
-        header.toLowerCase().replace(/[\s-]+/g, "_")
+        header
+          .trim()
+          .toLowerCase()
+          .replace(/[\s-]+/g, "_")
       );
-
-      if (!parsedHeaders.includes("order_number")) {
-        setError("Your CSV must include an order_number column.");
-        return;
-      }
 
       if (
         !parsedHeaders.includes("customer_name") &&
         !parsedHeaders.includes("customer_email")
       ) {
-        setError("Your CSV must include customer_name or customer_email.");
+        setError(
+          "Your CSV must include a customer_name or customer_email column."
+        );
         return;
       }
 
-      const rows = lines.slice(1).map(parseCsvLine);
+      const rows = lines
+        .slice(1)
+        .map(parseCsvLine)
+        .filter((row) => row.some((value) => value.trim()));
+
+      if (rows.length === 0) {
+        setError("No valid order records were found in this CSV.");
+        return;
+      }
 
       setHeaders(parsedHeaders);
       setPreview(rows.slice(0, 5));
@@ -761,6 +774,35 @@ function ImportOrdersModal({
     }
   }
 
+  function handleDragOver(event: React.DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(true);
+  }
+
+  function handleDragLeave(event: React.DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+      setIsDragging(false);
+    }
+  }
+
+  function handleDrop(event: React.DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+
+    const file = event.dataTransfer.files?.[0];
+
+    if (!file) return;
+
+    handleFile(file);
+  }
+
+  const orderNumberExists = headers.includes("order_number");
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
       <div className="w-full max-w-[600px] overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-2xl">
@@ -769,6 +811,7 @@ function ImportOrdersModal({
             <h2 className="text-[16px] font-semibold text-[#222222]">
               Import orders
             </h2>
+
             <p className="mt-1 text-[12px] text-[#888888]">
               Upload a CSV file containing your order records.
             </p>
@@ -784,13 +827,26 @@ function ImportOrdersModal({
         </div>
 
         <div className="space-y-4 p-5">
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#DCDCDC] bg-[#FCFCFC] px-5 py-8 text-center transition hover:border-[#F75221] hover:bg-[#FFF9F6]">
+          <div
+            onDragEnter={handleDragOver}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-5 py-9 text-center transition ${
+              isDragging
+                ? "border-[#F75221] bg-[#FFF0EB]"
+                : "border-[#DCDCDC] bg-[#FCFCFC] hover:border-[#F75221] hover:bg-[#FFF9F6]"
+            }`}
+          >
             <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF0EB] text-[#F75221]">
               <Upload size={19} />
             </span>
 
             <span className="text-[13px] font-semibold text-[#333333]">
-              Choose a CSV file
+              {isDragging
+                ? "Drop your CSV file here"
+                : "Drop your CSV file here or browse"}
             </span>
 
             <span className="mt-1 text-[12px] text-[#999999]">
@@ -798,27 +854,49 @@ function ImportOrdersModal({
             </span>
 
             <input
+              ref={fileInputRef}
               type="file"
               accept=".csv,text/csv"
               className="hidden"
-              onChange={(event) => handleFile(event.target.files?.[0])}
+              onChange={(event) => {
+                handleFile(event.target.files?.[0]);
+                event.target.value = "";
+              }}
             />
-          </label>
+          </div>
 
           {fileName && (
             <div className="flex items-center gap-3 rounded-lg border border-[#EEEEEE] p-3">
-              <FileSpreadsheet size={20} className="text-[#F75221]" />
+              <FileSpreadsheet
+                size={20}
+                className="shrink-0 text-[#F75221]"
+              />
 
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium text-[#333333]">
                   {fileName}
                 </p>
+
                 <p className="text-[12px] text-[#888888]">
                   {loading
                     ? "Reading file..."
                     : `${preview.length} preview rows`}
                 </p>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setFileName("");
+                  setHeaders([]);
+                  setPreview([]);
+                  setError("");
+                }}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#999999] hover:bg-[#F5F5F5] hover:text-[#333333]"
+                aria-label="Remove selected file"
+              >
+                <X size={15} />
+              </button>
             </div>
           )}
 
@@ -829,56 +907,67 @@ function ImportOrdersModal({
           )}
 
           {headers.length > 0 && (
-            <div className="overflow-hidden rounded-lg border border-[#EAEAEA]">
-              <div className="border-b border-[#EEEEEE] px-3 py-2.5">
-                <p className="text-[12px] font-semibold text-[#333333]">
-                  CSV preview
+            <>
+              <div className="rounded-lg bg-[#F5F5F5] px-3 py-2.5">
+                <p className="text-[12px] leading-5 text-[#666666]">
+                  {orderNumberExists
+                    ? "Order numbers found in your CSV will be preserved."
+                    : "No order number column found. Order numbers will be generated automatically when the orders are imported."}
                 </p>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[420px] text-left">
-                  <thead className="bg-[#FAFAFA]">
-                    <tr>
-                      {headers.slice(0, 4).map((header) => (
-                        <th
-                          key={header}
-                          className="px-3 py-2 text-[12px] font-medium text-[#777777]"
-                        >
-                          {humanize(header)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
+              <div className="overflow-hidden rounded-lg border border-[#EAEAEA]">
+                <div className="border-b border-[#EEEEEE] px-3 py-2.5">
+                  <p className="text-[12px] font-semibold text-[#333333]">
+                    CSV preview
+                  </p>
+                </div>
 
-                  <tbody>
-                    {preview.map((row, rowIndex) => (
-                      <tr
-                        key={rowIndex}
-                        className="border-t border-[#F0F0F0]"
-                      >
-                        {headers.slice(0, 4).map((header, columnIndex) => (
-                          <td
-                            key={`${rowIndex}-${header}`}
-                            className="max-w-[150px] truncate px-3 py-2 text-[12px] text-[#555555]"
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[420px] text-left">
+                    <thead className="bg-[#FAFAFA]">
+                      <tr>
+                        {headers.slice(0, 4).map((header, index) => (
+                          <th
+                            key={`${header}-${index}`}
+                            className="whitespace-nowrap px-3 py-2 text-[12px] font-medium text-[#777777]"
                           >
-                            {row[columnIndex] || "—"}
-                          </td>
+                            {humanize(header)}
+                          </th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
+                    </thead>
 
-          <div className="rounded-lg bg-[#FFF8F4] p-3">
-            <p className="text-[12px] leading-5 text-[#8A563E]">
-              The file is currently validated and previewed in your browser.
-              Saving imported orders requires the server-side import workflow.
-            </p>
-          </div>
+                    <tbody>
+                      {preview.map((row, rowIndex) => (
+                        <tr
+                          key={rowIndex}
+                          className="border-t border-[#F0F0F0]"
+                        >
+                          {headers.slice(0, 4).map((header, columnIndex) => (
+                            <td
+                              key={`${rowIndex}-${header}-${columnIndex}`}
+                              className="max-w-[150px] truncate px-3 py-2 text-[12px] text-[#555555]"
+                            >
+                              {row[columnIndex] || "—"}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {preview.length > 0 && (
+                  <div className="border-t border-[#EEEEEE] px-3 py-2">
+                    <p className="text-[11px] text-[#999999]">
+                      Showing {preview.length} of {preview.length} preview rows.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="flex justify-end gap-2 border-t border-[#EEEEEE] px-5 py-4">
@@ -894,6 +983,7 @@ function ImportOrdersModal({
     </div>
   );
 }
+
 
 /* -------------------------------------------------------
    MAIN ORDERS TABLE

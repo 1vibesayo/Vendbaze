@@ -30,6 +30,7 @@ export default function DashboardBreadcrumb() {
 
   const segments = pathname.split("/").filter(Boolean);
   const isDashboard = segments.length === 1;
+  const isMenuPage = segments.length === 2;
 
   const parentSegment = segments[1];
   const parentLabel = parentSegment
@@ -47,16 +48,12 @@ export default function DashboardBreadcrumb() {
 
   return (
     <>
-      {/* Mobile breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex h-[42px] items-center border-y border-[#eeeeee] lg:hidden"
-      >
-        {isDashboard ? (
-          <span className="text-[13px] font-semibold text-[#333333]">
-            Dashboard
-          </span>
-        ) : (
+      {/* Mobile breadcrumb: nested pages only */}
+      {!isDashboard && !isMenuPage && (
+        <nav
+          aria-label="Breadcrumb"
+          className="flex h-[42px] items-center border-y border-[#eeeeee] lg:hidden"
+        >
           <Link
             href={parentHref}
             className="flex items-center gap-1.5 text-[13px] font-medium text-[#555555] transition hover:text-[#f75221]"
@@ -64,8 +61,8 @@ export default function DashboardBreadcrumb() {
             <ArrowLeft size={16} strokeWidth={1.8} />
             {parentLabel}
           </Link>
-        )}
-      </nav>
+        </nav>
+      )}
 
       {/* Desktop breadcrumb */}
       <nav
@@ -79,19 +76,33 @@ export default function DashboardBreadcrumb() {
         ) : (
           <>
             <Link
-              href={parentHref}
-              className="text-[13px] font-bold text-[#333333] transition hover:text-[#f75221]"
+              href="/dashboard"
+              className="text-[13px] font-medium text-[#999999] transition hover:text-[#f75221]"
             >
-              {parentLabel}
+              Dashboard
             </Link>
 
-            {segments.length > 2 && (
+            <ChevronRight size={15} className="text-[#b5b5b5]" />
+
+            {segments.length > 2 ? (
               <>
+                <Link
+                  href={parentHref}
+                  className="text-[13px] font-bold text-[#333333] transition hover:text-[#f75221]"
+                >
+                  {parentLabel}
+                </Link>
+
                 <ChevronRight size={15} className="text-[#b5b5b5]" />
+
                 <span className="text-[13px] font-medium text-[#999999]">
                   {currentLabel}
                 </span>
               </>
+            ) : (
+              <span className="text-[13px] font-bold text-[#333333]">
+                {parentLabel}
+              </span>
             )}
           </>
         )}

@@ -241,8 +241,6 @@ export default function CreateOrderForm({
 
   const isEditing = Boolean(initialOrder?.id);
 
-  // Keep the initial server and browser render identical.
-  // Sale pricing is activated only after hydration.
   const [pricingNow, setPricingNow] = useState(0);
 
   useEffect(() => {
@@ -375,6 +373,11 @@ export default function CreateOrderForm({
     [items, products, pricingNow]
   );
 
+  // Delivery is required only when the cart contains a physical product.
+  const hasPhysicalProduct = cart.some(
+    (item) => item.product.product_type !== "digital"
+  );
+
   const subtotal = cart.reduce(
     (sum, item) => sum + item.lineTotal,
     0
@@ -502,13 +505,15 @@ export default function CreateOrderForm({
       customer_name: customerName.trim(),
       customer_email: customerEmail.trim(),
       customer_phone: customerPhone.trim(),
-      delivery_method: deliveryMethod,
-      delivery_address: deliveryAddress.trim(),
-      delivery_city: deliveryCity.trim(),
-      delivery_state: deliveryState.trim(),
-      delivery_postal_code: deliveryPostalCode.trim(),
-      delivery_country: deliveryCountry.trim(),
-      delivery_fee: fee,
+      delivery_method: hasPhysicalProduct ? deliveryMethod : "",
+      delivery_address: hasPhysicalProduct ? deliveryAddress.trim() : "",
+      delivery_city: hasPhysicalProduct ? deliveryCity.trim() : "",
+      delivery_state: hasPhysicalProduct ? deliveryState.trim() : "",
+      delivery_postal_code: hasPhysicalProduct
+        ? deliveryPostalCode.trim()
+        : "",
+      delivery_country: hasPhysicalProduct ? deliveryCountry.trim() : "",
+      delivery_fee: hasPhysicalProduct ? fee : 0,
       discount_amount: discountValue,
       payment_status: paymentStatus as "pending" | "paid",
       payment_method: paymentMethod,
@@ -898,122 +903,124 @@ export default function CreateOrderForm({
               </div>
             </section>
 
-            <section className={panelClass}>
-              <h2 className="text-[14px] font-bold text-[#292524]">
-                Delivery details
-              </h2>
+            {hasPhysicalProduct && (
+              <section className={panelClass}>
+                <h2 className="text-[14px] font-bold text-[#292524]">
+                  Delivery details
+                </h2>
 
-              <p className="mb-4 mt-1 text-[12px] text-[#78716C]">
-                Add the delivery method, destination and delivery fee.
-              </p>
+                <p className="mb-4 mt-1 text-[12px] text-[#78716C]">
+                  Add the delivery method, destination and delivery fee.
+                </p>
 
-              <div className="space-y-4">
-                <div>
-                  <label className={labelClass}>Delivery method</label>
+                <div className="space-y-4">
+                  <div>
+                    <label className={labelClass}>Delivery method</label>
 
-                  <Dropdown
-                    value={deliveryMethod}
-                    options={deliveryOptions}
-                    placeholder="Select delivery method"
-                    onChange={setDeliveryMethod}
-                  />
-                </div>
-
-                {deliveryMethod !== "pickup" && (
-                  <>
-                    <div>
-                      <label className={labelClass}>
-                        Delivery address
-                      </label>
-
-                      <input
-                        value={deliveryAddress}
-                        onChange={(event) =>
-                          setDeliveryAddress(event.target.value)
-                        }
-                        placeholder="Street address, house number, etc."
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div>
-                        <label className={labelClass}>City</label>
-
-                        <input
-                          value={deliveryCity}
-                          onChange={(event) =>
-                            setDeliveryCity(event.target.value)
-                          }
-                          placeholder="City"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>State</label>
-
-                        <input
-                          value={deliveryState}
-                          onChange={(event) =>
-                            setDeliveryState(event.target.value)
-                          }
-                          placeholder="State"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>Postal code</label>
-
-                        <input
-                          value={deliveryPostalCode}
-                          onChange={(event) =>
-                            setDeliveryPostalCode(event.target.value)
-                          }
-                          placeholder="Postal code"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>Country</label>
-
-                        <input
-                          value={deliveryCountry}
-                          onChange={(event) =>
-                            setDeliveryCountry(event.target.value)
-                          }
-                          placeholder="Country"
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                <div>
-                  <label className={labelClass}>Delivery fee</label>
-
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-[#78716C]">
-                      {currency}
-                    </span>
-
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={deliveryFee}
-                      onChange={(event) =>
-                        setDeliveryFee(event.target.value)
-                      }
-                      className={`${inputClass} pl-14`}
+                    <Dropdown
+                      value={deliveryMethod}
+                      options={deliveryOptions}
+                      placeholder="Select delivery method"
+                      onChange={setDeliveryMethod}
                     />
                   </div>
+
+                  {deliveryMethod !== "pickup" && (
+                    <>
+                      <div>
+                        <label className={labelClass}>
+                          Delivery address
+                        </label>
+
+                        <input
+                          value={deliveryAddress}
+                          onChange={(event) =>
+                            setDeliveryAddress(event.target.value)
+                          }
+                          placeholder="Street address, house number, etc."
+                          className={inputClass}
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className={labelClass}>City</label>
+
+                          <input
+                            value={deliveryCity}
+                            onChange={(event) =>
+                              setDeliveryCity(event.target.value)
+                            }
+                            placeholder="City"
+                            className={inputClass}
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>State</label>
+
+                          <input
+                            value={deliveryState}
+                            onChange={(event) =>
+                              setDeliveryState(event.target.value)
+                            }
+                            placeholder="State"
+                            className={inputClass}
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>Postal code</label>
+
+                          <input
+                            value={deliveryPostalCode}
+                            onChange={(event) =>
+                              setDeliveryPostalCode(event.target.value)
+                            }
+                            placeholder="Postal code"
+                            className={inputClass}
+                          />
+                        </div>
+
+                        <div>
+                          <label className={labelClass}>Country</label>
+
+                          <input
+                            value={deliveryCountry}
+                            onChange={(event) =>
+                              setDeliveryCountry(event.target.value)
+                            }
+                            placeholder="Country"
+                            className={inputClass}
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div>
+                    <label className={labelClass}>Delivery fee</label>
+
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-[#78716C]">
+                        {currency}
+                      </span>
+
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={deliveryFee}
+                        onChange={(event) =>
+                          setDeliveryFee(event.target.value)
+                        }
+                        className={`${inputClass} pl-14`}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             <section className={panelClass}>
               <h2 className="text-[14px] font-bold text-[#292524]">
@@ -1104,13 +1111,15 @@ export default function CreateOrderForm({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[#78716C]">
-                  <span>Delivery fee</span>
+                {hasPhysicalProduct && (
+                  <div className="flex items-center justify-between text-[#78716C]">
+                    <span>Delivery fee</span>
 
-                  <span className="font-medium text-[#44403C]">
-                    {formatMoney(fee, currency)}
-                  </span>
-                </div>
+                    <span className="font-medium text-[#44403C]">
+                      {formatMoney(fee, currency)}
+                    </span>
+                  </div>
+                )}
 
                 <div>
                   <label className={labelClass}>Discount</label>

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
@@ -13,7 +12,6 @@ import {
   CreditCard,
   Layers3,
   Mail,
-  Menu,
   MousePointer2,
   Package,
   ScanLine,
@@ -242,104 +240,6 @@ function PrimaryButton({
   );
 }
 
-function StorefrontMockup() {
-  return (
-    <div className="relative mx-auto w-full max-w-[900px]">
-      <div className="absolute -inset-5 rounded-[32px] bg-[#F75221]/[0.07] blur-2xl" />
-      <div className="relative overflow-hidden rounded-[15px] border border-[#E7E4E0] bg-white shadow-[0_35px_90px_rgba(42,31,23,0.13)]">
-        <div className="flex h-10 items-center gap-1.5 border-b border-[#EEECE9] bg-white px-4">
-          <span className="h-2 w-2 rounded-full bg-[#E7B1A0]" />
-          <span className="h-2 w-2 rounded-full bg-[#E8D49A]" />
-          <span className="h-2 w-2 rounded-full bg-[#B6D6BC]" />
-          <div className="mx-auto flex h-5 w-[42%] items-center justify-center rounded bg-[#F6F5F3] text-[8px] text-[#999]">
-            everydaystore.vendbaze.com
-          </div>
-        </div>
-        <div className="flex items-center justify-between border-b border-[#F0EEEB] px-5 py-4 sm:px-8">
-          <div className="flex items-center gap-2">
-            <div className="h-7 w-7 rounded-full bg-[#25231F]" />
-            <span className="text-[11px] font-bold tracking-tight text-[#25231F] sm:text-[13px]">
-              everyday.
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-[9px] text-[#666] sm:gap-7 sm:text-[10px]">
-            <span>Shop</span>
-            <span>Our story</span>
-            <span>Contact</span>
-            <ShoppingBag size={14} />
-          </div>
-        </div>
-        <div className="grid grid-cols-2">
-          <div className="flex flex-col justify-center bg-[#F1E9DF] px-5 py-8 sm:px-12 sm:py-14">
-            <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#927A67] sm:text-[10px]">
-              THE EVERYDAY EDIT
-            </p>
-            <h3 className="mt-3 text-[clamp(22px,4vw,48px)] font-semibold leading-[0.98] tracking-[-0.07em] text-[#2D2925]">
-              Good things.
-              <br />
-              Made for
-              <br />
-              every day.
-            </h3>
-            <p className="mt-3 max-w-[220px] text-[9px] leading-5 text-[#82766C] sm:mt-5 sm:text-[11px]">
-              Thoughtful essentials for the life you live.
-            </p>
-            <div className="mt-5 flex h-8 w-fit items-center gap-3 bg-[#29231E] px-4 text-[9px] font-semibold text-white sm:mt-7">
-              Explore collection <ArrowUpRight size={12} />
-            </div>
-          </div>
-          <div className="relative min-h-[205px] bg-[#D8C8B8] sm:min-h-[360px]">
-            <Image
-              src="/hero1.webp"
-              alt="Example Vendbaze merchant storefront"
-              fill
-              priority
-              sizes="(max-width: 640px) 50vw, 450px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-        <div className="px-5 py-5 sm:px-8 sm:py-7">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="text-[11px] font-bold text-[#292929] sm:text-[13px]">
-              Shop the collection
-            </p>
-            <span className="text-[9px] text-[#888]">View all products ↗</span>
-          </div>
-          <div className="grid grid-cols-3 gap-3 sm:gap-5">
-            {[
-              ["Everyday tote", "₦18,500", "bg-[#E8DED2]"],
-              ["The essential shirt", "₦24,000", "bg-[#E2E5DF]"],
-              ["Daily essentials", "₦12,500", "bg-[#E8E0E5]"],
-            ].map(([name, price, color]) => (
-              <div key={name}>
-                <div className={`aspect-[1.15] rounded-md ${color}`} />
-                <p className="mt-2 truncate text-[9px] font-semibold text-[#333] sm:text-[11px]">
-                  {name}
-                </p>
-                <p className="mt-1 text-[9px] text-[#777] sm:text-[10px]">
-                  {price}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="absolute -bottom-7 -right-2 hidden rounded-xl border border-[#ECE8E3] bg-white p-4 shadow-[0_15px_45px_rgba(0,0,0,0.10)] sm:block">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF6ED] text-[#269653]">
-            <Check size={18} />
-          </div>
-          <div>
-            <p className="text-[10px] font-bold text-[#242424]">Your store is live</p>
-            <p className="mt-1 text-[9px] text-[#888]">Ready for customers</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function DashboardMockup() {
   return (
     <div className="overflow-hidden rounded-[15px] border border-[#E9E6E2] bg-white shadow-[0_25px_70px_rgba(0,0,0,0.08)]">
@@ -422,26 +322,19 @@ function DashboardMockup() {
 
 export default function HomePage() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  const navItems = [
-    ["Platform", "#platform"],
-    ["How it works", "#how-it-works"],
-    ["VendTag", "#vendtag"],
-    ["Pricing", "#pricing"],
-    ["FAQs", "#faqs"],
-  ];
-
   return (
     <main className="overflow-hidden bg-[#FFFEFC] text-[#191817]">
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-[#EEECE8] bg-[#FFFEFC]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      
+      {/* New full-screen hero */}
+      <section className="vb-hero">
+        <div className="vb-hero-overlay" />
+        <div className="vb-hero-scaled">
+
+        {/* Navigation */}
+        <header className="vb-navbar">
           <Link href="/" aria-label="Vendbaze home">
             <Image
-              src="/vendbaze-logo.png"
+              src="/vendbaze-logo-white.svg"
               alt="Vendbaze"
               width={160}
               height={44}
@@ -450,104 +343,70 @@ export default function HomePage() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
-            {navItems.map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="text-[13px] font-medium text-[#5D5A56] transition hover:text-[#F75221]"
-              >
-                {label}
-              </a>
-            ))}
+
+          <nav className="vb-nav-links">
+            <a href="#platform" className="vb-product-link">
+              Product <span className="vb-chevron" />
+            </a>
+            <a href="#pricing">Pricing</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#vendtag">VendTag</a>
+            <a href="#faqs">FAQ</a>
           </nav>
 
-          <div className="hidden items-center gap-5 lg:flex">
-            <Link
-              href="/login"
-              className="text-[13px] font-semibold text-[#333] transition hover:text-[#F75221]"
-            >
+          <div className="vb-nav-actions">
+            <Link href="/login" className="vb-login-link">
               Log in
             </Link>
-            <PrimaryButton href="/sign-up">Start for free</PrimaryButton>
+            <Link href="/sign-up" className="vb-button vb-button-nav">
+              Start for Free
+            </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAE7E2] lg:hidden"
-          >
-            {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-        </div>
+          
+        </header>
 
-        {mobileMenuOpen && (
-          <div className="border-t border-[#EEECE8] bg-[#FFFEFC] px-5 py-5 lg:hidden">
-            <nav className="flex flex-col gap-5">
-              {navItems.map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  onClick={closeMobileMenu}
-                  className="text-[14px] font-medium text-[#444]"
-                >
-                  {label}
-                </a>
-              ))}
-              <div className="flex items-center gap-4 border-t border-[#EEECE8] pt-4">
-                <Link
-                  href="/login"
-                  onClick={closeMobileMenu}
-                  className="text-[13px] font-semibold"
-                >
-                  Log in
-                </Link>
-                <PrimaryButton href="/sign-up">Start for free</PrimaryButton>
-              </div>
-            </nav>
-          </div>
-        )}
-      </header>
-
-      {/* Hero */}
-      <section className="relative px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:px-12 lg:pt-28">
-        <div className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-[#F75221]/[0.055] blur-3xl" />
-        <div className="relative mx-auto max-w-[1320px]">
-          <div className="mx-auto max-w-[1040px] text-center">
-            <Eyebrow>Your business, ready for more</Eyebrow>
-            <h1 className="text-[clamp(43px,7.5vw,96px)] font-semibold leading-[0.94] tracking-[-0.078em] text-[#191817]">
-              Your next big thing
-              <br />
-              <span className="text-[#F75221]">starts with a store.</span>
-            </h1>
-            <p className="mx-auto mt-7 max-w-[590px] text-[14px] leading-7 text-[#6F6B66] sm:text-[16px] sm:leading-8">
-              Build your online store, bring your products together and make it
-              easier for customers to buy from you. Everything you need to
-              start, run and grow your business, in one place.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <PrimaryButton href="/sign-up" className="h-10 px-6">
-                Create your free store
-              </PrimaryButton>
-              <a
-                href="#platform"
-                className="inline-flex h-10 items-center gap-2 rounded-[7px] border border-[#E4E0DA] px-5 text-[13px] font-semibold text-[#333] transition hover:border-[#F75221] hover:text-[#F75221]"
-              >
-                Explore the platform <ArrowDownRight size={15} />
-              </a>
+        {/* Hero content */}
+        <div className="vb-hero-content">
+          <div className="vb-rating">
+            <div className="vb-avatars">
+              <span className="vb-avatar vb-avatar-one" />
+              <span className="vb-avatar vb-avatar-two" />
+              <span className="vb-avatar vb-avatar-three" />
+              <span className="vb-avatar vb-avatar-four" />
             </div>
-            <p className="mt-4 text-[11px] text-[#999]">
-              Free forever plan. No trial countdown.
-            </p>
+
+            <div className="vb-rating-info">
+              <div className="vb-rating-top">
+                <span className="vb-stars">★★★★★</span>
+                <span className="vb-rating-score">5.0</span>
+              </div>
+              <span className="vb-review-count">
+                from 200+ reviews
+              </span>
+            </div>
           </div>
 
-          <div className="mt-16 sm:mt-20">
-            <StorefrontMockup />
-          </div>
+          <h1>
+            Take your business
+            <br />
+            online, the easy way.
+          </h1>
+
+          <p>
+            Build a beautiful online store, showcase your products, and manage
+            your business
+            <br className="vb-desktop-break" />
+            with everything you need in one place.
+          </p>
+
+          <Link href="/sign-up" className="vb-button vb-hero-button">
+            Start for Free
+          </Link>
+        </div>
         </div>
       </section>
+
 
       {/* Value proposition strip */}
       <section className="border-y border-[#EEECE8] bg-white px-5 py-7 sm:px-8 lg:px-12">

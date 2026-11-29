@@ -1,3 +1,4 @@
+import { normalizeStorefrontConfig } from "./config";
 
 import { createClient } from "@supabase/supabase-js";
 import type {
@@ -37,7 +38,7 @@ export async function getStorefrontData(
   const { data: storeRow, error: storeError } = await supabase
     .from("stores")
     .select(
-      "id, name, slug, description, tagline, logo_url, currency, status, maintenance_mode"
+      "id, name, slug, description, tagline, logo_url, currency, status, maintenance_mode, facebook_url, instagram_url, x_url, snapchat_url, tiktok_url"
     )
     .eq("slug", slug)
     .eq("status", "published")
@@ -51,6 +52,16 @@ export async function getStorefrontData(
 
   if (!storeRow) return null;
 
+  const { data: designRow } = await supabase
+    .from("storefront_designs")
+    .select("published_config,published_theme_id")
+    .eq("store_id", storeRow.id)
+    .maybeSingle();
+
+  const publishedConfig = normalizeStorefrontConfig(designRow?.published_config);
+  const { data: publishedTheme } = designRow?.published_theme_id
+    ? await supabase.from("themes").select("slug").eq("id", designRow.published_theme_id).maybeSingle()
+    : { data: null };
   const store: StorefrontStore = {
     id: storeRow.id,
     name: storeRow.name,
@@ -59,7 +70,8 @@ export async function getStorefrontData(
     tagline: storeRow.tagline,
     logo_url: storeRow.logo_url,
     currency: storeRow.currency || "NGN",
-    themeId: "default",
+    themeId: publishedTheme?.slug === "editorial" ? "editorial" : "default",
+    socials: { facebook: storeRow.facebook_url ?? null, instagram: storeRow.instagram_url ?? null, x: storeRow.x_url ?? null, snapchat: storeRow.snapchat_url ?? null, tiktok: storeRow.tiktok_url ?? null },
   };
 
   // 2. Retrieve active products and store categories.
@@ -179,6 +191,7 @@ export async function getStorefrontData(
   })) as StorefrontProduct[];
 
   return {
+    config: publishedConfig,
     store,
     products,
     categories,

@@ -10,6 +10,10 @@ import UserMenu from "./user-menu";
 import NotificationsDrawer from "./notifications-drawer";
 import MobileSidebar from "./mobile-sidebar";
 import DashboardSidebar from "./dashboard-sidebar";
+import {
+  DashboardDesktopHeader,
+  DashboardMain,
+} from "./dashboard-route-layout";
 
 function DashboardLoading() {
   return (
@@ -17,9 +21,9 @@ function DashboardLoading() {
       <div className="hidden h-dvh w-[223px] border-r border-[#eeeeee] bg-white lg:fixed lg:block" />
 
       <div className="lg:pl-[223px]">
-        <div className="h-[56px] border-b border-[#eeeeee] bg-white" />
+        <div className="fixed inset-x-0 top-0 z-40 h-[64px] border-b border-[#eeeeee] bg-white lg:left-[223px] lg:h-[56px]" />
 
-        <main className="mx-auto w-full max-w-[1440px] space-y-6 bg-white px-4 py-8 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] space-y-6 bg-white px-4 pb-8 pt-[88px] sm:px-6 lg:px-8 lg:pt-[80px]">
           <div className="h-8 w-64 animate-pulse rounded-lg bg-[#eaeaea]" />
           <div className="h-3 w-80 max-w-full animate-pulse rounded bg-[#eaeaea]" />
           <div className="h-56 animate-pulse rounded-2xl bg-[#eaeaea]" />
@@ -164,7 +168,7 @@ async function DashboardShell({
     >
       <div className="min-h-dvh bg-white text-[#171717]">
         {/* Mobile header */}
-        <header className="border-b border-[#eeeeee] bg-white lg:hidden">
+        <header className="fixed inset-x-0 top-0 z-40 border-b border-[#eeeeee] bg-white lg:hidden">
           <div className="flex h-[64px] items-center justify-between px-4">
             <div className="flex min-w-0 items-center gap-1">
               <MobileSidebar
@@ -200,7 +204,7 @@ async function DashboardShell({
         </header>
 
         {/* Desktop header */}
-        <header className="hidden h-[56px] items-center justify-between border-b border-[#eeeeee] bg-white px-8 lg:flex">
+        <DashboardDesktopHeader>
           <DashboardBreadcrumb />
 
           <div className="flex items-center gap-5">
@@ -211,12 +215,10 @@ async function DashboardShell({
 
             <UserMenu initials={initials} avatarUrl={avatarUrl} />
           </div>
-        </header>
+        </DashboardDesktopHeader>
 
         {/* Dashboard page content */}
-        <main className="mx-auto w-full max-w-[1440px] bg-white px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
-          {children}
-        </main>
+        <DashboardMain>{children}</DashboardMain>
       </div>
     </DashboardSidebar>
   );

@@ -1,4 +1,4 @@
-
+﻿
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
@@ -13,6 +13,9 @@ export default defineConfig({
 
     observability: {
       enabled: true,
+      traces: {
+        enabled: true,
+      },
     },
 
     assets: {
@@ -36,3 +39,5 @@ export default defineConfig({
     },
   }),
 });
+
+

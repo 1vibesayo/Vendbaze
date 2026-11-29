@@ -1,3 +1,4 @@
+import type { StorefrontConfig } from "./config";
 
 export type StorefrontStore = {
   id: string;
@@ -8,6 +9,7 @@ export type StorefrontStore = {
   logo_url: string | null;
   currency: string;
   themeId: string;
+  socials?: { facebook: string | null; instagram: string | null; x: string | null; snapchat: string | null; tiktok: string | null };
 };
 
 export type StorefrontCategory = {
@@ -56,6 +58,7 @@ export type StorefrontProduct = {
 };
 
 export type StorefrontData = {
+  config?: StorefrontConfig;
   store: StorefrontStore;
   products: StorefrontProduct[];
   categories: StorefrontCategory[];
@@ -63,6 +66,8 @@ export type StorefrontData = {
 
 export type StorefrontThemeProps = {
   data: StorefrontData;
+  config?: StorefrontConfig;
+  previewMode?: boolean;
 };
 
 export type StorefrontProductPageProps = {

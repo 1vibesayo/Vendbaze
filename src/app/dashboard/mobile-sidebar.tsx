@@ -1,16 +1,18 @@
-
+﻿
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard,
   Store,
   Package,
   ShoppingBag,
   ChartNoAxesCombined,
+  FileText,
   Tag,
   Settings,
   Menu,
@@ -23,6 +25,8 @@ import {
   Truck,
   ShoppingCart,
   Globe,
+  Mail,
+  Headset,
 } from "lucide-react";
 import StoreSwitcher from "./store-switcher";
 
@@ -39,22 +43,79 @@ type MobileSidebarProps = {
   selectedStoreId: string | null;
 };
 
-const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "My Store", href: "/dashboard/stores", icon: Store },
-  { name: "Products", href: "/dashboard/products", icon: Package },
-  { name: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
-  { name: "Logistics", href: "/dashboard/logistics", icon: Truck },
-  {
-  name: "Analytics",
-  href: "/dashboard/analytics",
-  icon: ChartNoAxesCombined,
-},
+type NavigationItem = {
+  name: string;
+  href?: string;
+  icon: LucideIcon;
+  soon?: boolean;
+};
 
-  { name: "My VendTag", icon: Tag },
+type NavigationGroup = {
+  title: string;
+  items: NavigationItem[];
+};
+
+const navigationGroups: NavigationGroup[] = [
+  {
+    title: "STORE MANAGEMENT",
+    items: [
+      { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      { name: "My Store", href: "/dashboard/stores", icon: Store },
+      { name: "Products", href: "/dashboard/products", icon: Package },
+      { name: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
+      { name: "Discounts", href: "/dashboard/discounts", icon: Tag },
+      { name: "Logistics", href: "/dashboard/logistics", icon: Truck },
+    ],
+  },
+  {
+    title: "BUSINESS INSIGHTS",
+    items: [
+      {
+        name: "Analytics",
+        href: "/dashboard/analytics",
+        icon: ChartNoAxesCombined,
+      },
+      {
+        name: "Reports",
+        href: "/dashboard/reports",
+        icon: FileText,
+      },
+    ],
+  },
+  {
+    title: "GROWTH",
+    items: [
+      {
+        name: "My VendTag",
+        icon: Tag,
+        soon: true,
+      },
+      {
+        name: "Email Campaigns",
+        href: "/dashboard/email-campaigns",
+        icon: Mail,
+        soon: true,
+      },
+    ],
+  },
+  {
+    title: "ACCOUNT",
+    items: [
+      {
+        name: "Settings",
+        href: "/dashboard/settings/general",
+        icon: Settings,
+      },
+      {
+        name: "Support",
+        href: "/dashboard/support",
+        icon: Headset,
+      },
+    ],
+  },
 ];
 
-const settingsNavigation = [
+const settingsNavigation: NavigationItem[] = [
   {
     name: "General",
     href: "/dashboard/settings/general",
@@ -98,10 +159,12 @@ export default function MobileSidebar({
 }: MobileSidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [menuView, setMenuView] = useState<"main" | "settings" | null>(null);
+
   const pathname = usePathname();
   const router = useRouter();
 
   const isSettingsRoute = pathname.startsWith("/dashboard/settings");
+
   const isSettingsView =
     menuView === "settings" ||
     (menuView === null && isSettingsRoute);
@@ -126,6 +189,7 @@ export default function MobileSidebar({
 
   return (
     <>
+      {/* Mobile menu button */}
       <button
         type="button"
         aria-label="Open navigation menu"
@@ -136,8 +200,10 @@ export default function MobileSidebar({
         <Menu size={22} strokeWidth={1.8} />
       </button>
 
+      {/* Mobile sidebar drawer */}
       {isOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
+          {/* Overlay */}
           <button
             type="button"
             aria-label="Close navigation menu"
@@ -146,11 +212,17 @@ export default function MobileSidebar({
           />
 
           <aside className="absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col border-r border-[#eeeeee] bg-white shadow-xl">
+            {/* Sidebar header */}
             <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-[#eeeeee] px-5">
               {isSettingsView ? (
                 <button
                   type="button"
-                  onClick={() => setMenuView("main")}
+                  onClick={() => {
+                    setMenuView("main");
+                    if (isSettingsRoute) {
+                      router.push("/dashboard");
+                    }
+                  }}
                   className="flex h-9 items-center gap-2 rounded-lg px-2 text-[13px] font-medium text-[#333333] transition hover:bg-[#f5f5f5]"
                 >
                   <ArrowLeft size={17} />
@@ -183,17 +255,18 @@ export default function MobileSidebar({
               </button>
             </div>
 
+            {/* Settings navigation */}
             {isSettingsView ? (
-              <nav className="flex-1 overflow-y-auto px-4 py-5">
+              <nav className="flex-1 overflow-y-auto px-3 py-3">
                 <div className="space-y-1">
                   {settingsNavigation.map((item) => {
                     const Icon = item.icon;
-                    const active = isActive(item.href);
+                    const active = isActive(item.href!);
 
                     return (
                       <Link
                         key={item.name}
-                        href={item.href}
+                        href={item.href!}
                         onClick={closeSidebar}
                         aria-current={active ? "page" : undefined}
                         className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
@@ -202,7 +275,11 @@ export default function MobileSidebar({
                             : "text-[#555555] hover:bg-[#f7f7f7]"
                         }`}
                       >
-                        <Icon size={17} strokeWidth={1.8} />
+                        <Icon
+                          size={17}
+                          strokeWidth={1.8}
+                          className="shrink-0"
+                        />
                         {item.name}
                       </Link>
                     );
@@ -211,65 +288,85 @@ export default function MobileSidebar({
               </nav>
             ) : (
               <>
-                <nav className="flex-1 overflow-y-auto px-4 py-6">
-                  <div className="space-y-1">
-                    {navigation.map((item) => {
-                      const Icon = item.icon;
-
-                      if (item.href) {
-                        const active = isActive(item.href);
-
-                        return (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={closeSidebar}
-                            aria-current={active ? "page" : undefined}
-                            className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
-                              active
-                                ? "bg-[#fff1ec] text-[#f75221]"
-                                : "text-[#666666] hover:bg-[#f7f7f7]"
-                            }`}
-                          >
-                            <Icon size={17} strokeWidth={1.8} />
-                            {item.name}
-                          </Link>
-                        );
-                      }
-
-                      return (
-                        <div
-                          key={item.name}
-                          aria-disabled="true"
-                          className="flex h-[36px] cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-[13px] text-[#a0a0a0]"
-                        >
-                          <span className="flex items-center gap-3">
-                            <Icon size={17} strokeWidth={1.8} />
-                            {item.name}
-                          </span>
-
-                          <span className="text-[13px] font-medium text-[#b5b5b5]">
-                            Soon
-                          </span>
-                        </div>
-                      );
-                    })}
-
-                    <button
-                      type="button"
-                      onClick={openSettings}
-                      className={`flex h-[42px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[13px] font-medium transition ${
-                        isSettingsRoute
-                          ? "bg-[#fff1ec] text-[#f75221]"
-                          : "text-[#666666] hover:bg-[#f7f7f7]"
-                      }`}
+                {/* Main navigation */}
+                <nav className="flex-1 overflow-y-auto px-3 py-5">
+                  {navigationGroups.map((group) => (
+                    <div
+                      key={group.title}
+                      className="mb-5 last:mb-0"
                     >
-                      <Settings size={17} strokeWidth={1.8} />
-                      Settings
-                    </button>
-                  </div>
+                      <p className="mb-2 whitespace-nowrap px-3 text-[10px] font-semibold tracking-[0.08em] text-[#999999]">
+                        {group.title}
+                      </p>
+
+                      <div className="space-y-1">
+                        {group.items.map((item) => {
+                          const Icon = item.icon;
+
+                          if (item.href && !item.soon) {
+                            const active =
+                              item.name === "Settings"
+                                ? isSettingsRoute
+                                : isActive(item.href);
+
+                            return (
+                              <Link
+                                key={item.name}
+                                href={item.href}
+                                onClick={
+                                  item.name === "Settings"
+                                    ? (event) => {
+                                        event.preventDefault();
+                                        openSettings();
+                                      }
+                                    : closeSidebar
+                                }
+                                aria-current={active ? "page" : undefined}
+                                className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
+                                  active
+                                    ? "bg-[#fff1ec] text-[#f75221]"
+                                    : "text-[#666666] hover:bg-[#f7f7f7]"
+                                }`}
+                              >
+                                <Icon
+                                  size={17}
+                                  strokeWidth={1.8}
+                                  className="shrink-0"
+                                />
+                                {item.name}
+                              </Link>
+                            );
+                          }
+
+                          return (
+                            <div
+                              key={item.name}
+                              aria-disabled="true"
+                              className="flex h-[36px] cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-[13px] text-[#a0a0a0]"
+                            >
+                              <span className="flex items-center gap-3">
+                                <Icon
+                                  size={17}
+                                  strokeWidth={1.8}
+                                  className="shrink-0"
+                                />
+                                {item.name}
+                              </span>
+
+                              {item.soon && (
+                                <span className="rounded-md bg-[#f5f5f5] px-1.5 py-0.5 text-[10px] font-medium text-[#999999]">
+                                  Soon
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </nav>
 
+                {/* Store switcher */}
                 <StoreSwitcher
                   stores={stores}
                   selectedStoreId={selectedStoreId}

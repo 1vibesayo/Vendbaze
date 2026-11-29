@@ -42,7 +42,7 @@ export type ProductRow = {
   product_type: "physical" | "digital";
   price: number | string;
   sale_price: number | string | null;
-  status: "draft" | "active" | "archived";
+  status: "draft" | "active" ;
   stock_quantity: number | null;
   track_inventory: boolean;
   image_urls: string[] | null;
@@ -62,7 +62,7 @@ type ProductsTableProps = {
   currency: string;
 };
 
-type StatusFilter = "all" | "active" | "draft" | "archived";
+type StatusFilter = "all" | "active" | "draft";
 type ProductTypeFilter = "all" | "physical" | "digital";
 type StockFilter = "all" | "in_stock" | "low_stock" | "out_of_stock";
 
@@ -97,13 +97,11 @@ function StatusBadge({ status }: { status: ProductRow["status"] }) {
   const styles = {
     active: "bg-[#E1FAED] text-[#218653]",
     draft: "bg-[#F1F2F3] text-[#555555]",
-    archived: "bg-[#FFF0E9] text-[#C65B2B]",
   };
 
   const labels = {
     active: "Published",
     draft: "Draft",
-    archived: "Archived",
   };
 
   return (
@@ -644,7 +642,7 @@ export default function ProductsTable({
     const updates: {
       category_id?: string | null;
       tags?: string[];
-      status?: "draft" | "active" | "archived";
+      status?: "draft" | "active";
       price?: number;
     } = {};
 
@@ -663,7 +661,7 @@ export default function ProductsTable({
         return;
       }
 
-      updates.status = editStatus as "draft" | "active" | "archived";
+      updates.status = editStatus as "draft" | "active";
     }
 
     if (applyPrice) {
@@ -797,7 +795,7 @@ export default function ProductsTable({
         </div>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-1 gap-3 xl:grid-cols-4">
         {summaryCards.map((card) => (
           <div
             key={card.label}
@@ -809,7 +807,7 @@ export default function ProductsTable({
               </p>
             </div>
 
-            <div className="rounded-lg bg-[#F3F3F3] px-3 py-3">
+            <div className="rounded-lg bg-[#F7F7F7] px-3 py-3">
               <p className="text-[23px] font-semibold tracking-[-0.03em] text-[#222222] tabular-nums">
                 {card.value}
               </p>
@@ -963,7 +961,6 @@ export default function ProductsTable({
           ["all", "All"],
           ["active", "Active"],
           ["draft", "Drafts"],
-          ["archived", "Archived"],
         ] as const
       ).map(([value, label]) => (
         <button
@@ -1366,7 +1363,7 @@ export default function ProductsTable({
                       { value: "", label: "Choose status" },
                       { value: "active", label: "Published" },
                       { value: "draft", label: "Draft" },
-                      { value: "archived", label: "Archived" },
+                
                     ]}
                   />
                 </div>

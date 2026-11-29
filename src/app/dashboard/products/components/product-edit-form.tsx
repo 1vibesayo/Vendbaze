@@ -1880,7 +1880,7 @@ export default function ProductEditForm({
                   options={[
                     { label: "Draft", value: "draft" },
                     { label: "Active", value: "active" },
-                    { label: "Archived", value: "archived" },
+  
                   ]}
                 />
 
