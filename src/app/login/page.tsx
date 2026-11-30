@@ -125,7 +125,7 @@ export default function LoginPage() {
             Welcome back
           </h1>
 
-          <p className="mt-1.5 text-[13px] text-[#777777]">
+          <p className="mt-1.5 text-[12px] text-[#777777]">
             Log in to manage your store and grow your business.
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-[13px] font-medium text-[#333333]"
+              className="mb-1.5 block text-[12px] font-medium text-[#333333]"
             >
               Email address
             </label>
@@ -147,14 +147,14 @@ export default function LoginPage() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email address"
               required
-              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-[13px] font-medium text-[#333333]"
+              className="mb-1.5 block text-[12px] font-medium text-[#333333]"
             >
               Password
             </label>
@@ -168,7 +168,7 @@ export default function LoginPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Enter your password"
                 required
-                className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 pr-11 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+                className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 pr-11 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
               />
 
               <button
@@ -188,7 +188,7 @@ export default function LoginPage() {
             <div className="mt-3 flex items-center justify-between gap-3">
               <label
                 htmlFor="keep-logged-in"
-                className="flex cursor-pointer items-center gap-2 text-[11px] text-[#666666]"
+                className="flex cursor-pointer items-center gap-2 text-[12px] text-[#666666]"
               >
                 <input
                   id="keep-logged-in"
@@ -204,7 +204,7 @@ export default function LoginPage() {
 
               <Link
                 href="/forgot-password"
-                className="shrink-0 text-[11px] font-medium text-[#F75221] hover:underline"
+                className="shrink-0 text-[12px] font-medium text-[#F75221] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -212,7 +212,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="rounded-[7px] border border-red-100 bg-red-50 p-2.5 text-[13px] text-red-600">
+            <div className="rounded-[7px] border border-red-100 bg-red-50 p-2.5 text-[12px] text-red-600">
               {error}
             </div>
           )}
@@ -220,7 +220,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="flex h-[41px] w-full items-center justify-center rounded-[7px] bg-[#F75221] text-[13px] font-semibold text-white transition hover:bg-[#E94719] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-[41px] w-full items-center justify-center rounded-[7px] bg-[#F75221] text-[12px] font-semibold text-white transition hover:bg-[#E94719] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Log in"}
           </button>
@@ -236,7 +236,7 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={loading || googleLoading}
-          className="flex h-[41px] w-full items-center justify-center gap-2 rounded-[7px] border border-[#E5E5E5] bg-white text-[13px] font-medium text-[#333333] transition hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-[41px] w-full items-center justify-center gap-2 rounded-[7px] border border-[#E5E5E5] bg-white text-[12px] font-medium text-[#333333] transition hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <GoogleIcon />
           {googleLoading ? "Connecting to Google..." : "Continue with Google"}

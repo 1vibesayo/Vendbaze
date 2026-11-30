@@ -196,7 +196,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+      <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
         {label}
       </label>
 
@@ -205,7 +205,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-[41px] w-full rounded-lg border border-[#dedede] bg-white px-4 text-[13px] font-normal text-[#171717] outline-none transition-colors placeholder:text-[13px] placeholder:font-normal placeholder:text-[#999999] focus:border-[#F75221]"
+        className="h-[41px] w-full rounded-lg border border-[#dedede] bg-white px-4 text-[12px] font-normal text-[#171717] outline-none transition-colors placeholder:text-[12px] placeholder:font-normal placeholder:text-[#999999] focus:border-[#F75221]"
       />
     </div>
   );
@@ -254,7 +254,7 @@ function PhoneField({
 
   return (
     <div>
-      <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+      <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
         Store phone number
       </label>
 
@@ -272,7 +272,7 @@ function PhoneField({
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             onClick={() => setIsOpen((current) => !current)}
-            className="flex h-full items-center gap-1.5 rounded-l-lg pl-3 pr-2 text-[13px] text-[#333333] transition-colors hover:bg-[#fafafa]"
+            className="flex h-full items-center gap-1.5 rounded-l-lg pl-3 pr-2 text-[12px] text-[#333333] transition-colors hover:bg-[#fafafa]"
           >
             <span className="text-[17px]">{selectedCountry.flag}</span>
             <span className="font-medium">{selectedCountry.dialCode}</span>
@@ -303,7 +303,7 @@ function PhoneField({
                       onCountryCodeChange(country.dialCode);
                       setIsOpen(false);
                     }}
-                    className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 text-left text-[13px] transition-colors ${
+                    className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 text-left text-[12px] transition-colors ${
                       selected
                         ? "bg-[#FFF1EC] font-medium text-[#F75221]"
                         : "text-[#333333] hover:bg-[#fafafa]"
@@ -341,7 +341,7 @@ function PhoneField({
             onChange(event.target.value.replace(/[^\d\s()-]/g, ""))
           }
           placeholder="800 000 0000"
-          className="h-full min-w-0 flex-1 rounded-r-lg bg-transparent px-3 text-[13px] font-normal text-[#171717] outline-none placeholder:text-[13px] placeholder:font-normal placeholder:text-[#999999]"
+          className="h-full min-w-0 flex-1 rounded-r-lg bg-transparent px-3 text-[12px] font-normal text-[#171717] outline-none placeholder:text-[12px] placeholder:font-normal placeholder:text-[#999999]"
         />
       </div>
     </div>
@@ -393,7 +393,7 @@ function CustomDropdown({
 
   return (
     <div ref={dropdownRef} className="relative">
-      <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+      <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
         {label}
       </label>
 
@@ -402,7 +402,7 @@ function CustomDropdown({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((current) => !current)}
-        className={`flex h-[41px] w-full items-center justify-between rounded-lg border bg-white pl-4 pr-4 text-left text-[13px] font-normal outline-none transition-colors ${
+        className={`flex h-[41px] w-full items-center justify-between rounded-lg border bg-white pl-4 pr-4 text-left text-[12px] font-normal outline-none transition-colors ${
           isOpen
             ? "border-[#F75221]"
             : "border-[#dedede] hover:border-[#c8c8c8]"
@@ -443,7 +443,7 @@ function CustomDropdown({
                   onChange(option.value);
                   setIsOpen(false);
                 }}
-                className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 text-left text-[13px] transition-colors ${
+                className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 text-left text-[12px] transition-colors ${
                   selected
                     ? "bg-[#FFF1EC] font-medium text-[#F75221]"
                     : "text-[#333333] hover:bg-[#fafafa]"
@@ -479,7 +479,7 @@ function SectionHeading({
       <h2 className="text-[16px] font-semibold text-[#171717]">
         {title}
       </h2>
-      <p className="mt-1 text-[13px] text-[#777777]">
+      <p className="mt-1 text-[12px] text-[#777777]">
         {description}
       </p>
     </div>
@@ -884,7 +884,7 @@ export default function GeneralSettingsForm({
           General settings
         </h1>
 
-        <p className="mt-1 text-[13px] text-[#777777]">
+        <p className="mt-1 text-[12px] text-[#777777]">
           Manage your store information and preferences.
         </p>
       </div>
@@ -895,7 +895,7 @@ export default function GeneralSettingsForm({
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`relative shrink-0 pb-3 text-[13px] font-medium transition-colors ${
+            className={`relative shrink-0 pb-3 text-[12px] font-medium transition-colors ${
               activeTab === tab.id
                 ? "text-[#F75221]"
                 : "text-[#777777] hover:text-[#171717]"
@@ -918,7 +918,7 @@ export default function GeneralSettingsForm({
           />
 
           <div className="mb-8">
-            <label className="mb-3 block text-[13px] font-medium text-[#333333]">
+            <label className="mb-3 block text-[12px] font-medium text-[#333333]">
               Store logo
             </label>
 
@@ -945,7 +945,7 @@ export default function GeneralSettingsForm({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#dedede] bg-white px-5 text-[13px] font-medium text-[#333333] transition-colors hover:bg-[#fafafa]"
+                    className="flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#dedede] bg-white px-5 text-[12px] font-medium text-[#333333] transition-colors hover:bg-[#fafafa]"
                   >
                     <Camera size={16} />
                     {logoPreview && !logoRemoved
@@ -957,7 +957,7 @@ export default function GeneralSettingsForm({
                     <button
                       type="button"
                       onClick={handleRemoveLogo}
-                      className="flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#eeeeee] px-4 text-[13px] font-medium text-[#d93636] hover:bg-[#fff7f7]"
+                      className="flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#eeeeee] px-4 text-[12px] font-medium text-[#d93636] hover:bg-[#fff7f7]"
                     >
                       <Trash2 size={16} />
                       Remove
@@ -965,7 +965,7 @@ export default function GeneralSettingsForm({
                   )}
                 </div>
 
-                <p className="text-[13px] text-[#888888]">
+                <p className="text-[12px] text-[#888888]">
                   Recommended: square image, JPG, PNG or WebP. Maximum 5MB.
                 </p>
               </div>
@@ -998,7 +998,7 @@ export default function GeneralSettingsForm({
             />
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+              <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
                 Store description
               </label>
 
@@ -1009,12 +1009,12 @@ export default function GeneralSettingsForm({
                 }
                 placeholder="Tell customers more about your store"
                 rows={4}
-                className="w-full resize-y rounded-lg border border-[#dedede] bg-white px-4 py-3 text-[13px] font-normal text-[#171717] outline-none transition-colors placeholder:text-[13px] placeholder:text-[#999999] focus:border-[#F75221]"
+                className="w-full resize-y rounded-lg border border-[#dedede] bg-white px-4 py-3 text-[12px] font-normal text-[#171717] outline-none transition-colors placeholder:text-[12px] placeholder:text-[#999999] focus:border-[#F75221]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+              <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
                 Login email
               </label>
               <div className="relative">
@@ -1023,7 +1023,7 @@ export default function GeneralSettingsForm({
                   value={isLoadingAuthEmail ? "Loading email..." : authEmail}
                   readOnly
                   aria-label="Merchant login email"
-                  className="h-[41px] w-full rounded-lg border border-[#dedede] bg-white py-0 pl-4 pr-12 text-[13px] font-normal text-[#171717] outline-none"
+                  className="h-[41px] w-full rounded-lg border border-[#dedede] bg-white py-0 pl-4 pr-12 text-[12px] font-normal text-[#171717] outline-none"
                 />
                 <button
                   type="button"
@@ -1036,7 +1036,7 @@ export default function GeneralSettingsForm({
                   <Pencil size={16} strokeWidth={1.8} />
                 </button>
               </div>
-              <p className="mt-1.5 text-[13px] text-[#888888]">
+              <p className="mt-1.5 text-[12px] text-[#888888]">
                 This email is used to sign in to your Vendbaze account.
               </p>
             </div>
@@ -1194,7 +1194,7 @@ export default function GeneralSettingsForm({
             <p className="text-[14px] font-semibold">
               {feedback.type === "success" ? "Changes saved" : "Something went wrong"}
             </p>
-            <p className="mt-0.5 text-[13px] leading-5">{feedback.message}</p>
+            <p className="mt-0.5 text-[12px] leading-5">{feedback.message}</p>
           </div>
           <button
             type="button"
@@ -1213,7 +1213,7 @@ export default function GeneralSettingsForm({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="flex h-[41px] w-fit items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white shadow-lg transition-colors hover:bg-[#e8491b] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-[41px] w-fit items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white shadow-lg transition-colors hover:bg-[#e8491b] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? (
               <>
@@ -1287,7 +1287,7 @@ export default function GeneralSettingsForm({
                   className="h-[44px] w-full rounded-lg border border-[#dedede] bg-white px-4 text-[14px] text-[#171717] outline-none transition-colors placeholder:text-[#999999] focus:border-[#F75221]"
                 />
                 {emailChangeError && (
-                  <p className="mt-2 text-[13px] text-[#B02D3E]">{emailChangeError}</p>
+                  <p className="mt-2 text-[12px] text-[#B02D3E]">{emailChangeError}</p>
                 )}
                 <button
                   type="button"
@@ -1337,7 +1337,7 @@ export default function GeneralSettingsForm({
                   ))}
                 </div>
                 {emailChangeError && (
-                  <p className="mt-3 text-[13px] text-[#B02D3E]">{emailChangeError}</p>
+                  <p className="mt-3 text-[12px] text-[#B02D3E]">{emailChangeError}</p>
                 )}
                 <button
                   type="button"

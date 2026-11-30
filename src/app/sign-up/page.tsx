@@ -114,7 +114,7 @@ export default function SignUpPage() {
             Create your account
           </h1>
 
-          <p className="mt-1.5 text-[13px] text-[#777777]">
+          <p className="mt-1.5 text-[12px] text-[#777777]">
             Start building your online store with Vendbaze.
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="fullName"
-              className="mb-1.5 block text-[13px] font-medium text-[#333333]"
+              className="mb-1.5 block text-[12px] font-medium text-[#333333]"
             >
               Full name
             </label>
@@ -136,14 +136,14 @@ export default function SignUpPage() {
               onChange={(event) => setFullName(event.target.value)}
               placeholder="Enter your full name"
               required
-              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
             />
           </div>
 
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-[13px] font-medium text-[#333333]"
+              className="mb-1.5 block text-[12px] font-medium text-[#333333]"
             >
               Email address
             </label>
@@ -156,14 +156,14 @@ export default function SignUpPage() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email address"
               required
-              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+              className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-[13px] font-medium text-[#333333]"
+              className="mb-1.5 block text-[12px] font-medium text-[#333333]"
             >
               Password
             </label>
@@ -178,7 +178,7 @@ export default function SignUpPage() {
                 placeholder="Create a password"
                 minLength={8}
                 required
-                className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 pr-11 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+                className="h-[41px] w-full rounded-[7px] border border-[#E5E5E5] bg-white px-3 pr-11 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
               />
 
               <button
@@ -197,7 +197,7 @@ export default function SignUpPage() {
           </div>
 
           {error && (
-            <div className="rounded-[7px] border border-red-100 bg-red-50 p-2.5 text-[13px] text-red-600">
+            <div className="rounded-[7px] border border-red-100 bg-red-50 p-2.5 text-[12px] text-red-600">
               {error}
             </div>
           )}
@@ -205,7 +205,7 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="flex h-[41px] w-full items-center justify-center rounded-[7px] bg-[#F75221] text-[13px] font-semibold text-white transition hover:bg-[#E94719] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-[41px] w-full items-center justify-center rounded-[7px] bg-[#F75221] text-[12px] font-semibold text-white transition hover:bg-[#E94719] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
@@ -221,7 +221,7 @@ export default function SignUpPage() {
           type="button"
           onClick={handleGoogleSignUp}
           disabled={loading || googleLoading}
-          className="flex h-[41px] w-full items-center justify-center gap-2 rounded-[7px] border border-[#E5E5E5] bg-white text-[13px] font-medium text-[#333333] transition hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-[41px] w-full items-center justify-center gap-2 rounded-[7px] border border-[#E5E5E5] bg-white text-[12px] font-medium text-[#333333] transition hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <GoogleIcon />
           {googleLoading ? "Connecting to Google..." : "Continue with Google"}

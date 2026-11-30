@@ -167,7 +167,7 @@ export default function StorefrontCartButton({
                   Your cart
                 </h2>
 
-                <span className="rounded-full bg-neutral-100 px-2 py-1 text-[11px] text-neutral-600">
+                <span className="rounded-full bg-neutral-100 px-2 py-1 text-[12px] text-neutral-600">
                   {itemCount} {itemCount === 1 ? "item" : "items"}
                 </span>
               </div>

@@ -26,7 +26,7 @@ export default async function AnalyticsPage() {
           <h1 className="text-lg font-semibold text-[#171717]">
             Select a store
           </h1>
-          <p className="mt-2 text-[13px] leading-6 text-[#737373]">
+          <p className="mt-2 text-[12px] leading-6 text-[#737373]">
             Select a store from your dashboard to view its analytics.
           </p>
         </div>

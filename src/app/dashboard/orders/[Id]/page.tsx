@@ -42,8 +42,8 @@ function DetailRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-[#F0EEEC] py-3 last:border-0">
-      <span className="text-[13px] text-[#77716D]">{label}</span>
-      <span className="max-w-[65%] text-right text-[13px] font-medium text-[#292522]">
+      <span className="text-[12px] text-[#77716D]">{label}</span>
+      <span className="max-w-[65%] text-right text-[12px] font-medium text-[#292522]">
         {value || "—"}
       </span>
     </div>
@@ -101,14 +101,14 @@ export default async function OrderDetailsPage({ params }: PageProps) {
             {order.order_number || "Order details"}
           </h1>
 
-          <p className="mt-1 text-[13px] text-[#88817C]">
+          <p className="mt-1 text-[12px] text-[#88817C]">
             Created {date(order.created_at)}
           </p>
         </div>
 
         <Link
           href={`/dashboard/orders/${id}/edit`}
-          className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-[#F75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#E84618]"
+          className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-[#F75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#E84618]"
         >
           <Pencil size={14} />
           Edit order
@@ -162,7 +162,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
             </div>
 
             {orderItems.length === 0 ? (
-              <p className="p-5 text-[13px] text-[#88817C]">
+              <p className="p-5 text-[12px] text-[#88817C]">
                 No items were found for this order.
               </p>
             ) : (
@@ -184,7 +184,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
                       )}
 
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-medium text-[#292522]">
+                        <p className="truncate text-[12px] font-medium text-[#292522]">
                           {item.product_name || "Product"}
                         </p>
                         {item.variant_name && (
@@ -198,7 +198,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
                       </div>
                     </div>
 
-                    <p className="shrink-0 text-[13px] font-semibold text-[#292522]">
+                    <p className="shrink-0 text-[12px] font-semibold text-[#292522]">
                       {money(
                         item.line_total ??
                           Number(item.unit_price || 0) *
@@ -226,7 +226,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
                   value={money(order.discount_amount, currency)}
                 />
                 <div className="flex items-center justify-between gap-4 pt-2">
-                  <span className="text-[13px] font-semibold text-[#292522]">
+                  <span className="text-[12px] font-semibold text-[#292522]">
                     Total
                   </span>
                   <span className="text-[17px] font-bold text-[#292522]">
@@ -252,7 +252,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
                   <p className="mb-1 text-[12px] font-medium text-[#77716D]">
                     Customer note
                   </p>
-                  <p className="whitespace-pre-wrap text-[13px] text-[#292522]">
+                  <p className="whitespace-pre-wrap text-[12px] text-[#292522]">
                     {order.customer_note}
                   </p>
                 </div>
@@ -263,7 +263,7 @@ export default async function OrderDetailsPage({ params }: PageProps) {
                   <p className="mb-1 text-[12px] font-medium text-[#77716D]">
                     Merchant note
                   </p>
-                  <p className="whitespace-pre-wrap text-[13px] text-[#292522]">
+                  <p className="whitespace-pre-wrap text-[12px] text-[#292522]">
                     {order.merchant_note}
                   </p>
                 </div>

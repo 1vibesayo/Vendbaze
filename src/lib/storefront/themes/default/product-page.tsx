@@ -284,7 +284,7 @@ export default function ProductPage({
               )}
 
               {salePrice !== null && (
-                <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-900 shadow-sm">
+                <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wide text-neutral-900 shadow-sm">
                   Sale
                 </span>
               )}

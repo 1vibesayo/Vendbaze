@@ -387,7 +387,7 @@ export default function SubscriptionsPage() {
                           ₦0
                         </p>
 
-                        <p className="mt-1 text-[11px] text-[#858585]">
+                        <p className="mt-1 text-[12px] text-[#858585]">
                           Free forever
                         </p>
                       </>
@@ -397,7 +397,7 @@ export default function SubscriptionsPage() {
                           {formatCurrency(Number(price.amount))}
                         </p>
 
-                        <p className="mt-1 text-[11px] text-[#858585]">
+                        <p className="mt-1 text-[12px] text-[#858585]">
                           Billed every {intervalLabels[billingInterval]}
                         </p>
                       </>
@@ -430,7 +430,7 @@ export default function SubscriptionsPage() {
 
                   <div className="my-6 border-t border-[#eeeeee]" />
 
-                  <p className="mb-4 text-[11px] font-semibold text-[#555]">
+                  <p className="mb-4 text-[12px] font-semibold text-[#555]">
                     WHAT&apos;S INCLUDED
                   </p>
 
@@ -470,11 +470,11 @@ export default function SubscriptionsPage() {
         )}
 
         <footer className="mt-10 pb-5 text-center">
-          <p className="text-[11px] text-[#999]">
+          <p className="text-[12px] text-[#999]">
             You can upgrade or change your plan as your business grows.
           </p>
 
-          <p className="mt-2 text-[11px] text-[#aaa]">
+          <p className="mt-2 text-[12px] text-[#aaa]">
             © 2026 Vendbaze. All rights reserved.
           </p>
         </footer>

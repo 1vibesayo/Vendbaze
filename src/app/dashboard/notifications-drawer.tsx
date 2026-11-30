@@ -243,7 +243,7 @@ export default function NotificationsDrawer({
         <Bell size={16} />
 
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F75221] px-1 text-[13px] font-semibold leading-none text-white">
+          <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F75221] px-1 text-[12px] font-semibold leading-none text-white">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -307,7 +307,7 @@ export default function NotificationsDrawer({
               <button
                 type="button"
                 onClick={() => setActiveTab("activity")}
-                className={`relative flex h-[48px] items-center gap-2 text-[13px] font-semibold transition ${
+                className={`relative flex h-[48px] items-center gap-2 text-[12px] font-semibold transition ${
                   activeTab === "activity"
                     ? "text-[#222222]"
                     : "text-[#999999] hover:text-[#555555]"
@@ -323,7 +323,7 @@ export default function NotificationsDrawer({
               <button
                 type="button"
                 onClick={() => setActiveTab("updates")}
-                className={`relative flex h-[48px] items-center gap-2 text-[13px] font-semibold transition ${
+                className={`relative flex h-[48px] items-center gap-2 text-[12px] font-semibold transition ${
                   activeTab === "updates"
                     ? "text-[#222222]"
                     : "text-[#999999] hover:text-[#555555]"
@@ -342,13 +342,13 @@ export default function NotificationsDrawer({
           <div className="min-h-0 flex-1 overflow-y-auto">
             {error && (
               <div className="mx-5 mt-5 rounded-lg border border-[#f5d5d2] bg-[#fff7f6] p-2 sm:mx-6">
-                <p className="text-[13px] leading-5 text-[#c3443b]">
+                <p className="text-[12px] leading-5 text-[#c3443b]">
                   {error}
                 </p>
                 <button
                   type="button"
                   onClick={() => void fetchNotifications()}
-                  className="mt-2 h-[41px] w-fit text-[13px] font-semibold text-[#F75221]"
+                  className="mt-2 h-[41px] w-fit text-[12px] font-semibold text-[#F75221]"
                 >
                   Try again
                 </button>
@@ -380,7 +380,7 @@ export default function NotificationsDrawer({
                     : "No app updates yet"}
                 </h3>
 
-                <p className="mt-2 max-w-[260px] text-[13px] leading-5 text-[#999]">
+                <p className="mt-2 max-w-[260px] text-[12px] leading-5 text-[#999]">
                   {activeTab === "activity"
                     ? "Updates about your store, products and orders will appear here."
                     : "Important updates about Vendbaze and your subscription will appear here."}
@@ -411,16 +411,16 @@ export default function NotificationsDrawer({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3 pr-4">
-                          <p className="min-w-0 text-[13px] font-semibold leading-5 text-[#333]">
+                          <p className="min-w-0 text-[12px] font-semibold leading-5 text-[#333]">
                             {notification.title}
                           </p>
 
-                          <span className="shrink-0 whitespace-nowrap text-[13px] leading-5 text-[#aaa]">
+                          <span className="shrink-0 whitespace-nowrap text-[12px] leading-5 text-[#aaa]">
                             {formatNotificationDate(notification.created_at)}
                           </span>
                         </div>
 
-                        <p className="mt-1 text-[13px] leading-5 text-[#777]">
+                        <p className="mt-1 text-[12px] leading-5 text-[#777]">
                           {notification.message}
                         </p>
                       </div>
@@ -437,7 +437,7 @@ export default function NotificationsDrawer({
               type="button"
               onClick={() => void markAllAsRead()}
               disabled={unreadCount === 0 || isMarkingAll}
-              className="pointer-events-auto flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#e7e7e7] bg-white px-5 text-[13px] font-semibold text-[#555555] shadow-lg shadow-black/[0.08] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-50"
+              className="pointer-events-auto flex h-[41px] w-fit items-center gap-2 rounded-lg border border-[#e7e7e7] bg-white px-5 text-[12px] font-semibold text-[#555555] shadow-lg shadow-black/[0.08] transition hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CheckCheck size={15} />
               {isMarkingAll ? "Updating..." : "Mark all as read"}
@@ -446,7 +446,7 @@ export default function NotificationsDrawer({
 
           {/* Drawer footer */}
           <div className="flex h-[52px] shrink-0 items-center justify-center border-t border-[#eeeeee] bg-white px-5">
-            <p className="text-[13px] text-[#aaa]">
+            <p className="text-[12px] text-[#aaa]">
               Showing your 50 most recent notifications
             </p>
           </div>

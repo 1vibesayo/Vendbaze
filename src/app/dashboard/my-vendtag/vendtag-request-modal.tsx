@@ -1,4 +1,4 @@
-﻿
+
 
 "use client";
 
@@ -982,7 +982,7 @@ export default function VendTagRequestModal({ open, onClose }: Props) {
 
                 onClick={resetAndClose}
 
-                className="mt-6 h-10 w-full rounded-lg bg-[#f75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#e84618]"
+                className="mt-6 h-10 w-full rounded-lg bg-[#f75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#e84618]"
 
               >
 

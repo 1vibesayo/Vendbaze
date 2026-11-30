@@ -100,9 +100,9 @@ function ProductCard({
       </div>
 
       <div className="pt-4">
-        {config.products.showName && <h3 className="truncate text-[13px] font-medium text-[#252525] sm:text-sm">{product.name}</h3>}
+        {config.products.showName && <h3 className="truncate text-[12px] font-medium text-[#252525] sm:text-sm">{product.name}</h3>}
 
-        {config.products.showPrice && <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
+        {config.products.showPrice && <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
           {salePrice !== null ? (
             <>
               <span className="font-semibold text-[#222222]">
@@ -118,7 +118,7 @@ function ProductCard({
             </span>
           )}
         </div>}
-        {config.products.showDescription && product.description && <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-[#777]">{product.description}</p>}
+        {config.products.showDescription && product.description && <p className="mt-2 line-clamp-2 text-[12px] leading-5 text-[#777]">{product.description}</p>}
       </div>
     </Link>
   );
@@ -152,7 +152,7 @@ export default function DefaultTheme({
   return (
     <main className="min-h-screen bg-white text-[#222222]" style={{ fontFamily: config.appearance.fontFamily, "--theme-primary": config.appearance.primaryColor, "--theme-secondary": config.appearance.secondaryColor } as React.CSSProperties}>
       <style>{`@media (min-width: 768px) and (max-width: 1023px) { .vb-product-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } } @media (min-width: 1024px) { .vb-product-grid { grid-template-columns: repeat(${config.products.columnsDesktop}, minmax(0,1fr)) !important; } }`}</style>
-      {config.homepage.announcementEnabled && <div className="flex min-h-[34px] items-center justify-center px-4 py-2 text-center" style={{ backgroundColor: config.homepage.announcementBackground, color: config.homepage.announcementColor }}><p className="text-[10px] font-medium sm:text-[11px]">{config.homepage.announcementText}</p></div>}
+      {config.homepage.announcementEnabled && <div className="flex min-h-[34px] items-center justify-center px-4 py-2 text-center" style={{ backgroundColor: config.homepage.announcementBackground, color: config.homepage.announcementColor }}><p className="text-[10px] font-medium sm:text-[12px]">{config.homepage.announcementText}</p></div>}
 
       {/* Store header */}
       <header className="sticky top-0 z-40 border-b border-[#EEEEEE] bg-white/95 backdrop-blur-md">
@@ -235,14 +235,14 @@ export default function DefaultTheme({
         <div className="flex items-center gap-6 overflow-x-auto border-t border-[#F2F2F2] px-5 py-3 md:hidden">
           <Link
             href="/"
-            className="shrink-0 text-[11px] font-medium text-[#222222]"
+            className="shrink-0 text-[12px] font-medium text-[#222222]"
           >
             Home
           </Link>
 
           <Link
             href="#collection"
-            className="shrink-0 text-[11px] font-medium text-[#666666]"
+            className="shrink-0 text-[12px] font-medium text-[#666666]"
           >
             Shop all
           </Link>
@@ -251,7 +251,7 @@ export default function DefaultTheme({
             <Link
               key={category.id}
               href={`#category-${category.id}`}
-              className="shrink-0 text-[11px] font-medium text-[#666666]"
+              className="shrink-0 text-[12px] font-medium text-[#666666]"
             >
               {category.name}
             </Link>
@@ -275,14 +275,14 @@ export default function DefaultTheme({
             </h1>
 
             {heroDescription && (
-              <p className="mt-6 max-w-[390px] text-[13px] leading-7 text-[#777777] sm:text-sm">
+              <p className="mt-6 max-w-[390px] text-[12px] leading-7 text-[#777777] sm:text-sm">
                 {heroDescription}
               </p>
             )}
 
             <Link
               href={config.homepage.ctaUrl || "#collection"}
-              className="mt-9 inline-flex h-[48px] items-center justify-center gap-5 px-7 text-[11px] font-semibold text-white transition-colors"
+              className="mt-9 inline-flex h-[48px] items-center justify-center gap-5 px-7 text-[12px] font-semibold text-white transition-colors"
               style={{ backgroundColor: config.appearance.primaryColor }}
             >
               {config.homepage.ctaLabel || "Shop now"}
@@ -383,7 +383,7 @@ export default function DefaultTheme({
               <circle cx="7.5" cy="18" r="1.5" />
               <circle cx="18.5" cy="18" r="1.5" />
             </svg>
-            <span className="text-[10px] font-medium text-[#555555] sm:text-[11px]">
+            <span className="text-[10px] font-medium text-[#555555] sm:text-[12px]">
               Convenient shopping
             </span>
           </div>
@@ -403,7 +403,7 @@ export default function DefaultTheme({
               <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
-            <span className="text-[10px] font-medium text-[#555555] sm:text-[11px]">
+            <span className="text-[10px] font-medium text-[#555555] sm:text-[12px]">
               Shop with confidence
             </span>
           </div>
@@ -423,7 +423,7 @@ export default function DefaultTheme({
               <path d="M20 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z" />
               <path d="M8 11h.01M12 11h.01M16 11h.01" />
             </svg>
-            <span className="text-[10px] font-medium text-[#555555] sm:text-[11px]">
+            <span className="text-[10px] font-medium text-[#555555] sm:text-[12px]">
               Personalised service
             </span>
           </div>
@@ -443,12 +443,12 @@ export default function DefaultTheme({
             <h2 className="mt-3 text-3xl font-medium tracking-[-0.045em] text-[#222222] sm:text-4xl">
               Explore our collection
             </h2>
-            <p className="mt-3 text-[12px] text-[#888888] sm:text-[13px]">
+            <p className="mt-3 text-[12px] text-[#888888] sm:text-[12px]">
               Discover products selected just for you.
             </p>
           </div>
 
-          <p className="text-[11px] text-[#888888]">
+          <p className="text-[12px] text-[#888888]">
             {products.length} {products.length === 1 ? "product" : "products"}
           </p>
         </div>
@@ -458,7 +458,7 @@ export default function DefaultTheme({
           <div className="mb-9 flex gap-3 overflow-x-auto border-b border-[#EEEEEE] pb-4">
             <a
               href="#collection"
-              className="shrink-0 border-b border-[#222222] pb-2 text-[11px] font-semibold text-[#222222]"
+              className="shrink-0 border-b border-[#222222] pb-2 text-[12px] font-semibold text-[#222222]"
             >
               All products
             </a>
@@ -468,7 +468,7 @@ export default function DefaultTheme({
                 key={category.id}
                 id={`category-${category.id}`}
                 href={`#category-${category.id}`}
-                className="shrink-0 pb-2 text-[11px] font-medium text-[#888888] transition-colors hover:text-[#222222]"
+                className="shrink-0 pb-2 text-[12px] font-medium text-[#888888] transition-colors hover:text-[#222222]"
               >
                 {category.name}
               </a>
@@ -497,7 +497,7 @@ export default function DefaultTheme({
           <div className="mt-12 flex justify-center">
             <a
               href="#collection"
-              className="inline-flex h-11 items-center justify-center border border-[#DDDDDD] px-8 text-[11px] font-semibold text-[#333333] transition-colors hover:border-[#222222]"
+              className="inline-flex h-11 items-center justify-center border border-[#DDDDDD] px-8 text-[12px] font-semibold text-[#333333] transition-colors hover:border-[#222222]"
             >
               Showing {featuredProducts.length} of {products.length} products
             </a>
@@ -516,14 +516,14 @@ export default function DefaultTheme({
         </h2>
 
         {store.description && (
-          <p className="mx-auto mt-5 max-w-xl text-[12px] leading-7 text-[#777777] sm:text-[13px]">
+          <p className="mx-auto mt-5 max-w-xl text-[12px] leading-7 text-[#777777] sm:text-[12px]">
             {store.description}
           </p>
         )}
 
         <Link
           href="#collection"
-          className="mt-8 inline-flex h-11 items-center justify-center bg-[#222222] px-7 text-[11px] font-semibold text-white transition-colors hover:bg-[#444444]"
+          className="mt-8 inline-flex h-11 items-center justify-center bg-[#222222] px-7 text-[12px] font-semibold text-white transition-colors hover:bg-[#444444]"
         >
           Discover the collection
         </Link>
@@ -549,7 +549,7 @@ export default function DefaultTheme({
               </Link>
 
               {store.description && (
-                <p className="mt-4 max-w-xs text-[11px] leading-6 text-[#888888]">
+                <p className="mt-4 max-w-xs text-[12px] leading-6 text-[#888888]">
                   {store.description}
                 </p>
               )}
@@ -563,13 +563,13 @@ export default function DefaultTheme({
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
                     href="/"
-                    className="text-[11px] text-[#888888] hover:text-[#222222]"
+                    className="text-[12px] text-[#888888] hover:text-[#222222]"
                   >
                     Home
                   </Link>
                   <Link
                     href="#collection"
-                    className="text-[11px] text-[#888888] hover:text-[#222222]"
+                    className="text-[12px] text-[#888888] hover:text-[#222222]"
                   >
                     Shop all
                   </Link>
@@ -585,7 +585,7 @@ export default function DefaultTheme({
                     <a
                       key={category.id}
                       href={`#category-${category.id}`}
-                      className="text-[11px] text-[#888888] hover:text-[#222222]"
+                      className="text-[12px] text-[#888888] hover:text-[#222222]"
                     >
                       {category.name}
                     </a>

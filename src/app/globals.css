@@ -211,7 +211,7 @@ a {
 .vb-rating {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   margin-bottom: 29px;
 }
 
@@ -322,7 +322,7 @@ a {
   }
 
   .vb-nav-links a {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .vb-brand {
@@ -345,7 +345,7 @@ a {
   .vb-button-nav {
     min-height: 44px;
     padding-inline: 16px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .vb-hero-content {
@@ -408,7 +408,7 @@ a {
     min-height: 43px;
     padding: 0 15px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .vb-hero-content {
@@ -479,7 +479,7 @@ a {
   }
 
   .vb-button-nav {
-    padding-inline: 11px;
+    padding-inline: 12px;
     font-size: 12px;
   }
 

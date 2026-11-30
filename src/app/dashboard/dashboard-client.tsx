@@ -232,7 +232,7 @@ function PerformanceChart({
 
       {data.length < 2 ? (
         <div className="flex h-[210px] items-center justify-center rounded-lg bg-[#FAFAFA]">
-          <p className="text-[13px] text-[#999]">
+          <p className="text-[12px] text-[#999]">
             Performance data will appear here.
           </p>
         </div>
@@ -299,7 +299,7 @@ function PerformanceChart({
             {data.map((item, index) => (
               <span
                 key={`${item.date}-${index}`}
-                className="text-[11px] text-[#929292]"
+                className="text-[12px] text-[#929292]"
               >
                 {item.date}
               </span>
@@ -324,7 +324,7 @@ function StatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium ${
+      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium ${
         styles[normalized] || "bg-[#f7f7f7] text-[#777]"
       }`}
     >
@@ -664,7 +664,7 @@ export default function DashboardClient({
             </h1>
 
             <div className="mt-1 flex items-center gap-2">
-              <span className="text-[13px] text-[#777]">
+              <span className="text-[12px] text-[#777]">
                 {storeUrl || "Your store URL"}
               </span>
 
@@ -692,7 +692,7 @@ export default function DashboardClient({
             <button
               type="button"
               onClick={() => setDropdownOpen((open) => !open)}
-              className="flex h-[36px] items-center gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[13px] font-medium text-[#444] transition hover:border-[#D2D2D2]"
+              className="flex h-[36px] items-center gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[12px] font-medium text-[#444] transition hover:border-[#D2D2D2]"
             >
               <CalendarDays size={14} className="text-[#888]" />
               {period}
@@ -719,7 +719,7 @@ export default function DashboardClient({
                       setPeriod(option);
                       setDropdownOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-[13px] transition hover:bg-[#FFF5F1] ${
+                    className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-[12px] transition hover:bg-[#FFF5F1] ${
                       period === option
                         ? "font-medium text-[#F75221]"
                         : "text-[#555]"
@@ -748,7 +748,7 @@ export default function DashboardClient({
                           onChange={(event) =>
                             setCustomStart(event.target.value)
                           }
-                          className="h-9 w-full rounded-lg border border-[#dedede] bg-white px-3 text-[13px] text-[#333] outline-none focus:border-[#F75221]"
+                          className="h-9 w-full rounded-lg border border-[#dedede] bg-white px-3 text-[12px] text-[#333] outline-none focus:border-[#F75221]"
                         />
                       </div>
 
@@ -764,13 +764,13 @@ export default function DashboardClient({
                           onChange={(event) =>
                             setCustomEnd(event.target.value)
                           }
-                          className="h-9 w-full rounded-lg border border-[#dedede] bg-white px-3 text-[13px] text-[#333] outline-none focus:border-[#F75221]"
+                          className="h-9 w-full rounded-lg border border-[#dedede] bg-white px-3 text-[12px] text-[#333] outline-none focus:border-[#F75221]"
                         />
                       </div>
                     </div>
 
                     {customRangeInvalid && (
-                      <p className="mt-2 text-[11px] text-[#D14B4B]">
+                      <p className="mt-2 text-[12px] text-[#D14B4B]">
                         Choose a valid date range.
                       </p>
                     )}
@@ -779,7 +779,7 @@ export default function DashboardClient({
                       type="button"
                       onClick={applyCustomRange}
                       disabled={customRangeInvalid}
-                      className="mt-4 flex h-[36px] w-full items-center justify-center rounded-lg bg-[#F75221] px-4 text-[13px] font-medium text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="mt-4 flex h-[36px] w-full items-center justify-center rounded-lg bg-[#F75221] px-4 text-[12px] font-medium text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Apply date range
                     </button>
@@ -799,7 +799,7 @@ export default function DashboardClient({
                 className="rounded-xl border border-[#EAEAEA] bg-white p-1"
               >
                 <div className="px-3 py-1.5">
-                  <span className="text-[13px] font-semibold text-[#555]">
+                  <span className="text-[12px] font-semibold text-[#555]">
                     {metric.label}
                   </span>
                 </div>
@@ -845,7 +845,7 @@ export default function DashboardClient({
 
               <Link
                 href="/dashboard/products"
-                className="text-[13px] font-medium text-[#F75221] hover:text-[#E84618]"
+                className="text-[12px] font-medium text-[#F75221] hover:text-[#E84618]"
               >
                 View all
               </Link>
@@ -859,7 +859,7 @@ export default function DashboardClient({
                     className="mx-auto mb-3 text-[#BBBBBB]"
                     strokeWidth={1.5}
                   />
-                  <p className="text-[13px] text-[#888]">
+                  <p className="text-[12px] text-[#888]">
                     No product sales data yet.
                   </p>
                 </div>
@@ -876,7 +876,7 @@ export default function DashboardClient({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[13px] font-medium text-[#333]">
+                      <p className="truncate text-[12px] font-medium text-[#333]">
                         {product.name}
                       </p>
                       <p className="mt-1 text-[12px] text-[#888]">
@@ -885,7 +885,7 @@ export default function DashboardClient({
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <p className="text-[13px] font-bold text-[#222]">
+                      <p className="text-[12px] font-bold text-[#222]">
                         {formatCurrency(product.revenue, currencyCode)}
                       </p>
                     </div>
@@ -907,7 +907,7 @@ export default function DashboardClient({
 
             <Link
               href="/dashboard/orders"
-              className="text-[13px] font-medium text-[#F75221] transition hover:text-[#E84618]"
+              className="text-[12px] font-medium text-[#F75221] transition hover:text-[#E84618]"
             >
               View all orders
             </Link>
@@ -920,10 +920,10 @@ export default function DashboardClient({
                 strokeWidth={1.5}
                 className="mb-3 text-[#BBBBBB]"
               />
-              <p className="text-[13px] font-medium text-[#555]">
+              <p className="text-[12px] font-medium text-[#555]">
                 No orders yet
               </p>
-              <p className="mt-1 text-[13px] text-[#999]">
+              <p className="mt-1 text-[12px] text-[#999]">
                 Your recent orders will appear here.
               </p>
             </div>
@@ -980,23 +980,23 @@ export default function DashboardClient({
                         }}
                         className="cursor-pointer border-b border-[#F0F0F0] text-left transition hover:bg-[#FCFCFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F75221] last:border-0"
                       >
-                        <td className="px-5 py-4 text-[13px] font-medium text-[#333]">
+                        <td className="px-5 py-4 text-[12px] font-medium text-[#333]">
                           {order.orderNumber || order.id.slice(0, 8)}
                         </td>
 
-                        <td className="px-5 py-4 text-[13px] text-[#555]">
+                        <td className="px-5 py-4 text-[12px] text-[#555]">
                           {order.customer}
                         </td>
 
-                        <td className="max-w-[220px] truncate px-5 py-4 text-[13px] text-[#777]">
+                        <td className="max-w-[220px] truncate px-5 py-4 text-[12px] text-[#777]">
                           {productLabel}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-4 text-[13px] text-[#777]">
+                        <td className="whitespace-nowrap px-5 py-4 text-[12px] text-[#777]">
                           {formatDate(order.date)}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-4 text-[13px] font-medium text-[#333]">
+                        <td className="whitespace-nowrap px-5 py-4 text-[12px] font-medium text-[#333]">
                           {formatCurrency(order.totalAmount, currencyCode)}
                         </td>
 

@@ -99,7 +99,7 @@ export default function StoreSwitcher({
       {open && (
         <div className="absolute bottom-[calc(100%-8px)] left-4 right-4 z-50 overflow-hidden rounded-xl border border-[#eaeaea] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.10)]">
           <div className="border-b border-[#eeeeee] px-4 py-3">
-            <p className="text-[13px] font-semibold text-[#777777]">
+            <p className="text-[12px] font-semibold text-[#777777]">
               SWITCH STORE
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function StoreSwitcher({
                     </span>
                   )}
 
-                  <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#333333]">
+                  <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-[#333333]">
                     {store.name}
                   </span>
 
@@ -154,7 +154,7 @@ export default function StoreSwitcher({
             <Link
               href="/dashboard/stores/new"
               onClick={() => setOpen(false)}
-              className="flex h-[41px] items-center gap-2 rounded-lg px-2.5 text-[13px] font-semibold text-[#F75221] transition hover:bg-[#fff3ef]"
+              className="flex h-[41px] items-center gap-2 rounded-lg px-2.5 text-[12px] font-semibold text-[#F75221] transition hover:bg-[#fff3ef]"
             >
               <Plus size={17} />
               Add new store
@@ -165,10 +165,10 @@ export default function StoreSwitcher({
             <div className="border-t border-[#eeeeee] p-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-[#333333]">
+                  <p className="text-[12px] font-semibold text-[#333333]">
                     Maintenance mode
                   </p>
-                  <p className="mt-1 text-[13px] text-[#999999]">
+                  <p className="mt-1 text-[12px] text-[#999999]">
                     Temporarily hide your storefront
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export default function StoreSwitcher({
           )}
 
           {errorMessage && (
-            <p className="border-t border-[#eeeeee] px-3 py-2 text-[13px] text-[#d94841]">
+            <p className="border-t border-[#eeeeee] px-3 py-2 text-[12px] text-[#d94841]">
               {errorMessage}
             </p>
           )}
@@ -230,11 +230,11 @@ export default function StoreSwitcher({
         )}
 
         <span className="min-w-0 flex-1 text-left">
-          <span className="block truncate text-[13px] font-semibold text-[#333333]">
+          <span className="block truncate text-[12px] font-semibold text-[#333333]">
             {selectedStore?.name ?? "Select a store"}
           </span>
 
-          <span className="mt-0.5 block truncate text-[13px] text-[#999999]">
+          <span className="mt-0.5 block truncate text-[12px] text-[#999999]">
             {selectedStore?.slug ?? "No store selected"}
           </span>
         </span>

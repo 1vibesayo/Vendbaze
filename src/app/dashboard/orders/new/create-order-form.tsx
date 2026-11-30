@@ -90,7 +90,7 @@ type InitialOrder = {
 };
 
 const inputClass =
-  "h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-[13px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]";
+  "h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-[12px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]";
 
 const labelClass =
   "mb-1.5 block text-[12px] font-semibold text-[#57534E]";
@@ -136,7 +136,7 @@ function Dropdown({
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-9 w-full items-center justify-between rounded-lg border bg-white px-4 text-left text-[13px] outline-none transition ${
+        className={`flex h-9 w-full items-center justify-between rounded-lg border bg-white px-4 text-left text-[12px] outline-none transition ${
           open
             ? "border-[#F75221]"
             : "border-[#E7E5E4] hover:border-[#CFCAC5]"
@@ -172,7 +172,7 @@ function Dropdown({
                   onChange(option.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[13px] transition hover:bg-[#FFF4F0] ${
+                className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[12px] transition hover:bg-[#FFF4F0] ${
                   value === option.value
                     ? "font-semibold text-[#F75221]"
                     : "text-[#44403C]"
@@ -579,7 +579,7 @@ export default function CreateOrderForm({
             {isEditing ? "Edit order" : "Create order"}
           </h1>
 
-          <p className="mt-1 text-[13px] text-[#78716C]">
+          <p className="mt-1 text-[12px] text-[#78716C]">
             {isEditing
               ? `Update the details for order ${
                   initialOrder?.order_number || ""
@@ -597,7 +597,7 @@ export default function CreateOrderForm({
               router.push("/dashboard/orders");
             }
           }}
-          className="inline-flex h-9 items-center rounded-lg border border-[#E7E5E4] px-4 text-[13px] font-semibold text-[#57534E] transition hover:bg-[#F7F6F5]"
+          className="inline-flex h-9 items-center rounded-lg border border-[#E7E5E4] px-4 text-[12px] font-semibold text-[#57534E] transition hover:bg-[#F7F6F5]"
         >
           Cancel
         </button>
@@ -617,7 +617,7 @@ export default function CreateOrderForm({
                   </p>
                 </div>
 
-                <span className="whitespace-nowrap rounded-full bg-[#FFF1EC] px-2.5 py-1 text-[11px] font-semibold text-[#F75221]">
+                <span className="whitespace-nowrap rounded-full bg-[#FFF1EC] px-2.5 py-1 text-[12px] font-semibold text-[#F75221]">
                   {items.length} {items.length === 1 ? "item" : "items"}
                 </span>
               </div>
@@ -676,11 +676,11 @@ export default function CreateOrderForm({
                             </div>
 
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-[13px] font-semibold text-[#292524]">
+                              <p className="truncate text-[12px] font-semibold text-[#292524]">
                                 {product.name}
                               </p>
 
-                              <p className="mt-0.5 text-[11px] text-[#78716C]">
+                              <p className="mt-0.5 text-[12px] text-[#78716C]">
                                 {product.sku
                                   ? `SKU: ${product.sku} · `
                                   : ""}
@@ -737,7 +737,7 @@ export default function CreateOrderForm({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-semibold text-[#292524]">
+                        <p className="text-[12px] font-semibold text-[#292524]">
                           {item.product.name}
                         </p>
 
@@ -766,7 +766,7 @@ export default function CreateOrderForm({
                         {item.product.track_inventory &&
                           item.product.stock_quantity !== null &&
                           item.product.variants.length === 0 && (
-                            <p className="mt-1 text-[11px] text-[#78716C]">
+                            <p className="mt-1 text-[12px] text-[#78716C]">
                               {item.product.stock_quantity} in stock
                             </p>
                           )}
@@ -821,7 +821,7 @@ export default function CreateOrderForm({
                         </button>
                       </div>
 
-                      <div className="w-full text-right text-[13px] font-semibold text-[#292524] sm:w-24">
+                      <div className="w-full text-right text-[12px] font-semibold text-[#292524] sm:w-24">
                         {formatMoney(item.lineTotal, currency)}
                       </div>
                     </div>
@@ -836,7 +836,7 @@ export default function CreateOrderForm({
                     />
                   </div>
 
-                  <p className="text-[13px] font-semibold text-[#57534E]">
+                  <p className="text-[12px] font-semibold text-[#57534E]">
                     No products added
                   </p>
 
@@ -1075,7 +1075,7 @@ export default function CreateOrderForm({
                       setCustomerNote(event.target.value)
                     }
                     placeholder="Any instructions or notes from the customer"
-                    className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[13px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
+                    className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[12px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
                   />
                 </div>
 
@@ -1089,7 +1089,7 @@ export default function CreateOrderForm({
                       setMerchantNote(event.target.value)
                     }
                     placeholder="Notes visible only to your store"
-                    className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[13px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
+                    className="w-full resize-y rounded-lg border border-[#E7E5E4] bg-white px-3 py-2.5 text-[12px] text-[#292524] outline-none transition placeholder:text-[#A8A29E] focus:border-[#F75221]"
                   />
                 </div>
               </div>
@@ -1102,7 +1102,7 @@ export default function CreateOrderForm({
                 Order summary
               </h2>
 
-              <div className="mt-5 space-y-3 text-[13px]">
+              <div className="mt-5 space-y-3 text-[12px]">
                 <div className="flex items-center justify-between text-[#78716C]">
                   <span>Subtotal ({items.length} lines)</span>
 
@@ -1144,7 +1144,7 @@ export default function CreateOrderForm({
 
                 <div className="border-t border-[#F0EEEC] pt-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-[#292524]">
+                    <span className="text-[12px] font-bold text-[#292524]">
                       Total
                     </span>
 
@@ -1157,7 +1157,7 @@ export default function CreateOrderForm({
             </section>
 
             <section className={panelClass}>
-              <h3 className="text-[13px] font-bold text-[#292524]">
+              <h3 className="text-[12px] font-bold text-[#292524]">
                 Payment overview
               </h3>
 
@@ -1166,7 +1166,7 @@ export default function CreateOrderForm({
                   Amount paid
                 </span>
 
-                <span className="text-[13px] font-semibold text-[#292524]">
+                <span className="text-[12px] font-semibold text-[#292524]">
                   {formatMoney(
                     paymentStatus === "paid" ? total : 0,
                     currency
@@ -1180,7 +1180,7 @@ export default function CreateOrderForm({
                 </span>
 
                 <span
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                  className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ${
                     paymentStatus === "paid"
                       ? "bg-[#E8F8EF] text-[#218653]"
                       : "bg-[#FFF5E7] text-[#A66A13]"
@@ -1201,7 +1201,7 @@ export default function CreateOrderForm({
             <button
               type="submit"
               disabled={isPending || !items.length}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? (
                 <>
@@ -1216,7 +1216,7 @@ export default function CreateOrderForm({
               )}
             </button>
 
-            <p className="text-center text-[11px] leading-5 text-[#A8A29E]">
+            <p className="text-center text-[12px] leading-5 text-[#A8A29E]">
               {isEditing
                 ? "Changes to this order will be saved to your store."
                 : "The order will be saved with your selected status."}

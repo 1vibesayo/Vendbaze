@@ -35,7 +35,7 @@ function QueryError({
         </p>
 
         {details && (
-          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#f8f8f8] p-4 text-[13px] text-[#444444]">
+          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#f8f8f8] p-4 text-[12px] text-[#444444]">
             {details}
           </pre>
         )}
@@ -88,7 +88,7 @@ export default async function EditProductPage({
           <h1 className="text-[18px] font-semibold text-[#222222]">
             No store selected
           </h1>
-          <p className="mt-2 text-[13px] text-[#777777]">
+          <p className="mt-2 text-[12px] text-[#777777]">
             Select a store before editing a product.
           </p>
         </div>

@@ -248,7 +248,7 @@ function SummaryCard({
             className="rounded-xl border border-[#EAEAEA] bg-white p-1"
           >
             <div className="rounded-lg bg-white px-3 pb-2 pt-3">
-              <p className="text-[13px] font-semibold text-[#555555]">
+              <p className="text-[12px] font-semibold text-[#555555]">
                 {label}
               </p>
             </div>
@@ -305,7 +305,7 @@ function CustomDropdown({
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[13px] text-[#444444] transition hover:border-[#cfcfcf] sm:min-w-[125px]"
+        className="inline-flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[12px] text-[#444444] transition hover:border-[#cfcfcf] sm:min-w-[125px]"
       >
         <span className="truncate">{selected?.label ?? "All"}</span>
 
@@ -327,7 +327,7 @@ function CustomDropdown({
                 onChange(option.value);
                 setOpen(false);
               }}
-              className={`flex w-full whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-[13px] transition ${
+              className={`flex w-full whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-[12px] transition ${
                 value === option.value
                   ? "bg-[#FFF0EB] font-medium text-[#F75221]"
                   : "text-[#444444] hover:bg-[#F7F7F7]"
@@ -517,7 +517,7 @@ function DateRangePicker({
             setOpen(false);
           }
         }}
-        className={`inline-flex h-9 items-center gap-1.5 rounded-lg border bg-white px-2.5 text-[12px] transition sm:px-3.5 sm:text-[13px] ${
+        className={`inline-flex h-9 items-center gap-1.5 rounded-lg border bg-white px-2.5 text-[12px] transition sm:px-3.5 sm:text-[12px] ${
           range.start
             ? "border-[#F75221] text-[#F75221]"
             : "border-[#E7E7E7] text-[#444444] hover:border-[#cfcfcf]"
@@ -843,7 +843,7 @@ function ImportOrdersModal({
               <Upload size={19} />
             </span>
 
-            <span className="text-[13px] font-semibold text-[#333333]">
+            <span className="text-[12px] font-semibold text-[#333333]">
               {isDragging
                 ? "Drop your CSV file here"
                 : "Drop your CSV file here or browse"}
@@ -873,7 +873,7 @@ function ImportOrdersModal({
               />
 
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-[#333333]">
+                <p className="truncate text-[12px] font-medium text-[#333333]">
                   {fileName}
                 </p>
 
@@ -960,7 +960,7 @@ function ImportOrdersModal({
 
                 {preview.length > 0 && (
                   <div className="border-t border-[#EEEEEE] px-3 py-2">
-                    <p className="text-[11px] text-[#999999]">
+                    <p className="text-[12px] text-[#999999]">
                       Showing {preview.length} of {preview.length} preview rows.
                     </p>
                   </div>
@@ -974,7 +974,7 @@ function ImportOrdersModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 rounded-lg border border-[#E7E7E7] px-4 text-[13px] font-medium text-[#555555] hover:bg-[#F8F8F8]"
+            className="h-9 rounded-lg border border-[#E7E7E7] px-4 text-[12px] font-medium text-[#555555] hover:bg-[#F8F8F8]"
           >
             Close
           </button>
@@ -1149,7 +1149,7 @@ export default function OrdersTable({
             Orders
           </h1>
 
-          <p className="mt-1 text-[13px] text-[#777777]">
+          <p className="mt-1 text-[12px] text-[#777777]">
             Manage and keep track of your store orders.
           </p>
         </div>
@@ -1158,7 +1158,7 @@ export default function OrdersTable({
           <button
             type="button"
             onClick={() => setShowImport(true)}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[13px] font-medium text-[#444444] transition hover:border-[#F75221] hover:text-[#F75221]"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E7E7E7] bg-white px-4 text-[12px] font-medium text-[#444444] transition hover:border-[#F75221] hover:text-[#F75221]"
           >
             <Upload size={15} />
             Import orders
@@ -1166,7 +1166,7 @@ export default function OrdersTable({
 
           <Link
             href="/dashboard/orders/new"
-            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#E84618]"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#E84618]"
           >
             Create order
           </Link>
@@ -1214,7 +1214,7 @@ export default function OrdersTable({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search orders"
-                className="h-9 w-full rounded-lg border border-[#E7E7E7] bg-white pl-9 pr-3 text-[13px] text-[#333333] outline-none transition placeholder:text-[#A0A0A0] focus:border-[#F75221]"
+                className="h-9 w-full rounded-lg border border-[#E7E7E7] bg-white pl-9 pr-3 text-[12px] text-[#333333] outline-none transition placeholder:text-[#A0A0A0] focus:border-[#F75221]"
               />
 
               {search && (
@@ -1268,7 +1268,7 @@ export default function OrdersTable({
               No orders yet
             </h3>
 
-            <p className="mt-2 max-w-[340px] text-[13px] leading-6 text-[#888888]">
+            <p className="mt-2 max-w-[340px] text-[12px] leading-6 text-[#888888]">
               Orders placed by customers will appear here.
             </p>
           </div>
@@ -1280,7 +1280,7 @@ export default function OrdersTable({
               No matching orders
             </h3>
 
-            <p className="mt-1 text-[13px] text-[#888888]">
+            <p className="mt-1 text-[12px] text-[#888888]">
               Try changing your search or filters.
             </p>
 
@@ -1288,7 +1288,7 @@ export default function OrdersTable({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 text-[13px] font-semibold text-[#F75221] hover:text-[#E84618]"
+                className="mt-4 text-[12px] font-semibold text-[#F75221] hover:text-[#E84618]"
               >
                 Clear filters
               </button>
@@ -1367,7 +1367,7 @@ export default function OrdersTable({
                         </td>
 
                         <td className="px-4 py-4">
-                          <p className="text-[13px] font-semibold text-[#292929]">
+                          <p className="text-[12px] font-semibold text-[#292929]">
                             #{order.order_number || order.id.slice(0, 8)}
                           </p>
 
@@ -1377,13 +1377,13 @@ export default function OrdersTable({
                         </td>
 
                         <td className="whitespace-nowrap px-4 py-4">
-                          <p className="text-[13px] text-[#444444]">
+                          <p className="text-[12px] text-[#444444]">
                             {formatDate(order.created_at)}
                           </p>
                         </td>
 
                         <td className="px-4 py-4">
-                          <p className="max-w-[190px] truncate text-[13px] font-medium text-[#333333]">
+                          <p className="max-w-[190px] truncate text-[12px] font-medium text-[#333333]">
                             {order.customer_name || "Customer"}
                           </p>
 
@@ -1394,12 +1394,12 @@ export default function OrdersTable({
                           </p>
                         </td>
 
-                        <td className="px-4 py-4 text-[13px] tabular-nums text-[#555555]">
+                        <td className="px-4 py-4 text-[12px] tabular-nums text-[#555555]">
                           {order.item_count}
                         </td>
 
                         <td className="whitespace-nowrap px-4 py-4">
-                          <p className="text-[13px] font-semibold tabular-nums text-[#292929]">
+                          <p className="text-[12px] font-semibold tabular-nums text-[#292929]">
                             {formatPrice(order.total_amount, currency)}
                           </p>
                         </td>
@@ -1437,7 +1437,7 @@ export default function OrdersTable({
 
       {selectedIds.length > 0 && (
          <div className="fixed bottom-6 left-1/2 z-40 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center justify-between gap-0 rounded-xl border border-[#333333] bg-[#1F1F1F] p-1 shadow-[0_8px_35px_rgba(0,0,0,0.3)] sm:gap-3 sm:pl-4 sm:pr-1">
-  <span className="whitespace-nowrap px-2 text-[12px] font-medium text-white sm:text-[13px]">
+  <span className="whitespace-nowrap px-2 text-[12px] font-medium text-white sm:text-[12px]">
     {selectedIds.length}
   </span>
 

@@ -45,7 +45,7 @@ export default function UserMenu({
         onClick={() => setIsOpen((current) => !current)}
         className="flex h-[41px] w-fit items-center gap-2 rounded-lg px-1.5 transition hover:bg-[#fafafa]"
       >
-        <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#fff0e9] text-[13px] font-bold text-[#f75221]">
+        <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#fff0e9] text-[12px] font-bold text-[#f75221]">
           {avatarUrl ? (
             <Image
               src={avatarUrl}
@@ -73,7 +73,7 @@ export default function UserMenu({
           <Link
             href="/dashboard/settings/profile"
             onClick={() => setIsOpen(false)}
-            className="flex h-[41px] items-center gap-3 rounded-lg px-3 text-[13px] font-medium text-[#444] transition hover:bg-[#f8f8f8]"
+            className="flex h-[41px] items-center gap-3 rounded-lg px-3 text-[12px] font-medium text-[#444] transition hover:bg-[#f8f8f8]"
           >
             <UserRound size={16} strokeWidth={1.8} />
             My profile
@@ -85,7 +85,7 @@ export default function UserMenu({
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="flex h-[41px] w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] font-medium text-[#e04436] transition hover:bg-[#fff4f2] disabled:opacity-50"
+            className="flex h-[41px] w-full items-center gap-3 rounded-lg px-3 text-left text-[12px] font-medium text-[#e04436] transition hover:bg-[#fff4f2] disabled:opacity-50"
           >
             <LogOut size={16} strokeWidth={1.8} />
             {isLoggingOut ? "Logging out..." : "Log out"}

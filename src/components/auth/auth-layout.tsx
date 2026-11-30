@@ -99,7 +99,7 @@ export default function AuthLayout({
         </div>
 
         {/* Footer */}
-        <footer className="flex shrink-0 flex-col items-center justify-between gap-2 pb-1 text-[11px] text-[#666666] sm:flex-row">
+        <footer className="flex shrink-0 flex-col items-center justify-between gap-2 pb-1 text-[12px] text-[#666666] sm:flex-row">
           <p>2026 Vendbaze. All rights reserved.</p>
 
           <div className="flex items-center gap-2.5">

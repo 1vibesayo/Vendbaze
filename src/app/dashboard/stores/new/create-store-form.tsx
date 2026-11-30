@@ -123,7 +123,7 @@ export default function CreateStoreForm() {
               YOUR STOREFRONT ADDRESS
             </p>
 
-            <p className="mt-2 break-all text-[13px] font-semibold text-[#333]">
+            <p className="mt-2 break-all text-[12px] font-semibold text-[#333]">
               {state.store.slug}.vendbaze.com
             </p>
 

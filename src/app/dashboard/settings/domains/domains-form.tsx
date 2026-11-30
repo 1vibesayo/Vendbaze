@@ -45,10 +45,10 @@ type RegistrationDetails = {
 };
 
 const inputClass =
-  "h-[36px] w-full rounded-lg border border-[#DEDEDE] bg-white px-4 text-[14px] font-normal text-[#333333] outline-none placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221]";
+  "h-[36px] w-full rounded-lg border border-[#DEDEDE] bg-white px-4 text-[14px] font-normal text-[#333333] outline-none placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221]";
 
 const labelClass =
-  "mb-1.5 block text-[13px] font-medium text-[#333333]";
+  "mb-1.5 block text-[12px] font-medium text-[#333333]";
 
 export default function DomainsForm({
   store,
@@ -200,7 +200,7 @@ export default function DomainsForm({
             <h2 className="text-[16px] font-semibold text-[#222222]">
               Your Vendbaze domain
             </h2>
-            <p className="mt-1 text-[13px] leading-6 text-[#777777]">
+            <p className="mt-1 text-[12px] leading-6 text-[#777777]">
               Every store gets a free Vendbaze address. You can use this
               address alongside a custom domain.
             </p>
@@ -213,10 +213,10 @@ export default function DomainsForm({
 
         <div className="flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
           <div className="min-w-0 flex-1">
-            <p className="mb-1 text-[13px] font-medium text-[#555555]">
+            <p className="mb-1 text-[12px] font-medium text-[#555555]">
               Storefront address
             </p>
-            <p className="break-all text-[13px] font-medium text-[#222222]">
+            <p className="break-all text-[12px] font-medium text-[#222222]">
               {defaultDomain}
             </p>
           </div>
@@ -225,7 +225,7 @@ export default function DomainsForm({
             <button
               type="button"
               onClick={() => void copyText(`https://${defaultDomain}`)}
-              className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[13px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
+              className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[12px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
             >
               <Copy size={15} />
               Copy link
@@ -236,7 +236,7 @@ export default function DomainsForm({
               onClick={() =>
                 setNotice(`Storefront address: https://${defaultDomain}`)
               }
-              className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[13px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
+              className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[12px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
             >
               <ExternalLink size={15} />
               Preview
@@ -256,13 +256,13 @@ export default function DomainsForm({
             <h2 className="text-[16px] font-semibold text-[#222222]">
               Custom domain
             </h2>
-            <p className="mt-1 text-[13px] leading-6 text-[#777777]">
+            <p className="mt-1 text-[12px] leading-6 text-[#777777]">
               Use a domain you already own for your {store.name} storefront.
             </p>
           </div>
 
           <span
-            className={`rounded-full px-3 py-1 text-[13px] font-medium ${
+            className={`rounded-full px-3 py-1 text-[12px] font-medium ${
               connected
                 ? "bg-[#E9F8EF] text-[#23834D]"
                 : "bg-[#F4F4F4] text-[#666666]"
@@ -286,7 +286,7 @@ export default function DomainsForm({
                     Upgrade to use a custom domain
                   </h3>
 
-                  <p className="mt-1 text-[13px] leading-6 text-[#777777]">
+                  <p className="mt-1 text-[12px] leading-6 text-[#777777]">
                     Custom domains are available on Starter and Growth
                     plans. Upgrade your subscription to connect or register
                     your own domain for this storefront.
@@ -294,7 +294,7 @@ export default function DomainsForm({
 
                   <a
                     href="/dashboard/settings/subscriptions"
-                    className="mt-4 inline-flex h-[36px] w-fit items-center justify-center rounded-lg bg-[#F75221] px-5 text-[13px] font-semibold text-white hover:bg-[#E84919]"
+                    className="mt-4 inline-flex h-[36px] w-fit items-center justify-center rounded-lg bg-[#F75221] px-5 text-[12px] font-semibold text-white hover:bg-[#E84919]"
                   >
                     View plans
                   </a>
@@ -328,7 +328,7 @@ export default function DomainsForm({
                 <button
                   type="button"
                   onClick={handleConnect}
-                  className="h-[36px] w-fit shrink-0 rounded-lg bg-[#F75221] px-5 text-[13px] font-semibold text-white hover:bg-[#E84919]"
+                  className="h-[36px] w-fit shrink-0 rounded-lg bg-[#F75221] px-5 text-[12px] font-semibold text-white hover:bg-[#E84919]"
                 >
                   Connect domain
                 </button>
@@ -339,7 +339,7 @@ export default function DomainsForm({
                   size={16}
                   className="mt-0.5 shrink-0 text-[#777777]"
                 />
-                <p className="text-[13px] leading-6 text-[#777777]">
+                <p className="text-[12px] leading-6 text-[#777777]">
                   You must own the domain or have access to its DNS settings.
                   You can connect a domain purchased from any registrar.
                 </p>
@@ -348,7 +348,7 @@ export default function DomainsForm({
 
             <div className="flex items-center gap-3">
               <div className="h-px flex-1 bg-[#EEEEEE]" />
-              <span className="text-[13px] text-[#999999]">OR</span>
+              <span className="text-[12px] text-[#999999]">OR</span>
               <div className="h-px flex-1 bg-[#EEEEEE]" />
             </div>
 
@@ -362,7 +362,7 @@ export default function DomainsForm({
                   <h3 className="text-[14px] font-semibold text-[#333333]">
                     Don&apos;t have a domain yet?
                   </h3>
-                  <p className="mt-1 text-[13px] leading-5 text-[#777777]">
+                  <p className="mt-1 text-[12px] leading-5 text-[#777777]">
                     Find and register a new domain for your store.
                   </p>
                 </div>
@@ -371,7 +371,7 @@ export default function DomainsForm({
               <button
                 type="button"
                 onClick={openRegistration}
-                className="flex h-[36px] w-fit shrink-0 items-center justify-center gap-2 rounded-lg border border-[#F75221] px-5 text-[13px] font-semibold text-[#F75221] transition hover:bg-[#FFF5F1]"
+                className="flex h-[36px] w-fit shrink-0 items-center justify-center gap-2 rounded-lg border border-[#F75221] px-5 text-[12px] font-semibold text-[#F75221] transition hover:bg-[#FFF5F1]"
               >
                 <Search size={15} />
                 Register a new domain
@@ -382,7 +382,7 @@ export default function DomainsForm({
           <div className="px-5 py-5 sm:px-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] text-[#777777]">
+                <p className="text-[12px] text-[#777777]">
                   Connected domain
                 </p>
                 <p className="mt-1 break-all text-[15px] font-semibold text-[#222222]">
@@ -393,7 +393,7 @@ export default function DomainsForm({
               <button
                 type="button"
                 onClick={() => setShowDns(!showDns)}
-                className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[13px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
+                className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#DEDEDE] px-5 text-[12px] font-medium text-[#444444] hover:bg-[#FAFAFA]"
               >
                 DNS instructions
                 <ChevronDown
@@ -411,7 +411,7 @@ export default function DomainsForm({
                   setDomain("");
                   setShowDns(false);
                 }}
-                className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#F2DADA] px-5 text-[13px] font-medium text-[#B02D3E] hover:bg-[#FFF7F7]"
+                className="flex h-[36px] w-fit items-center gap-2 rounded-lg border border-[#F2DADA] px-5 text-[12px] font-medium text-[#B02D3E] hover:bg-[#FFF7F7]"
               >
                 <Trash2 size={15} />
                 Disconnect
@@ -424,7 +424,7 @@ export default function DomainsForm({
                   DNS records
                 </h3>
 
-                <p className="mt-1 text-[13px] leading-6 text-[#777777]">
+                <p className="mt-1 text-[12px] leading-6 text-[#777777]">
                   These are example placeholders. Actual DNS values will be
                   provided when domain services are implemented.
                 </p>
@@ -432,7 +432,7 @@ export default function DomainsForm({
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[440px] text-left">
                     <thead>
-                      <tr className="border-b border-[#EEEEEE] text-[13px] text-[#777777]">
+                      <tr className="border-b border-[#EEEEEE] text-[12px] text-[#777777]">
                         <th className="pb-3 pr-4 font-medium">Type</th>
                         <th className="pb-3 pr-4 font-medium">Name</th>
                         <th className="pb-3 font-medium">Value</th>
@@ -440,13 +440,13 @@ export default function DomainsForm({
                     </thead>
 
                     <tbody>
-                      <tr className="text-[13px] text-[#444444]">
+                      <tr className="text-[12px] text-[#444444]">
                         <td className="py-3 pr-4 font-medium">CNAME</td>
                         <td className="py-3 pr-4">www</td>
                         <td className="py-3">Provided during setup</td>
                       </tr>
 
-                      <tr className="border-t border-[#EEEEEE] text-[13px] text-[#444444]">
+                      <tr className="border-t border-[#EEEEEE] text-[12px] text-[#444444]">
                         <td className="py-3 pr-4 font-medium">TXT</td>
                         <td className="py-3 pr-4">_vendbaze</td>
                         <td className="py-3">Verification token</td>
@@ -472,18 +472,18 @@ export default function DomainsForm({
               Domain security
             </h2>
 
-            <p className="mt-1 text-[13px] leading-6 text-[#777777]">
+            <p className="mt-1 text-[12px] leading-6 text-[#777777]">
               Your storefront will be served over HTTPS after your custom
               domain has been verified and its SSL certificate is active.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-              <div className="flex items-center gap-2 text-[13px] text-[#555555]">
+              <div className="flex items-center gap-2 text-[12px] text-[#555555]">
                 <LockKeyhole size={16} className="text-[#777777]" />
                 SSL certificate
               </div>
 
-              <div className="flex items-center gap-2 text-[13px] text-[#555555]">
+              <div className="flex items-center gap-2 text-[12px] text-[#555555]">
                 <ShieldCheck size={16} className="text-[#777777]" />
                 Domain verification
               </div>
@@ -522,7 +522,7 @@ export default function DomainsForm({
                   >
                     Register a domain
                   </h2>
-                  <p className="mt-1 text-[13px] text-[#777777]">
+                  <p className="mt-1 text-[12px] text-[#777777]">
                     Get a new domain for your storefront.
                   </p>
                 </div>
@@ -544,7 +544,7 @@ export default function DomainsForm({
                 {[1, 2, 3].map((step) => (
                   <div key={step} className="flex flex-1 items-center gap-2">
                     <div
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${
                         registrationStep >= step
                           ? "bg-[#F75221] text-white"
                           : "bg-[#F1F1F1] text-[#999999]"
@@ -558,7 +558,7 @@ export default function DomainsForm({
                     </div>
 
                     <span
-                      className={`hidden text-[13px] sm:block ${
+                      className={`hidden text-[12px] sm:block ${
                         registrationStep >= step
                           ? "font-medium text-[#333333]"
                           : "text-[#999999]"
@@ -585,7 +585,7 @@ export default function DomainsForm({
                     What domain would you like?
                   </h3>
 
-                  <p className="mt-1.5 text-[13px] leading-6 text-[#777777]">
+                  <p className="mt-1.5 text-[12px] leading-6 text-[#777777]">
                     Enter the domain name you want for your store. You can
                     include an extension such as .com, .store or .ng.
                   </p>
@@ -619,7 +619,7 @@ export default function DomainsForm({
                       size={16}
                       className="mt-0.5 shrink-0 text-[#777777]"
                     />
-                    <p className="text-[13px] leading-5 text-[#777777]">
+                    <p className="text-[12px] leading-5 text-[#777777]">
                       Domain availability and pricing will be checked
                       through our domain registrar when this feature is
                       implemented.
@@ -643,7 +643,7 @@ export default function DomainsForm({
                   <button
                     type="button"
                     onClick={() => setRegistrationStep(1)}
-                    className="mb-4 flex items-center gap-1.5 text-[13px] font-medium text-[#777777] hover:text-[#F75221]"
+                    className="mb-4 flex items-center gap-1.5 text-[12px] font-medium text-[#777777] hover:text-[#F75221]"
                   >
                     <ArrowLeft size={15} />
                     Back to domain
@@ -653,7 +653,7 @@ export default function DomainsForm({
                     Registration details
                   </h3>
 
-                  <p className="mt-1.5 text-[13px] leading-6 text-[#777777]">
+                  <p className="mt-1.5 text-[12px] leading-6 text-[#777777]">
                     Enter the contact information to associate with this
                     domain registration.
                   </p>
@@ -769,7 +769,7 @@ export default function DomainsForm({
                   <button
                     type="button"
                     onClick={() => setRegistrationStep(2)}
-                    className="mb-4 flex items-center gap-1.5 text-[13px] font-medium text-[#777777] hover:text-[#F75221]"
+                    className="mb-4 flex items-center gap-1.5 text-[12px] font-medium text-[#777777] hover:text-[#F75221]"
                   >
                     <ArrowLeft size={15} />
                     Back to details
@@ -779,7 +779,7 @@ export default function DomainsForm({
                     Review your details
                   </h3>
 
-                  <p className="mt-1.5 text-[13px] leading-6 text-[#777777]">
+                  <p className="mt-1.5 text-[12px] leading-6 text-[#777777]">
                     Confirm the information below before proceeding.
                   </p>
 
@@ -790,7 +790,7 @@ export default function DomainsForm({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-[13px] text-[#777777]">
+                        <p className="text-[12px] text-[#777777]">
                           Domain name
                         </p>
                         <p className="mt-0.5 break-all text-[15px] font-semibold text-[#222222]">
@@ -801,7 +801,7 @@ export default function DomainsForm({
 
                     <div className="space-y-3 p-4">
                       <div>
-                        <p className="text-[13px] text-[#999999]">
+                        <p className="text-[12px] text-[#999999]">
                           Registrant name
                         </p>
                         <p className="mt-0.5 text-[14px] font-medium text-[#333333]">
@@ -811,7 +811,7 @@ export default function DomainsForm({
                       </div>
 
                       <div>
-                        <p className="text-[13px] text-[#999999]">
+                        <p className="text-[12px] text-[#999999]">
                           Email address
                         </p>
                         <p className="mt-0.5 break-all text-[14px] font-medium text-[#333333]">
@@ -820,7 +820,7 @@ export default function DomainsForm({
                       </div>
 
                       <div>
-                        <p className="text-[13px] text-[#999999]">
+                        <p className="text-[12px] text-[#999999]">
                           Phone number
                         </p>
                         <p className="mt-0.5 text-[14px] font-medium text-[#333333]">
@@ -829,7 +829,7 @@ export default function DomainsForm({
                       </div>
 
                       <div>
-                        <p className="text-[13px] text-[#999999]">
+                        <p className="text-[12px] text-[#999999]">
                           Country
                         </p>
                         <p className="mt-0.5 text-[14px] font-medium text-[#333333]">
@@ -844,7 +844,7 @@ export default function DomainsForm({
                       size={16}
                       className="mt-0.5 shrink-0 text-[#F75221]"
                     />
-                    <p className="text-[13px] leading-5 text-[#777777]">
+                    <p className="text-[12px] leading-5 text-[#777777]">
                       This is a registration preview. Domain availability,
                       pricing, payment and final registration will be
                       handled through our registrar integration.
@@ -864,7 +864,7 @@ export default function DomainsForm({
             </div>
 
             <div className="border-t border-[#EEEEEE] px-5 py-3 sm:px-6">
-              <p className="text-center text-[13px] text-[#999999]">
+              <p className="text-center text-[12px] text-[#999999]">
                 Domain registration is not active yet.
               </p>
             </div>
@@ -883,7 +883,7 @@ export default function DomainsForm({
             className="mt-0.5 shrink-0 text-[#F75221]"
           />
 
-          <p className="flex-1 text-[13px] leading-5 text-[#333333]">
+          <p className="flex-1 text-[12px] leading-5 text-[#333333]">
             {notice}
           </p>
 

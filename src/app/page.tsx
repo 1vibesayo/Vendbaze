@@ -213,7 +213,7 @@ const growthTools = [
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E94F20]">
+    <div className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[#E94F20]">
       <span className="h-1.5 w-1.5 rounded-full bg-[#F75221]" />
       {children}
     </div>
@@ -232,7 +232,7 @@ function PrimaryButton({
   return (
     <Link
       href={href}
-      className={`inline-flex h-9 w-fit items-center justify-center gap-2 rounded-[7px] bg-[#F75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#DF4619] ${className}`}
+      className={`inline-flex h-9 w-fit items-center justify-center gap-2 rounded-[7px] bg-[#F75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#DF4619] ${className}`}
     >
       {children}
       <ArrowUpRight size={15} />
@@ -419,7 +419,7 @@ export default function HomePage() {
           ].map(({ Icon, label }) => (
             <div key={label} className="flex items-center justify-center gap-2.5">
               <Icon size={18} className="shrink-0 text-[#F75221]" />
-              <span className="text-[12px] font-semibold text-[#555] sm:text-[13px]">
+              <span className="text-[12px] font-semibold text-[#555] sm:text-[12px]">
                 {label}
               </span>
             </div>
@@ -445,7 +445,7 @@ export default function HomePage() {
             </p>
             <a
               href="#how-it-works"
-              className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-[#E94F20] transition hover:gap-3"
+              className="mt-7 inline-flex items-center gap-2 text-[12px] font-semibold text-[#E94F20] transition hover:gap-3"
             >
               See how it works <ArrowRight size={16} />
             </a>
@@ -466,7 +466,7 @@ export default function HomePage() {
                 a business in motion.
               </h2>
             </div>
-            <p className="max-w-[340px] text-[13px] leading-6 text-[#77716B]">
+            <p className="max-w-[340px] text-[12px] leading-6 text-[#77716B]">
               From the first product you upload to the orders that keep coming
               in, stay in control of the details.
             </p>
@@ -534,7 +534,7 @@ export default function HomePage() {
               <h3 className="mt-9 text-[28px] font-semibold tracking-[-0.06em] sm:text-[34px]">
                 Products they can hold.
               </h3>
-              <p className="mt-3 max-w-[410px] text-[13px] leading-6 text-white/55">
+              <p className="mt-3 max-w-[410px] text-[12px] leading-6 text-white/55">
                 Keep the details of the products you package, ship and deliver
                 organised in one catalogue.
               </p>
@@ -569,7 +569,7 @@ export default function HomePage() {
               <h3 className="mt-9 text-[28px] font-semibold tracking-[-0.06em] sm:text-[34px]">
                 Products they can download.
               </h3>
-              <p className="mt-3 max-w-[410px] text-[13px] leading-6 text-white/55">
+              <p className="mt-3 max-w-[410px] text-[12px] leading-6 text-white/55">
                 Sell digital goods and give customers access to the content
                 they purchase.
               </p>
@@ -733,13 +733,13 @@ export default function HomePage() {
                 "Link directly to WhatsApp or another destination",
                 "Connect physical interactions to your online presence",
               ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-[13px] text-[#555]">
+                <li key={item} className="flex items-center gap-3 text-[12px] text-[#555]">
                   <Check size={16} className="text-[#F75221]" />
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-7 text-[11px] text-[#999]">
+            <p className="mt-7 text-[12px] text-[#999]">
               VendTag is available on the Growth plan.
             </p>
           </div>
@@ -758,7 +758,7 @@ export default function HomePage() {
             <div className="absolute bottom-6 right-6 rounded-xl border border-white bg-white/90 px-4 py-3 shadow-lg">
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-[#20A66A]" />
-                <span className="text-[11px] font-semibold text-[#333]">Ready to connect</span>
+                <span className="text-[12px] font-semibold text-[#333]">Ready to connect</span>
               </div>
             </div>
           </div>
@@ -812,7 +812,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <h3 className="mt-7 text-[19px] font-bold">{step.title}</h3>
-                  <p className="mt-3 max-w-[310px] text-[13px] leading-6 text-white/55">
+                  <p className="mt-3 max-w-[310px] text-[12px] leading-6 text-white/55">
                     {step.text}
                   </p>
                 </div>
@@ -889,7 +889,7 @@ export default function HomePage() {
                     {plan.prices[billing]}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#999]">
+                <p className="mt-1 text-[12px] text-[#999]">
                   {plan.name === "Free"
                     ? "No payment required"
                     : billing === "monthly"
@@ -904,7 +904,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/sign-up"
-                  className={`mt-6 inline-flex h-9 w-full items-center justify-center gap-2 rounded-[7px] px-5 text-[13px] font-semibold transition ${
+                  className={`mt-6 inline-flex h-9 w-full items-center justify-center gap-2 rounded-[7px] px-5 text-[12px] font-semibold transition ${
                     plan.featured
                       ? "bg-[#F75221] text-white hover:bg-[#DF4619]"
                       : "border border-[#DAD6D0] bg-white text-[#222] hover:border-[#F75221] hover:text-[#F75221]"
@@ -913,7 +913,7 @@ export default function HomePage() {
                   {plan.cta} <ArrowUpRight size={14} />
                 </Link>
                 <div className="my-7 border-t border-[#EAE7E2]" />
-                <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#999]">
+                <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.1em] text-[#999]">
                   What's included
                 </p>
                 <ul className="space-y-3">
@@ -933,7 +933,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <p className="mt-7 text-center text-[11px] leading-5 text-[#999]">
+          <p className="mt-7 text-center text-[12px] leading-5 text-[#999]">
             Free is a permanent plan, not a trial. Paid plan access and
             features are subject to the applicable subscription terms.
           </p>
@@ -952,7 +952,7 @@ export default function HomePage() {
               <br />
               wondering.
             </h2>
-            <p className="mt-5 max-w-[350px] text-[13px] leading-6 text-[#777]">
+            <p className="mt-5 max-w-[350px] text-[12px] leading-6 text-[#777]">
               Find out more about setting up your store, choosing a plan and
               selling with Vendbaze.
             </p>
@@ -974,7 +974,7 @@ export default function HomePage() {
                 open={index === 0}
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left">
-                  <span className="text-[13px] font-semibold text-[#252525] sm:text-[14px]">
+                  <span className="text-[12px] font-semibold text-[#252525] sm:text-[14px]">
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -997,26 +997,26 @@ export default function HomePage() {
           <div className="pointer-events-none absolute -left-20 -top-32 h-[320px] w-[320px] rounded-full border border-white/15" />
           <div className="pointer-events-none absolute -right-20 -bottom-48 h-[420px] w-[420px] rounded-full border border-white/15" />
           <div className="relative mx-auto max-w-[760px]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-white/75">
               Your next chapter starts here
             </p>
             <h2 className="mt-5 text-[clamp(38px,5.5vw,66px)] font-semibold leading-[0.98] tracking-[-0.07em]">
               Give your business a place to grow.
             </h2>
-            <p className="mx-auto mt-5 max-w-[520px] text-[13px] leading-6 text-white/80 sm:text-[14px]">
+            <p className="mx-auto mt-5 max-w-[520px] text-[12px] leading-6 text-white/80 sm:text-[14px]">
               Bring your products together, make it easier for customers to
               shop and take the next step with Vendbaze.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/sign-up"
-                className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-white px-5 text-[13px] font-semibold text-[#F75221] transition hover:bg-[#FFF1EB]"
+                className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-white px-5 text-[12px] font-semibold text-[#F75221] transition hover:bg-[#FFF1EB]"
               >
                 Create your free store <ArrowUpRight size={15} />
               </Link>
               <a
                 href="#pricing"
-                className="inline-flex h-9 items-center rounded-[7px] border border-white/50 px-5 text-[13px] font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex h-9 items-center rounded-[7px] border border-white/50 px-5 text-[12px] font-semibold text-white transition hover:bg-white/10"
               >
                 Explore plans
               </a>
@@ -1103,10 +1103,10 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#EEECE8] pt-6 sm:flex-row sm:items-center">
-            <p className="text-[11px] text-[#999]">
+            <p className="text-[12px] text-[#999]">
               © {new Date().getFullYear()} Vendbaze. All rights reserved.
             </p>
-            <p className="text-[11px] text-[#999]">
+            <p className="text-[12px] text-[#999]">
               Built for businesses moving forward.
             </p>
           </div>

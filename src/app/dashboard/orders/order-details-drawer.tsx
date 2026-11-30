@@ -134,7 +134,7 @@ function Section({
 }) {
   return (
     <section className="border-b border-[#EEEEEE] px-5 py-5">
-      <h3 className="mb-4 text-[13px] font-semibold text-[#292929]">
+      <h3 className="mb-4 text-[12px] font-semibold text-[#292929]">
         {title}
       </h3>
       {children}
@@ -383,7 +383,7 @@ export default function OrderDetailsDrawer({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-medium text-[#333333]">
+                      <p className="text-[12px] font-medium text-[#333333]">
                         {item.product_name || "Product"}
                       </p>
 
@@ -404,7 +404,7 @@ export default function OrderDetailsDrawer({
                       </p>
                     </div>
 
-                    <p className="shrink-0 text-[13px] font-semibold tabular-nums text-[#292929]">
+                    <p className="shrink-0 text-[12px] font-semibold tabular-nums text-[#292929]">
                       {price(item.line_total, currency)}
                     </p>
                   </div>
@@ -434,7 +434,7 @@ export default function OrderDetailsDrawer({
             <div className="my-3 border-t border-dashed border-[#E5E5E5]" />
 
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[13px] font-semibold text-[#333333]">
+              <span className="text-[12px] font-semibold text-[#333333]">
                 Total
               </span>
               <span className="text-[17px] font-semibold tabular-nums text-[#222222]">

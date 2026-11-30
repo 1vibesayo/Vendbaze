@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import Image from "next/image";
@@ -223,7 +223,7 @@ export default function MobileSidebar({
                       router.push("/dashboard");
                     }
                   }}
-                  className="flex h-9 items-center gap-2 rounded-lg px-2 text-[13px] font-medium text-[#333333] transition hover:bg-[#f5f5f5]"
+                  className="flex h-9 items-center gap-2 rounded-lg px-2 text-[12px] font-medium text-[#333333] transition hover:bg-[#f5f5f5]"
                 >
                   <ArrowLeft size={17} />
                   Settings
@@ -269,7 +269,7 @@ export default function MobileSidebar({
                         href={item.href!}
                         onClick={closeSidebar}
                         aria-current={active ? "page" : undefined}
-                        className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
+                        className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[12px] font-medium transition ${
                           active
                             ? "bg-[#fff1ec] text-[#f75221]"
                             : "text-[#555555] hover:bg-[#f7f7f7]"
@@ -322,7 +322,7 @@ export default function MobileSidebar({
                                     : closeSidebar
                                 }
                                 aria-current={active ? "page" : undefined}
-                                className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
+                                className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[12px] font-medium transition ${
                                   active
                                     ? "bg-[#fff1ec] text-[#f75221]"
                                     : "text-[#666666] hover:bg-[#f7f7f7]"
@@ -342,7 +342,7 @@ export default function MobileSidebar({
                             <div
                               key={item.name}
                               aria-disabled="true"
-                              className="flex h-[36px] cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-[13px] text-[#a0a0a0]"
+                              className="flex h-[36px] cursor-not-allowed items-center justify-between rounded-lg px-3 py-2 text-[12px] text-[#a0a0a0]"
                             >
                               <span className="flex items-center gap-3">
                                 <Icon

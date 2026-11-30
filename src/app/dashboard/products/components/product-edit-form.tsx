@@ -45,13 +45,13 @@ type DropdownOption = {
 };
 
 const inputClass =
-  "h-[36px] w-full min-w-0 rounded-lg border border-[#dedede] bg-white px-4 text-[13px] font-normal text-[#333333] outline-none transition placeholder:text-[13px] placeholder:text-[#aaaaaa] focus:border-[#F75221]";
+  "h-[36px] w-full min-w-0 rounded-lg border border-[#dedede] bg-white px-4 text-[12px] font-normal text-[#333333] outline-none transition placeholder:text-[12px] placeholder:text-[#aaaaaa] focus:border-[#F75221]";
 
 const labelClass =
-  "mb-1.5 block text-[13px] font-medium text-[#333333]";
+  "mb-1.5 block text-[12px] font-medium text-[#333333]";
 
 const textareaClass =
-  "min-h-[110px] w-full resize-y rounded-lg border border-[#dedede] bg-white px-4 py-3 text-[13px] text-[#333333] outline-none transition placeholder:text-[13px] placeholder:text-[#aaaaaa] focus:border-[#F75221]";
+  "min-h-[110px] w-full resize-y rounded-lg border border-[#dedede] bg-white px-4 py-3 text-[12px] text-[#333333] outline-none transition placeholder:text-[12px] placeholder:text-[#aaaaaa] focus:border-[#F75221]";
 
 const sectionClass =
   "rounded-xl border border-[#eeeeee] bg-white p-5";
@@ -60,7 +60,7 @@ const sectionTitleClass =
   "text-[15px] font-semibold text-[#222222]";
 
 const mutedTextClass =
-  "text-[13px] leading-5 text-[#888888]";
+  "text-[12px] leading-5 text-[#888888]";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -69,7 +69,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white transition hover:bg-[#e8491b] disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white transition hover:bg-[#e8491b] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Saving changes..." : "Save changes"}
     </button>
@@ -92,7 +92,7 @@ function DeleteButton() {
           event.preventDefault();
         }
       }}
-      className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg border border-[#f0cccc] px-5 text-[13px] font-medium text-[#c0392b] transition hover:bg-[#fff5f5] disabled:opacity-60"
+      className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg border border-[#f0cccc] px-5 text-[12px] font-medium text-[#c0392b] transition hover:bg-[#fff5f5] disabled:opacity-60"
     >
       {pending ? "Deleting..." : "Delete product"}
     </button>
@@ -154,7 +154,7 @@ function CustomDropdown<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-[36px] w-full items-center justify-between gap-3 rounded-lg border bg-white px-4 text-left text-[13px] outline-none transition ${
+        className={`flex h-[36px] w-full items-center justify-between gap-3 rounded-lg border bg-white px-4 text-left text-[12px] outline-none transition ${
           open
             ? "border-[#F75221]"
             : "border-[#dedede] hover:border-[#c8c8c8]"
@@ -206,7 +206,7 @@ function CustomDropdown<T extends string>({
                   onChange?.(option.value as T);
                   setOpen(false);
                 }}
-                className={`flex min-h-[36px] w-full items-center justify-between rounded-md px-3 text-left text-[13px] transition ${
+                className={`flex min-h-[36px] w-full items-center justify-between rounded-md px-3 text-left text-[12px] transition ${
                   selected
                     ? "bg-[#fff1eb] font-medium text-[#F75221]"
                     : "text-[#444444] hover:bg-[#f8f8f8]"
@@ -428,7 +428,7 @@ function DateTimePicker({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-[36px] w-full items-center justify-between gap-3 rounded-lg border bg-white px-4 text-left text-[13px] transition ${
+        className={`flex h-[36px] w-full items-center justify-between gap-3 rounded-lg border bg-white px-4 text-left text-[12px] transition ${
           open
             ? "border-[#F75221]"
             : "border-[#dedede] hover:border-[#c8c8c8]"
@@ -493,7 +493,7 @@ function DateTimePicker({
               </svg>
             </button>
 
-            <p className="text-[13px] font-semibold text-[#222222]">
+            <p className="text-[12px] font-semibold text-[#222222]">
               {monthLabel}
             </p>
 
@@ -525,7 +525,7 @@ function DateTimePicker({
               (day) => (
                 <span
                   key={day}
-                  className="py-1 text-center text-[11px] font-medium text-[#999999]"
+                  className="py-1 text-center text-[12px] font-medium text-[#999999]"
                 >
                   {day}
                 </span>
@@ -576,7 +576,7 @@ function DateTimePicker({
 
             <div className="grid grid-cols-2 gap-2.5">
               <div ref={hourRef} className="relative">
-                <span className="mb-1 block text-[11px] text-[#888888]">
+                <span className="mb-1 block text-[12px] text-[#888888]">
                   Hour
                 </span>
 
@@ -631,7 +631,7 @@ function DateTimePicker({
               </div>
 
               <div ref={minuteRef} className="relative">
-                <span className="mb-1 block text-[11px] text-[#888888]">
+                <span className="mb-1 block text-[12px] text-[#888888]">
                   Minute
                 </span>
 
@@ -686,7 +686,7 @@ function DateTimePicker({
               </div>
             </div>
 
-            <p className="mt-2 text-[11px] text-[#999999]">
+            <p className="mt-2 text-[12px] text-[#999999]">
               24-hour time
             </p>
           </div>
@@ -950,7 +950,7 @@ export default function ProductEditForm({
       </div>
 
       {errorMessage && (
-        <div className="rounded-lg border border-[#f3d6d6] bg-[#fff3f3] px-4 py-3 text-[13px] leading-5 text-[#a52d2d]">
+        <div className="rounded-lg border border-[#f3d6d6] bg-[#fff3f3] px-4 py-3 text-[12px] leading-5 text-[#a52d2d]">
           {errorMessage}
         </div>
       )}
@@ -1008,10 +1008,10 @@ export default function ProductEditForm({
                         </span>
 
                         <span>
-                          <span className="block text-[13px] font-semibold capitalize text-[#222222]">
+                          <span className="block text-[12px] font-semibold capitalize text-[#222222]">
                             {type}
                           </span>
-                          <span className="mt-1 block text-[13px] leading-5 text-[#777777]">
+                          <span className="mt-1 block text-[12px] leading-5 text-[#777777]">
                             {type === "physical"
                               ? "Products that need packaging and delivery."
                               : "Files customers can download after purchase."}
@@ -1069,7 +1069,7 @@ export default function ProductEditForm({
                     placeholder="e.g. fashion, new arrival, bestseller"
                     className={inputClass}
                   />
-                  <p className="mt-1.5 text-[13px] text-[#999999]">
+                  <p className="mt-1.5 text-[12px] text-[#999999]">
                     Separate tags with commas.
                   </p>
                 </div>
@@ -1151,7 +1151,7 @@ export default function ProductEditForm({
                     })}
                   </div>
 
-                  <p className="mt-2 text-[13px] text-[#999999]">
+                  <p className="mt-2 text-[12px] text-[#999999]">
                     The first image is displayed as the featured image on your
                     storefront and in product listings.
                   </p>
@@ -1172,23 +1172,23 @@ export default function ProductEditForm({
                   accept="image/jpeg,image/png,image/webp,image/avif"
                   multiple={productType === "physical"}
                   onChange={(event) => handleImages(event.target.files)}
-                  className="block w-full text-[13px] text-[#666666] file:mr-3 file:h-[36px] file:rounded-lg file:border-0 file:bg-[#fff0eb] file:px-4 file:text-[13px] file:font-medium file:text-[#F75221] hover:file:bg-[#ffe6dc]"
+                  className="block w-full text-[12px] text-[#666666] file:mr-3 file:h-[36px] file:rounded-lg file:border-0 file:bg-[#fff0eb] file:px-4 file:text-[12px] file:font-medium file:text-[#F75221] hover:file:bg-[#ffe6dc]"
                 />
 
                 {selectedImages.length > 0 && (
-                  <p className="mt-2 text-[13px] text-[#666666]">
+                  <p className="mt-2 text-[12px] text-[#666666]">
                     {selectedImages.length} additional image(s) selected
                   </p>
                 )}
 
                 {imageValidationError && (
-                  <p className="mt-2 text-[13px] text-[#c0392b]">
+                  <p className="mt-2 text-[12px] text-[#c0392b]">
                     Check your image formats and file sizes. Each image must
                     be 5MB or smaller.
                   </p>
                 )}
 
-                <p className="mt-2 text-[13px] text-[#999999]">
+                <p className="mt-2 text-[12px] text-[#999999]">
                   JPEG, PNG, WebP or AVIF. Maximum 5MB per image.
                 </p>
               </div>
@@ -1209,21 +1209,21 @@ export default function ProductEditForm({
                         className="flex items-center justify-between gap-3 px-4 py-3"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium text-[#333333]">
+                          <p className="truncate text-[12px] font-medium text-[#333333]">
                             {file.file_name}
                           </p>
-                          <p className="mt-1 text-[13px] text-[#999999]">
+                          <p className="mt-1 text-[12px] text-[#999999]">
                             {formatFileSize(file.file_size)}
                           </p>
                         </div>
-                        <span className="shrink-0 text-[13px] text-[#21834b]">
+                        <span className="shrink-0 text-[12px] text-[#21834b]">
                           Uploaded
                         </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-4 rounded-lg bg-[#fafafa] px-4 py-3 text-[13px] text-[#777777]">
+                  <p className="mt-4 rounded-lg bg-[#fafafa] px-4 py-3 text-[12px] text-[#777777]">
                     No digital files have been uploaded yet.
                   </p>
                 )}
@@ -1242,7 +1242,7 @@ export default function ProductEditForm({
                     onChange={(event) =>
                       handleDigitalFiles(event.target.files)
                     }
-                    className="block w-full text-[13px] text-[#666666] file:mr-3 file:h-[36px] file:rounded-lg file:border-0 file:bg-[#fff0eb] file:px-4 file:text-[13px] file:font-medium file:text-[#F75221] hover:file:bg-[#ffe6dc]"
+                    className="block w-full text-[12px] text-[#666666] file:mr-3 file:h-[36px] file:rounded-lg file:border-0 file:bg-[#fff0eb] file:px-4 file:text-[12px] file:font-medium file:text-[#F75221] hover:file:bg-[#ffe6dc]"
                   />
 
                   {selectedDigitalFiles.length > 0 && (
@@ -1250,7 +1250,7 @@ export default function ProductEditForm({
                       {selectedDigitalFiles.map((file, index) => (
                         <p
                           key={`${file.name}-${index}`}
-                          className="text-[13px] text-[#666666]"
+                          className="text-[12px] text-[#666666]"
                         >
                           {file.name} ·{" "}
                           {(file.size / (1024 * 1024)).toFixed(2)} MB
@@ -1260,12 +1260,12 @@ export default function ProductEditForm({
                   )}
 
                   {digitalValidationError && (
-                    <p className="mt-2 text-[13px] text-[#c0392b]">
+                    <p className="mt-2 text-[12px] text-[#c0392b]">
                       Check the selected files. Maximum 100MB per file.
                     </p>
                   )}
 
-                  <p className="mt-2 text-[13px] text-[#999999]">
+                  <p className="mt-2 text-[12px] text-[#999999]">
                     PDF, ZIP, EPUB, audio, video and supported document
                     formats. Maximum 100MB per file.
                   </p>
@@ -1288,7 +1288,7 @@ export default function ProductEditForm({
                     className={textareaClass}
                   />
 
-                  <p className="mt-1.5 text-[13px] text-[#999999]">
+                  <p className="mt-1.5 text-[12px] text-[#999999]">
                     These instructions are separate from your product
                     description.
                   </p>
@@ -1310,7 +1310,7 @@ export default function ProductEditForm({
                   <button
                     type="button"
                     onClick={addVariant}
-                    className="inline-flex h-[36px] w-fit shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dedede] px-4 text-[13px] font-medium text-[#444444] transition hover:border-[#F75221] hover:bg-[#fff8f5] hover:text-[#F75221]"
+                    className="inline-flex h-[36px] w-fit shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dedede] px-4 text-[12px] font-medium text-[#444444] transition hover:border-[#F75221] hover:bg-[#fff8f5] hover:text-[#F75221]"
                   >
                     <svg
                       viewBox="0 0 20 20"
@@ -1359,10 +1359,10 @@ export default function ProductEditForm({
                       </svg>
                     </div>
 
-                    <p className="mt-3 text-[13px] font-medium text-[#333333]">
+                    <p className="mt-3 text-[12px] font-medium text-[#333333]">
                       No variants added
                     </p>
-                    <p className="mt-1 text-[13px] text-[#999999]">
+                    <p className="mt-1 text-[12px] text-[#999999]">
                       Add options like size, colour or material.
                     </p>
                   </div>
@@ -1374,14 +1374,14 @@ export default function ProductEditForm({
                         className="rounded-lg border border-[#eeeeee] p-4"
                       >
                         <div className="mb-4 flex items-center justify-between gap-3">
-                          <p className="text-[13px] font-semibold text-[#333333]">
+                          <p className="text-[12px] font-semibold text-[#333333]">
                             Variant {index + 1}
                           </p>
 
                           <button
                             type="button"
                             onClick={() => removeVariant(index)}
-                            className="inline-flex h-[30px] items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-[#c0392b] transition hover:bg-[#fff5f5]"
+                            className="inline-flex h-[30px] items-center gap-1.5 rounded-md px-2 text-[12px] font-medium text-[#c0392b] transition hover:bg-[#fff5f5]"
                           >
                             <svg
                               viewBox="0 0 20 20"
@@ -1523,7 +1523,7 @@ export default function ProductEditForm({
                             />
                           </div>
 
-                          <label className="flex items-center gap-2.5 text-[13px] text-[#444444]">
+                          <label className="flex items-center gap-2.5 text-[12px] text-[#444444]">
                             <input
                               type="checkbox"
                               checked={variant.track_inventory}
@@ -1545,7 +1545,7 @@ export default function ProductEditForm({
                 )}
 
                 {invalidVariant && (
-                  <p className="mt-3 text-[13px] text-[#c0392b]">
+                  <p className="mt-3 text-[12px] text-[#c0392b]">
                     Each variant needs a name and valid price. A sale price
                     must be lower than its regular price.
                   </p>
@@ -1581,10 +1581,10 @@ export default function ProductEditForm({
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-[13px] font-medium text-[#333333]">
+                    <p className="text-[12px] font-medium text-[#333333]">
                       Schedule a sale
                     </p>
-                    <p className="mt-0.5 text-[13px] text-[#999999]">
+                    <p className="mt-0.5 text-[12px] text-[#999999]">
                       Offer this product at a discounted price.
                     </p>
                   </div>
@@ -1636,7 +1636,7 @@ export default function ProductEditForm({
                           product.sale_start_date
                         )}
                       />
-                      <p className="mt-1.5 text-[13px] text-[#999999]">
+                      <p className="mt-1.5 text-[12px] text-[#999999]">
                         Leave empty to start the sale immediately.
                       </p>
                     </div>
@@ -1650,7 +1650,7 @@ export default function ProductEditForm({
                           product.sale_end_date
                         )}
                       />
-                      <p className="mt-1.5 text-[13px] text-[#999999]">
+                      <p className="mt-1.5 text-[12px] text-[#999999]">
                         Leave empty for no scheduled end date.
                       </p>
                     </div>
@@ -1678,10 +1678,10 @@ export default function ProductEditForm({
                 <div className="mt-5 space-y-5">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-[13px] font-medium text-[#333333]">
+                      <p className="text-[12px] font-medium text-[#333333]">
                         Track inventory
                       </p>
-                      <p className="mt-0.5 text-[13px] text-[#999999]">
+                      <p className="mt-0.5 text-[12px] text-[#999999]">
                         Keep track of available product stock.
                       </p>
                     </div>
@@ -1734,10 +1734,10 @@ export default function ProductEditForm({
 
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-[13px] font-medium text-[#333333]">
+                      <p className="text-[12px] font-medium text-[#333333]">
                         Allow backorders
                       </p>
-                      <p className="mt-0.5 text-[13px] text-[#999999]">
+                      <p className="mt-0.5 text-[12px] text-[#999999]">
                         Let customers order when stock runs out.
                       </p>
                     </div>
@@ -1817,7 +1817,7 @@ export default function ProductEditForm({
                     <h3 className="text-[14px] font-semibold text-[#333333]">
                       Order quantity limits
                     </h3>
-                    <p className="mt-1 text-[13px] text-[#999999]">
+                    <p className="mt-1 text-[12px] text-[#999999]">
                       Control how many units a customer can purchase per
                       order.
                     </p>
@@ -1884,7 +1884,7 @@ export default function ProductEditForm({
                   ]}
                 />
 
-                <p className="mt-2 text-[13px] leading-5 text-[#999999]">
+                <p className="mt-2 text-[12px] leading-5 text-[#999999]">
                   {status === "active"
                     ? "This product is published and available to customers."
                     : status === "draft"
@@ -1898,7 +1898,7 @@ export default function ProductEditForm({
             <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#eeeeee] pt-5">
               <Link
                 href="/dashboard/products"
-                className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg border border-[#dedede] px-5 text-[13px] font-medium text-[#555555] transition hover:bg-[#f8f8f8]"
+                className="inline-flex h-[36px] w-fit items-center justify-center rounded-lg border border-[#dedede] px-5 text-[12px] font-medium text-[#555555] transition hover:bg-[#f8f8f8]"
               >
                 Discard
               </Link>

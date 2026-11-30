@@ -45,7 +45,7 @@ export default async function OrdersPage() {
           No store selected
         </h2>
 
-        <p className="mt-2 max-w-[360px] text-[13px] leading-6 text-[#777777]">
+        <p className="mt-2 max-w-[360px] text-[12px] leading-6 text-[#777777]">
           Select a store before managing its orders.
         </p>
       </div>

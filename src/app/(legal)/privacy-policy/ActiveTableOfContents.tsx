@@ -61,7 +61,7 @@ export default function ActiveTableOfContents({
               key={section.id}
               href={`#${section.id}`}
               aria-current={isActive ? "location" : undefined}
-              className={`border-l-2 -ml-[13px] py-1 pl-3 text-[13px] leading-5 transition-all duration-200 ${
+              className={`border-l-2 -ml-[12px] py-1 pl-3 text-[12px] leading-5 transition-all duration-200 ${
                 isActive
                   ? "border-[#F26A21] font-semibold text-[#F26A21]"
                   : "border-transparent text-[#999999] hover:text-[#555555]"

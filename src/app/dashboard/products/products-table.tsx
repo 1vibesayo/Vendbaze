@@ -106,7 +106,7 @@ function StatusBadge({ status }: { status: ProductRow["status"] }) {
 
   return (
     <span
-      className={`inline-flex h-[29px] items-center gap-2 rounded-lg px-3 text-[13px] font-medium ${styles[status]}`}
+      className={`inline-flex h-[29px] items-center gap-2 rounded-lg px-3 text-[12px] font-medium ${styles[status]}`}
     >
       <span className="h-[7px] w-[7px] rounded-full bg-current" />
       {labels[status]}
@@ -116,14 +116,14 @@ function StatusBadge({ status }: { status: ProductRow["status"] }) {
 
 function StockBadge({ product }: { product: ProductRow }) {
   if (product.product_type === "digital" || !product.track_inventory) {
-    return <span className="text-[13px] text-[#888888]">Not tracked</span>;
+    return <span className="text-[12px] text-[#888888]">Not tracked</span>;
   }
 
   const quantity = Math.max(0, Number(product.stock_quantity ?? 0));
 
   if (quantity === 0) {
     return (
-      <span className="text-[13px] font-normal text-[#D92D20]">
+      <span className="text-[12px] font-normal text-[#D92D20]">
         Out of stock
       </span>
     );
@@ -131,14 +131,14 @@ function StockBadge({ product }: { product: ProductRow }) {
 
   if (quantity <= 10) {
     return (
-      <span className="text-[13px] font-normal tabular-nums text-[#D92D20]">
+      <span className="text-[12px] font-normal tabular-nums text-[#D92D20]">
         {quantity.toLocaleString()}
       </span>
     );
   }
 
   return (
-    <span className="text-[13px] font-normal tabular-nums text-[#555555]">
+    <span className="text-[12px] font-normal tabular-nums text-[#555555]">
       {quantity.toLocaleString()}
     </span>
   );
@@ -264,7 +264,7 @@ function CustomDropdown({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-9 w-full items-center justify-between gap-3 rounded-lg border border-[#dedede] bg-white px-4 text-left text-[13px] text-[#333333] transition hover:border-[#bbbbbb] disabled:cursor-not-allowed disabled:bg-[#f7f7f7] disabled:text-[#999999] ${
+        className={`flex h-9 w-full items-center justify-between gap-3 rounded-lg border border-[#dedede] bg-white px-4 text-left text-[12px] text-[#333333] transition hover:border-[#bbbbbb] disabled:cursor-not-allowed disabled:bg-[#f7f7f7] disabled:text-[#999999] ${
           open ? "border-[#F75221]" : ""
         }`}
       >
@@ -289,7 +289,7 @@ function CustomDropdown({
                 onChange(option.value);
                 setOpen(false);
               }}
-              className={`flex min-h-9 w-full items-center justify-between rounded-md px-3 py-2 text-left text-[13px] transition ${
+              className={`flex min-h-9 w-full items-center justify-between rounded-md px-3 py-2 text-left text-[12px] transition ${
                 value === option.value
                   ? "bg-[#FFF0EB] font-medium text-[#F75221]"
                   : "text-[#444444] hover:bg-[#f7f7f7]"
@@ -416,7 +416,7 @@ function ProductActionsMenu({
             <Link
               href={`/dashboard/products/${product.id}/edit`}
               onClick={() => setOpen(false)}
-              className="flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] text-[#444444] transition hover:bg-[#f7f7f7]"
+              className="flex h-10 items-center gap-3 rounded-lg px-3 text-[12px] text-[#444444] transition hover:bg-[#f7f7f7]"
             >
               <Pencil size={15} className="text-[#777777]" />
               Edit product
@@ -429,7 +429,7 @@ function ProductActionsMenu({
                 setOpen(false);
                 onDuplicate();
               }}
-              className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] text-[#444444] transition hover:bg-[#f7f7f7] disabled:opacity-50"
+              className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[12px] text-[#444444] transition hover:bg-[#f7f7f7] disabled:opacity-50"
             >
               <Copy size={15} className="text-[#777777]" />
               Duplicate product
@@ -444,7 +444,7 @@ function ProductActionsMenu({
                 setOpen(false);
                 onDelete();
               }}
-              className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] text-[#C0392B] transition hover:bg-[#FFF3F1] disabled:opacity-50"
+              className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[12px] text-[#C0392B] transition hover:bg-[#FFF3F1] disabled:opacity-50"
             >
               <Trash2 size={15} />
               Delete product
@@ -770,7 +770,7 @@ export default function ProductsTable({
           <h1 className="text-[24px] font-semibold tracking-[-0.03em] text-[#171717]">
             Products
           </h1>
-          <p className="mt-1 text-[13px] text-[#777777]">
+          <p className="mt-1 text-[12px] text-[#777777]">
             Manage the products available in your storefront.
           </p>
         </div>
@@ -779,7 +779,7 @@ export default function ProductsTable({
           <button
             type="button"
             onClick={handleExportAll}
-            className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-lg border border-[#dedede] bg-white px-4 text-[13px] font-medium text-[#333333] transition hover:bg-[#f8f8f8]"
+            className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-lg border border-[#dedede] bg-white px-4 text-[12px] font-medium text-[#333333] transition hover:bg-[#f8f8f8]"
           >
             <Download size={15} />
             Export
@@ -787,7 +787,7 @@ export default function ProductsTable({
 
           <Link
             href="/dashboard/products/new"
-            className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white transition hover:bg-[#e8491c]"
+            className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white transition hover:bg-[#e8491c]"
           >
             <Plus size={16} />
             Add product
@@ -802,7 +802,7 @@ export default function ProductsTable({
             className="rounded-xl border border-[#EAEAEA] bg-white p-1"
           >
             <div className="rounded-lg bg-white px-3 pb-2 pt-3">
-              <p className="text-[13px] font-semibold text-[#555555]">
+              <p className="text-[12px] font-semibold text-[#555555]">
                 {card.label}
               </p>
             </div>
@@ -817,7 +817,7 @@ export default function ProductsTable({
       </div>
 
       {feedback && (
-        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-[#EAEAEA] bg-white px-4 py-3 text-[13px] text-[#444444]">
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-[#EAEAEA] bg-white px-4 py-3 text-[12px] text-[#444444]">
           <span>{feedback}</span>
           <button
             type="button"
@@ -843,7 +843,7 @@ export default function ProductsTable({
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         placeholder="Search by product name"
-        className="h-9 w-full rounded-lg border border-[#dedede] bg-white pl-9 pr-3 text-[13px] text-[#333333] outline-none placeholder:text-[13px] placeholder:text-[#aaaaaa] focus:border-[#F75221]"
+        className="h-9 w-full rounded-lg border border-[#dedede] bg-white pl-9 pr-3 text-[12px] text-[#333333] outline-none placeholder:text-[12px] placeholder:text-[#aaaaaa] focus:border-[#F75221]"
       />
     </div>
 
@@ -851,7 +851,7 @@ export default function ProductsTable({
       <button
         type="button"
         onClick={() => setFilterOpen((open) => !open)}
-        className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg border px-3 text-[13px] font-medium transition ${
+        className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg border px-3 text-[12px] font-medium transition ${
           filterOpen ||
           productTypeFilter !== "all" ||
           stockFilter !== "all"
@@ -872,7 +872,7 @@ export default function ProductsTable({
       {filterOpen && (
         <div className="absolute left-0 top-11 z-[60] w-[250px] rounded-xl border border-[#e8e8e8] bg-white p-4 shadow-[0_8px_30px_rgba(0,0,0,0.10)]">
           <div className="mb-3">
-            <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+            <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
               Product type
             </label>
             <CustomDropdown
@@ -889,7 +889,7 @@ export default function ProductsTable({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-[13px] font-medium text-[#333333]">
+            <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
               Stock status
             </label>
             <CustomDropdown
@@ -910,7 +910,7 @@ export default function ProductsTable({
               setProductTypeFilter("all");
               setStockFilter("all");
             }}
-            className="mt-3 text-[13px] font-medium text-[#F75221] hover:underline"
+            className="mt-3 text-[12px] font-medium text-[#F75221] hover:underline"
           >
             Clear filters
           </button>
@@ -967,7 +967,7 @@ export default function ProductsTable({
           key={value}
           type="button"
           onClick={() => setStatusFilter(value)}
-          className={`h-8 shrink-0 rounded-md px-3 text-[13px] font-medium transition ${
+          className={`h-8 shrink-0 rounded-md px-3 text-[12px] font-medium transition ${
             statusFilter === value
               ? "bg-white text-[#222222] shadow-sm"
               : "text-[#666666] hover:text-[#222222]"
@@ -992,7 +992,7 @@ export default function ProductsTable({
                 : "No matching products"}
             </h3>
 
-            <p className="mt-2 max-w-[340px] text-[13px] leading-6 text-[#777777]">
+            <p className="mt-2 max-w-[340px] text-[12px] leading-6 text-[#777777]">
               {products.length === 0
                 ? "Add your first physical or digital product to start building your storefront catalogue."
                 : "Try changing your search or filters to find what you are looking for."}
@@ -1001,7 +1001,7 @@ export default function ProductsTable({
             {products.length === 0 && (
               <Link
                 href="/dashboard/products/new"
-                className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white hover:bg-[#e8491c]"
+                className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white hover:bg-[#e8491c]"
               >
                 <Plus size={15} />
                 Add your first product
@@ -1012,7 +1012,7 @@ export default function ProductsTable({
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="h-11 border-b border-[#eeeeee] bg-white text-[13px] font-medium text-[#555555]">
+                <tr className="h-11 border-b border-[#eeeeee] bg-white text-[12px] font-medium text-[#555555]">
                   <th className="w-12 px-4">
                     <input
                       type="checkbox"
@@ -1055,10 +1055,10 @@ export default function ProductsTable({
                         <div className="flex min-w-0 items-center gap-3">
                           <ProductThumbnail product={product} />
                           <div className="min-w-0">
-                            <p className="max-w-[280px] truncate text-[13px] font-medium text-[#292929]">
+                            <p className="max-w-[280px] truncate text-[12px] font-medium text-[#292929]">
                               {product.name}
                             </p>
-                            <p className="mt-0.5 text-[13px] capitalize text-[#888888]">
+                            <p className="mt-0.5 text-[12px] capitalize text-[#888888]">
                               {product.product_type} product
                             </p>
                           </div>
@@ -1066,14 +1066,14 @@ export default function ProductsTable({
                       </td>
 
                       <td className="px-3">
-                        <p className="text-[13px] font-semibold text-[#292929]">
+                        <p className="text-[12px] font-semibold text-[#292929]">
                           {formatPrice(
                             product.sale_price ?? product.price,
                             currency
                           )}
                         </p>
                         {product.sale_price !== null && (
-                          <p className="mt-0.5 text-[13px] text-[#888888] line-through">
+                          <p className="mt-0.5 text-[12px] text-[#888888] line-through">
                             {formatPrice(product.price, currency)}
                           </p>
                         )}
@@ -1158,7 +1158,7 @@ export default function ProductsTable({
                       <p className="truncate text-[14px] font-medium text-[#292929]">
                         {product.name}
                       </p>
-                      <p className="mt-1 text-[13px] capitalize text-[#888888]">
+                      <p className="mt-1 text-[12px] capitalize text-[#888888]">
                         {product.product_type} product
                       </p>
                     </div>
@@ -1173,7 +1173,7 @@ export default function ProductsTable({
                         )}
                       </p>
                       {product.sale_price !== null && (
-                        <p className="text-[13px] text-[#888888] line-through">
+                        <p className="text-[12px] text-[#888888] line-through">
                           {formatPrice(product.price, currency)}
                         </p>
                       )}
@@ -1182,7 +1182,7 @@ export default function ProductsTable({
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t border-[#eeeeee] pt-3">
-                    <span className="text-[13px] text-[#888888]">Stock</span>
+                    <span className="text-[12px] text-[#888888]">Stock</span>
                     <StockBadge product={product} />
                   </div>
                 </div>
@@ -1192,10 +1192,10 @@ export default function ProductsTable({
         )}
 
         <div className="flex flex-col gap-2 border-t border-[#eeeeee] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] text-[#777777]">
+          <p className="text-[12px] text-[#777777]">
             Showing {filteredProducts.length} of {products.length} products
           </p>
-          <p className="text-[13px] text-[#999999]">
+          <p className="text-[12px] text-[#999999]">
             {selectedIds.length > 0
               ? `${selectedIds.length} selected`
               : "Select products to perform bulk actions"}
@@ -1205,7 +1205,7 @@ export default function ProductsTable({
 
       {selectedIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 z-40 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center justify-between gap-0 rounded-xl border border-[#333333] bg-[#1F1F1F] p-1 shadow-[0_8px_35px_rgba(0,0,0,0.3)] sm:gap-3 sm:pl-4 sm:pr-1">
-  <span className="shrink-0 whitespace-nowrap px-2 text-[12px] font-semibold text-white sm:px-0 sm:text-[13px]">
+  <span className="shrink-0 whitespace-nowrap px-2 text-[12px] font-semibold text-white sm:px-0 sm:text-[12px]">
     {selectedIds.length}
   </span>
 
@@ -1269,7 +1269,7 @@ export default function ProductsTable({
                 >
                   Edit selected products
                 </h2>
-                <p className="mt-1 text-[13px] text-[#888888]">
+                <p className="mt-1 text-[12px] text-[#888888]">
                   Choose which information to apply to {selectedIds.length}{" "}
                   selected products.
                 </p>
@@ -1295,7 +1295,7 @@ export default function ProductsTable({
                     onChange={(event) => setApplyCategory(event.target.checked)}
                     className="h-4 w-4 accent-[#F75221]"
                   />
-                  <span className="text-[13px] font-medium text-[#333333]">
+                  <span className="text-[12px] font-medium text-[#333333]">
                     Update category
                   </span>
                 </label>
@@ -1324,7 +1324,7 @@ export default function ProductsTable({
                     onChange={(event) => setApplyTags(event.target.checked)}
                     className="h-4 w-4 accent-[#F75221]"
                   />
-                  <span className="text-[13px] font-medium text-[#333333]">
+                  <span className="text-[12px] font-medium text-[#333333]">
                     Replace tags
                   </span>
                 </label>
@@ -1334,9 +1334,9 @@ export default function ProductsTable({
                   onChange={(event) => setEditTags(event.target.value)}
                   disabled={!applyTags}
                   placeholder="e.g. fashion, summer, accessories"
-                  className="mt-3 h-9 w-full rounded-lg border border-[#dedede] bg-white px-4 text-[13px] outline-none placeholder:text-[#aaaaaa] focus:border-[#F75221] disabled:bg-[#f7f7f7]"
+                  className="mt-3 h-9 w-full rounded-lg border border-[#dedede] bg-white px-4 text-[12px] outline-none placeholder:text-[#aaaaaa] focus:border-[#F75221] disabled:bg-[#f7f7f7]"
                 />
-                <p className="mt-1.5 text-[13px] text-[#999999]">
+                <p className="mt-1.5 text-[12px] text-[#999999]">
                   Separate tags with commas. This replaces existing tags.
                 </p>
               </div>
@@ -1349,7 +1349,7 @@ export default function ProductsTable({
                     onChange={(event) => setApplyStatus(event.target.checked)}
                     className="h-4 w-4 accent-[#F75221]"
                   />
-                  <span className="text-[13px] font-medium text-[#333333]">
+                  <span className="text-[12px] font-medium text-[#333333]">
                     Update status
                   </span>
                 </label>
@@ -1377,7 +1377,7 @@ export default function ProductsTable({
                     onChange={(event) => setApplyPrice(event.target.checked)}
                     className="h-4 w-4 accent-[#F75221]"
                   />
-                  <span className="text-[13px] font-medium text-[#333333]">
+                  <span className="text-[12px] font-medium text-[#333333]">
                     Update price
                   </span>
                 </label>
@@ -1390,9 +1390,9 @@ export default function ProductsTable({
                   onChange={(event) => setEditPrice(event.target.value)}
                   disabled={!applyPrice}
                   placeholder="Enter price"
-                  className="mt-3 h-9 w-full rounded-lg border border-[#dedede] bg-white px-4 text-[13px] outline-none placeholder:text-[#aaaaaa] focus:border-[#F75221] disabled:bg-[#f7f7f7]"
+                  className="mt-3 h-9 w-full rounded-lg border border-[#dedede] bg-white px-4 text-[12px] outline-none placeholder:text-[#aaaaaa] focus:border-[#F75221] disabled:bg-[#f7f7f7]"
                 />
-                <p className="mt-1.5 text-[13px] text-[#999999]">
+                <p className="mt-1.5 text-[12px] text-[#999999]">
                   This updates the regular price. Existing sale prices are kept
                   if they remain lower than the new price.
                 </p>
@@ -1403,7 +1403,7 @@ export default function ProductsTable({
                   type="button"
                   onClick={() => setEditOpen(false)}
                   disabled={isPending}
-                  className="inline-flex h-9 items-center justify-center rounded-lg border border-[#dedede] px-4 text-[13px] font-medium text-[#444444] hover:bg-[#f8f8f8]"
+                  className="inline-flex h-9 items-center justify-center rounded-lg border border-[#dedede] px-4 text-[12px] font-medium text-[#444444] hover:bg-[#f8f8f8]"
                 >
                   Cancel
                 </button>
@@ -1411,7 +1411,7 @@ export default function ProductsTable({
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white transition hover:bg-[#e8491c] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white transition hover:bg-[#e8491c] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPending ? "Saving..." : "Save changes"}
                 </button>

@@ -82,10 +82,10 @@ const states = [
 ];
 
 const inputClass =
-  "h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-[13px] text-[#222] outline-none transition focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10";
+  "h-10 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-[12px] text-[#222] outline-none transition focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10";
 
 const labelClass =
-  "mb-1.5 block text-[13px] font-medium text-[#444]";
+  "mb-1.5 block text-[12px] font-medium text-[#444]";
 
 const defaultSettings: LogisticsSettings = {
   selected_method: "manual",
@@ -197,7 +197,7 @@ function SectionHeader({
         <h2 className="text-[15px] font-semibold text-[#222]">
           {title}
         </h2>
-        <p className="mt-1 text-[13px] text-[#777]">
+        <p className="mt-1 text-[12px] text-[#777]">
           {description}
         </p>
       </div>
@@ -468,7 +468,7 @@ export default function LogisticsClient({
         <h1 className="text-[22px] font-semibold tracking-tight text-[#171717]">
           Logistics
         </h1>
-        <p className="mt-1 text-[13px] text-[#777]">
+        <p className="mt-1 text-[12px] text-[#777]">
           Manage how customers receive their orders.
         </p>
       </div>
@@ -479,7 +479,7 @@ export default function LogisticsClient({
           <h2 className="text-[15px] font-semibold text-[#222]">
             Delivery method
           </h2>
-          <p className="mt-1 text-[13px] text-[#777]">
+          <p className="mt-1 text-[12px] text-[#777]">
             Choose how you want to handle deliveries for your store.
           </p>
         </div>
@@ -537,7 +537,7 @@ export default function LogisticsClient({
                   <span className="block text-[14px] font-semibold text-[#222]">
                     {method.title}
                   </span>
-                  <span className="mt-1 block text-[13px] leading-5 text-[#777]">
+                  <span className="mt-1 block text-[12px] leading-5 text-[#777]">
                     {method.description}
                   </span>
                 </span>
@@ -659,7 +659,7 @@ export default function LogisticsClient({
                   <h3 className="text-[14px] font-semibold text-[#222]">
                     Delivery options
                   </h3>
-                  <p className="mt-1 text-[13px] text-[#777]">
+                  <p className="mt-1 text-[12px] text-[#777]">
                     Set a delivery charge for each location.
                   </p>
                 </div>
@@ -667,7 +667,7 @@ export default function LogisticsClient({
                 <button
                   type="button"
                   onClick={openAddForm}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white hover:bg-[#E74819]"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white hover:bg-[#E74819]"
                 >
                   <Plus size={15} />
                   Add delivery option
@@ -683,7 +683,7 @@ export default function LogisticsClient({
                   <p className="mt-3 text-[14px] font-medium text-[#333]">
                     No delivery options yet
                   </p>
-                  <p className="mt-1 text-[13px] text-[#888]">
+                  <p className="mt-1 text-[12px] text-[#888]">
                     Add a location and delivery charge to get started.
                   </p>
                 </div>
@@ -702,7 +702,7 @@ export default function LogisticsClient({
                       className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EEEEEE] px-4 py-4 first:border-t-0 sm:grid sm:grid-cols-[1.5fr_1fr_1fr_auto]"
                     >
                       <div className="min-w-[130px]">
-                        <p className="text-[13px] font-medium text-[#222]">
+                        <p className="text-[12px] font-medium text-[#222]">
                           {option.name}
                         </p>
                         <p className="mt-1 text-[12px] text-[#888] sm:hidden">
@@ -710,11 +710,11 @@ export default function LogisticsClient({
                         </p>
                       </div>
 
-                      <span className="hidden text-[13px] text-[#666] sm:block">
+                      <span className="hidden text-[12px] text-[#666] sm:block">
                         {option.state}
                       </span>
 
-                      <span className="text-[13px] font-medium text-[#333]">
+                      <span className="text-[12px] font-medium text-[#333]">
                         ₦{option.amount.toLocaleString("en-NG")}
                       </span>
 
@@ -772,7 +772,7 @@ export default function LogisticsClient({
                   <h3 className="text-[14px] font-semibold text-[#222]">
                     Available courier services
                   </h3>
-                  <p className="mt-1 text-[13px] text-[#777]">
+                  <p className="mt-1 text-[12px] text-[#777]">
                     Select multiple services to offer at checkout.
                   </p>
                 </div>
@@ -781,7 +781,7 @@ export default function LogisticsClient({
                   type="button"
                   onClick={() => void loadCouriers()}
                   disabled={courierLoading}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 text-[13px] font-medium text-[#444] hover:bg-[#FAFAFA] disabled:opacity-50"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E5E5E5] bg-white px-4 text-[12px] font-medium text-[#444] hover:bg-[#FAFAFA] disabled:opacity-50"
                 >
                   <RefreshCw
                     size={14}
@@ -797,7 +797,7 @@ export default function LogisticsClient({
                 <button
                   type="button"
                   onClick={() => setActiveTab("local")}
-                  className={`flex items-center gap-2 border-b-2 px-3 py-3 text-[13px] font-medium transition ${
+                  className={`flex items-center gap-2 border-b-2 px-3 py-3 text-[12px] font-medium transition ${
                     activeTab === "local"
                       ? "border-[#F75221] text-[#F75221]"
                       : "border-transparent text-[#777]"
@@ -810,7 +810,7 @@ export default function LogisticsClient({
                 <button
                   type="button"
                   onClick={() => setActiveTab("international")}
-                  className={`flex items-center gap-2 border-b-2 px-3 py-3 text-[13px] font-medium transition ${
+                  className={`flex items-center gap-2 border-b-2 px-3 py-3 text-[12px] font-medium transition ${
                     activeTab === "international"
                       ? "border-[#F75221] text-[#F75221]"
                       : "border-transparent text-[#777]"
@@ -827,19 +827,19 @@ export default function LogisticsClient({
                     className="animate-spin text-[#F75221]"
                     size={25}
                   />
-                  <p className="mt-3 text-[13px] text-[#777]">
+                  <p className="mt-3 text-[12px] text-[#777]">
                     Loading courier services...
                   </p>
                 </div>
               ) : courierError ? (
                 <div className="rounded-lg border border-[#F3D3D3] bg-[#FFF8F8] p-5 text-center">
-                  <p className="text-[13px] font-medium text-[#B42318]">
+                  <p className="text-[12px] font-medium text-[#B42318]">
                     {courierError}
                   </p>
                   <button
                     type="button"
                     onClick={() => void loadCouriers()}
-                    className="mt-3 h-9 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white"
+                    className="mt-3 h-9 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white"
                   >
                     Try again
                   </button>
@@ -850,7 +850,7 @@ export default function LogisticsClient({
                     className="mx-auto text-[#AAA]"
                     size={25}
                   />
-                  <p className="mt-3 text-[13px] font-medium text-[#444]">
+                  <p className="mt-3 text-[12px] font-medium text-[#444]">
                     No {activeTab} couriers found
                   </p>
                   <p className="mt-1 text-[12px] text-[#888]">
@@ -906,7 +906,7 @@ export default function LogisticsClient({
                           )}
 
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[13px] font-semibold text-[#222]">
+                            <span className="block text-[12px] font-semibold text-[#222]">
                               {courier.name}
                             </span>
                             <span className="mt-1 block text-[12px] text-[#888]">
@@ -953,13 +953,13 @@ export default function LogisticsClient({
 
       {/* Feedback */}
       {error && (
-        <div className="rounded-lg border border-[#F2CCCC] bg-[#FFF7F7] p-3 text-[13px] text-[#B42318]">
+        <div className="rounded-lg border border-[#F2CCCC] bg-[#FFF7F7] p-3 text-[12px] text-[#B42318]">
           {error}
         </div>
       )}
 
       {message && (
-        <div className="rounded-lg border border-[#D3EBDD] bg-[#F4FBF6] p-3 text-[13px] text-[#187443]">
+        <div className="rounded-lg border border-[#D3EBDD] bg-[#F4FBF6] p-3 text-[12px] text-[#187443]">
           {message}
         </div>
       )}
@@ -970,7 +970,7 @@ export default function LogisticsClient({
           type="button"
           onClick={() => void saveSettings()}
           disabled={saving}
-          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white transition hover:bg-[#E74819] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white transition hover:bg-[#E74819] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? (
             <Loader2 size={15} className="animate-spin" />
@@ -1057,7 +1057,7 @@ export default function LogisticsClient({
               <button
                 type="button"
                 onClick={() => setShowOptionForm(false)}
-                className="h-9 rounded-lg border border-[#E5E5E5] px-4 text-[13px] font-medium text-[#555]"
+                className="h-9 rounded-lg border border-[#E5E5E5] px-4 text-[12px] font-medium text-[#555]"
               >
                 Cancel
               </button>
@@ -1065,7 +1065,7 @@ export default function LogisticsClient({
               <button
                 type="button"
                 onClick={saveManualOption}
-                className="h-9 rounded-lg bg-[#F75221] px-5 text-[13px] font-medium text-white"
+                className="h-9 rounded-lg bg-[#F75221] px-5 text-[12px] font-medium text-white"
               >
                 {editingId ? "Save changes" : "Add option"}
               </button>
@@ -1082,7 +1082,7 @@ export default function LogisticsClient({
               Delete delivery option?
             </h3>
 
-            <p className="mt-2 text-[13px] leading-5 text-[#777]">
+            <p className="mt-2 text-[12px] leading-5 text-[#777]">
               This delivery option will be removed from your Logistics
               configuration.
             </p>
@@ -1091,7 +1091,7 @@ export default function LogisticsClient({
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="h-9 rounded-lg border border-[#E5E5E5] px-4 text-[13px]"
+                className="h-9 rounded-lg border border-[#E5E5E5] px-4 text-[12px]"
               >
                 Cancel
               </button>
@@ -1099,7 +1099,7 @@ export default function LogisticsClient({
               <button
                 type="button"
                 onClick={() => removeManualOption(deleteId)}
-                className="h-9 rounded-lg bg-[#D92D20] px-4 text-[13px] font-medium text-white"
+                className="h-9 rounded-lg bg-[#D92D20] px-4 text-[12px] font-medium text-white"
               >
                 Delete
               </button>

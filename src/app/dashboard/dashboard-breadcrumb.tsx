@@ -56,7 +56,7 @@ export default function DashboardBreadcrumb() {
         >
           <Link
             href={parentHref}
-            className="flex items-center gap-1.5 text-[13px] font-medium text-[#555555] transition hover:text-[#f75221]"
+            className="flex items-center gap-1.5 text-[12px] font-medium text-[#555555] transition hover:text-[#f75221]"
           >
             <ArrowLeft size={16} strokeWidth={1.8} />
             {parentLabel}
@@ -70,14 +70,14 @@ export default function DashboardBreadcrumb() {
         className="hidden items-center gap-2 lg:flex"
       >
         {isDashboard ? (
-          <span className="text-[13px] font-bold text-[#333333]">
+          <span className="text-[12px] font-bold text-[#333333]">
             Dashboard
           </span>
         ) : (
           <>
             <Link
               href="/dashboard"
-              className="text-[13px] font-medium text-[#999999] transition hover:text-[#f75221]"
+              className="text-[12px] font-medium text-[#999999] transition hover:text-[#f75221]"
             >
               Dashboard
             </Link>
@@ -88,19 +88,19 @@ export default function DashboardBreadcrumb() {
               <>
                 <Link
                   href={parentHref}
-                  className="text-[13px] font-bold text-[#333333] transition hover:text-[#f75221]"
+                  className="text-[12px] font-bold text-[#333333] transition hover:text-[#f75221]"
                 >
                   {parentLabel}
                 </Link>
 
                 <ChevronRight size={15} className="text-[#b5b5b5]" />
 
-                <span className="text-[13px] font-medium text-[#999999]">
+                <span className="text-[12px] font-medium text-[#999999]">
                   {currentLabel}
                 </span>
               </>
             ) : (
-              <span className="text-[13px] font-bold text-[#333333]">
+              <span className="text-[12px] font-bold text-[#333333]">
                 {parentLabel}
               </span>
             )}

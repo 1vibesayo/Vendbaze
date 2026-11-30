@@ -8,7 +8,7 @@ export default async function DiscountsPage() {
   if (!user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("selected_store_id").eq("id", user.id).maybeSingle();
   if (!profile?.selected_store_id) {
-    return <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><h2 className="text-[18px] font-semibold text-[#222]">No store selected</h2><p className="mt-2 text-[13px] text-[#777]">Select a store before managing discounts.</p></div>;
+    return <div className="flex min-h-[420px] flex-col items-center justify-center text-center"><h2 className="text-[18px] font-semibold text-[#222]">No store selected</h2><p className="mt-2 text-[12px] text-[#777]">Select a store before managing discounts.</p></div>;
   }
   const { data: store } = await supabase.from("stores").select("id,currency").eq("id", profile.selected_store_id).eq("merchant_id", user.id).maybeSingle();
   if (!store) redirect("/dashboard");

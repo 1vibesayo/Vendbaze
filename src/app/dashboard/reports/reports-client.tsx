@@ -193,7 +193,7 @@ function MetricCard({
   return (
     <div className="rounded-xl border border-[#EEEEEE] bg-white p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] text-[#777777]">{title}</p>
+        <p className="text-[12px] text-[#777777]">{title}</p>
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF2ED] text-[#F75221]">
           <Icon size={16} strokeWidth={1.8} />
         </span>
@@ -211,7 +211,7 @@ function MetricCard({
 
 function EmptyState({ label }: { label: string }) {
   return (
-    <div className="flex min-h-[150px] items-center justify-center rounded-lg border border-dashed border-[#E8E8E8] text-[13px] text-[#999999]">
+    <div className="flex min-h-[150px] items-center justify-center rounded-lg border border-dashed border-[#E8E8E8] text-[12px] text-[#999999]">
       {label}
     </div>
   );
@@ -239,7 +239,7 @@ function BreakdownList({
 
             return (
               <div key={item.name}>
-                <div className="mb-2 flex items-center justify-between gap-3 text-[13px]">
+                <div className="mb-2 flex items-center justify-between gap-3 text-[12px]">
                   <span className="capitalize text-[#555555]">
                     {statusLabel(item.name)}
                   </span>
@@ -253,7 +253,7 @@ function BreakdownList({
                     style={{ width: `${Math.min(percentage, 100)}%` }}
                   />
                 </div>
-                <p className="mt-1 text-right text-[11px] text-[#999999]">
+                <p className="mt-1 text-right text-[12px] text-[#999999]">
                   {percentage.toFixed(1)}%
                 </p>
               </div>
@@ -391,7 +391,7 @@ function SalesChart({
 
       <div className="mt-4 border-t border-[#F0F0F0] pt-4">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-[13px] font-medium text-[#555555]">
+          <p className="text-[12px] font-medium text-[#555555]">
             Orders per day
           </p>
           <p className="text-xs text-[#999999]">
@@ -488,7 +488,7 @@ export default function ReportsClient() {
 
     return `${formatDate(data.period.startDate, {
       year: "numeric",
-    })} – ${formatDate(data.period.endDate, {
+    })} ï¿½ ${formatDate(data.period.endDate, {
       year: "numeric",
     })}`;
   }, [data]);
@@ -587,7 +587,7 @@ export default function ReportsClient() {
             <h1 className="text-[21px] font-semibold tracking-[-0.5px] text-[#202020]">
               Reports
             </h1>
-            <p className="mt-1 text-[13px] text-[#888888]">
+            <p className="mt-1 text-[12px] text-[#888888]">
               Track your store&apos;s sales and business performance.
             </p>
           </div>
@@ -600,7 +600,7 @@ export default function ReportsClient() {
                   setRangeOpen((value) => !value);
                   setExportOpen(false);
                 }}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 text-[13px] font-medium text-[#555555] transition hover:bg-[#F8F8F8]"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 text-[12px] font-medium text-[#555555] transition hover:bg-[#F8F8F8]"
               >
                 <CalendarDays size={14} />
                 {ranges.find((item) => item.value === range)?.label || "Last 30 days"}
@@ -632,7 +632,7 @@ export default function ReportsClient() {
                             setRangeOpen(false);
                           }
                         }}
-                        className={`flex h-9 w-full items-center justify-between rounded-md px-3 text-left text-[13px] transition ${
+                        className={`flex h-9 w-full items-center justify-between rounded-md px-3 text-left text-[12px] transition ${
                           range === item.value
                             ? "bg-[#FFF2ED] font-medium text-[#E84618]"
                             : "text-[#555555] hover:bg-[#F7F7F7]"
@@ -651,7 +651,7 @@ export default function ReportsClient() {
                           Select date range
                         </p>
 
-                        <label className="mb-1 block text-[11px] text-[#999999]">
+                        <label className="mb-1 block text-[12px] text-[#999999]">
                           Start date
                         </label>
                         <input
@@ -662,7 +662,7 @@ export default function ReportsClient() {
                           className="mb-3 h-9 w-full rounded-lg border border-[#E8E8E8] bg-white px-2 text-[12px] text-[#555555] outline-none focus:border-[#F75221]"
                         />
 
-                        <label className="mb-1 block text-[11px] text-[#999999]">
+                        <label className="mb-1 block text-[12px] text-[#999999]">
                           End date
                         </label>
                         <input
@@ -693,7 +693,7 @@ export default function ReportsClient() {
                 type="button"
                 onClick={() => setExportOpen((value) => !value)}
                 disabled={!data || loading}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-4 text-[13px] font-medium text-white transition hover:bg-[#E84618] disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-4 text-[12px] font-medium text-white transition hover:bg-[#E84618] disabled:opacity-50"
               >
                 <Download size={15} />
                 Export
@@ -726,7 +726,7 @@ export default function ReportsClient() {
                         key={item.label}
                         type="button"
                         onClick={item.action}
-                        className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-[13px] text-[#555555] hover:bg-[#FFF2ED] hover:text-[#E84618]"
+                        className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-[12px] text-[#555555] hover:bg-[#FFF2ED] hover:text-[#E84618]"
                       >
                         <FileSpreadsheet size={14} />
                         {item.label}
@@ -742,7 +742,7 @@ export default function ReportsClient() {
         
 
         {error && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F2D4D4] bg-[#FFF5F5] px-4 py-3 text-[13px] text-[#A52D2D]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F2D4D4] bg-[#FFF5F5] px-4 py-3 text-[12px] text-[#A52D2D]">
             <span>{error}</span>
             <button
               type="button"
@@ -783,7 +783,7 @@ export default function ReportsClient() {
                   className="rounded-xl border border-[#EAEAEA] bg-white p-1"
                 >
                   <div className="rounded-lg bg-white px-3 pb-2 pt-3">
-                    <p className="text-[13px] font-semibold text-[#555555]">
+                    <p className="text-[12px] font-semibold text-[#555555]">
                       {card.label}
                     </p>
                   </div>
@@ -808,7 +808,7 @@ export default function ReportsClient() {
                       Revenue received and order volume
                     </p>
                   </div>
-                  <span className="rounded-md bg-[#F7F7F7] px-2.5 py-1 text-[11px] text-[#777777]">
+                  <span className="rounded-md bg-[#F7F7F7] px-2.5 py-1 text-[12px] text-[#777777]">
                     {data.trend.length} days
                   </span>
                 </div>
@@ -846,14 +846,14 @@ export default function ReportsClient() {
                         <div key={method.name}>
                           <div className="mb-2 flex items-center justify-between gap-3">
                             <div>
-                              <p className="text-[13px] font-medium capitalize text-[#444444]">
+                              <p className="text-[12px] font-medium capitalize text-[#444444]">
                                 {statusLabel(method.name)}
                               </p>
-                              <p className="mt-0.5 text-[11px] text-[#999999]">
+                              <p className="mt-0.5 text-[12px] text-[#999999]">
                                 {method.count} paid orders
                               </p>
                             </div>
-                            <p className="text-right text-[13px] font-medium text-[#292929]">
+                            <p className="text-right text-[12px] font-medium text-[#292929]">
                               {formatMoney(
                                 method.revenue,
                                 data.store.currency
@@ -921,7 +921,7 @@ export default function ReportsClient() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[620px] text-left">
                     <thead>
-                      <tr className="border-b border-[#F0F0F0] bg-[#FCFCFC] text-[11px] font-medium uppercase tracking-wide text-[#999999]">
+                      <tr className="border-b border-[#F0F0F0] bg-[#FCFCFC] text-[12px] font-medium uppercase tracking-wide text-[#999999]">
                         <th className="px-4 py-3">Product</th>
                         <th className="px-4 py-3 text-right">Quantity sold</th>
                         <th className="px-4 py-3 text-right">Orders</th>
@@ -947,18 +947,18 @@ export default function ReportsClient() {
                                   <Package size={16} />
                                 </span>
                               )}
-                              <span className="max-w-[280px] truncate text-[13px] font-medium text-[#333333]">
+                              <span className="max-w-[280px] truncate text-[12px] font-medium text-[#333333]">
                                 {product.name}
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right text-[13px] tabular-nums text-[#555555]">
+                          <td className="px-4 py-3 text-right text-[12px] tabular-nums text-[#555555]">
                             {formatNumber(product.quantity)}
                           </td>
-                          <td className="px-4 py-3 text-right text-[13px] tabular-nums text-[#555555]">
+                          <td className="px-4 py-3 text-right text-[12px] tabular-nums text-[#555555]">
                             {formatNumber(product.orders)}
                           </td>
-                          <td className="px-4 py-3 text-right text-[13px] font-medium tabular-nums text-[#292929]">
+                          <td className="px-4 py-3 text-right text-[12px] font-medium tabular-nums text-[#292929]">
                             {formatMoney(
                               product.revenue,
                               data.store.currency
@@ -977,7 +977,7 @@ export default function ReportsClient() {
             {["Revenue received", "Total orders", "Average order value", "Products sold"].map((label) => (
               <div key={label} className="rounded-xl border border-[#EAEAEA] bg-white p-1">
                 <div className="rounded-lg px-3 pb-2 pt-3">
-                  <p className="text-[13px] font-semibold text-[#555555]">{label}</p>
+                  <p className="text-[12px] font-semibold text-[#555555]">{label}</p>
                 </div>
                 <div className="rounded-lg bg-[#f7f7f7] px-3 py-3">
                   <div className="h-7 w-28 animate-pulse rounded bg-[#E7E7E7]" />
@@ -986,7 +986,7 @@ export default function ReportsClient() {
             ))}
           </div>
         ) : !error ? (
-          <div className="rounded-xl border border-[#EEEEEE] bg-white p-8 text-center text-[13px] text-[#888888]">
+          <div className="rounded-xl border border-[#EEEEEE] bg-white p-8 text-center text-[12px] text-[#888888]">
             Select a date range to view your reports.
           </div>
         ) : null}

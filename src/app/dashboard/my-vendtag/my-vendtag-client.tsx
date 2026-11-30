@@ -237,7 +237,7 @@ export default function MyVendTagClient() {
               <h1 className="text-[22px] font-semibold tracking-[-0.7px] text-[#202020]">
                 My VendTag
               </h1>
-              <p className="text-[13px] leading-6 text-[#858585]">
+              <p className="text-[12px] leading-6 text-[#858585]">
                 Manage your NFC tags, update where they take customers and keep
                 your business one tap away.
               </p>
@@ -246,7 +246,7 @@ export default function MyVendTagClient() {
             <button
               type="button"
               onClick={() => setIsRequestOpen(true)}
-              className="inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg bg-[#f75221] px-5 text-[13px] font-semibold text-white transition hover:bg-[#e84618]"
+              className="inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg bg-[#f75221] px-5 text-[12px] font-semibold text-white transition hover:bg-[#e84618]"
             >
               <Zap size={15} />
               Request another VendTag
@@ -269,7 +269,7 @@ export default function MyVendTagClient() {
                     <br />
                     one tap away.
                   </h2>
-                  <p className="max-w-[440px] text-[13px] leading-6 text-[#77716e] sm:text-[14px]">
+                  <p className="max-w-[440px] text-[12px] leading-6 text-[#77716e] sm:text-[14px]">
                     Your VendTag is ready to connect customers to your business.
                     Manage its destination or request another tag for a new
                     touchpoint.
@@ -429,7 +429,7 @@ export default function MyVendTagClient() {
                         <p className="text-[12px] font-medium text-[#999999]">
                           TAG REFERENCE
                         </p>
-                        <p className="text-[13px] font-medium text-[#333333]">
+                        <p className="text-[12px] font-medium text-[#333333]">
                           {tag.reference}
                         </p>
                       </div>
@@ -438,7 +438,7 @@ export default function MyVendTagClient() {
                         <p className="text-[12px] font-medium text-[#999999]">
                           ACTIVATION
                         </p>
-                        <p className="text-[13px] font-medium text-[#333333]">
+                        <p className="text-[12px] font-medium text-[#333333]">
                           {tag.activatedAt}
                         </p>
                       </div>
@@ -466,7 +466,7 @@ export default function MyVendTagClient() {
                       </div>
 
                       <div className="min-w-0 rounded-xl border border-[#eeeeee] px-3 py-2.5">
-                        <p className="text-[13px] font-medium text-[#333333]">
+                        <p className="text-[12px] font-medium text-[#333333]">
                           {tag.destinationLabel}
                         </p>
                         <p className="mt-1 break-all text-[12px] leading-5 text-[#888888]">
@@ -519,7 +519,7 @@ export default function MyVendTagClient() {
                 </div>
 
                 <div className="space-y-0.5">
-                  <p className="text-[13px] font-semibold text-[#292929]">
+                  <p className="text-[12px] font-semibold text-[#292929]">
                     Add another VendTag
                   </p>
                   <p className="text-[12px] leading-5 text-[#888888]">
@@ -594,7 +594,7 @@ export default function MyVendTagClient() {
               value={nameDraft}
               onChange={(event) => setNameDraft(event.target.value)}
               maxLength={50}
-              className="h-10 w-full rounded-lg border border-[#e5e5e5] px-3 text-[13px] text-[#222222] outline-none transition placeholder:text-[#aaaaaa] focus:border-[#f75221]"
+              className="h-10 w-full rounded-lg border border-[#e5e5e5] px-3 text-[12px] text-[#222222] outline-none transition placeholder:text-[#aaaaaa] focus:border-[#f75221]"
               placeholder="e.g. Store counter tag"
             />
           </div>
@@ -644,7 +644,7 @@ export default function MyVendTagClient() {
                       : "border-[#eaeaea] hover:border-[#d8d8d8]"
                   }`}
                 >
-                  <span className="text-[13px] font-medium text-[#333333]">
+                  <span className="text-[12px] font-medium text-[#333333]">
                     {option.label}
                   </span>
 

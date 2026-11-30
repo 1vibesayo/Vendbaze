@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import Image from "next/image";
@@ -135,11 +135,6 @@ const settingsNavigation: NavigationItem[] = [
     icon: Wallet,
   },
   {
-    name: "Delivery",
-    href: "/dashboard/settings/delivery",
-    icon: Truck,
-  },
-  {
     name: "Checkout",
     href: "/dashboard/settings/checkout",
     icon: ShoppingCart,
@@ -261,7 +256,7 @@ export default function DashboardSidebar({
                         </span>
                       );
 
-                      const itemClass = `flex h-[36px] items-center rounded-lg text-[13px] font-medium transition-all duration-300 ${
+                      const itemClass = `flex h-[36px] items-center rounded-lg text-[12px] font-medium transition-all duration-300 ${
                         isCollapsed
                           ? "mx-auto w-10 justify-center px-0"
                           : "w-full justify-start gap-3 px-3"
@@ -363,7 +358,7 @@ export default function DashboardSidebar({
             <Link
               href="/dashboard"
               tabIndex={isSettingsMode ? 0 : -1}
-              className="flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold text-[#171717] transition hover:text-[#f75221]"
+              className="flex items-center gap-2 whitespace-nowrap text-[12px] font-semibold text-[#171717] transition hover:text-[#f75221]"
             >
               <ArrowLeft size={17} strokeWidth={1.8} />
               Settings
@@ -382,7 +377,7 @@ export default function DashboardSidebar({
                     href={item.href!}
                     tabIndex={isSettingsMode ? 0 : -1}
                     aria-current={active ? "page" : undefined}
-                    className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition ${
+                    className={`flex h-[36px] items-center gap-3 rounded-lg px-3 py-2 text-[12px] font-medium transition ${
                       active
                         ? "bg-[#fff1ec] text-[#f75221]"
                         : "text-[#555555] hover:bg-[#f7f7f7]"

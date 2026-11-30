@@ -74,7 +74,7 @@ export default function ResetPasswordPage() {
       {checkingSession ? (
         <div className="py-10 text-center">
           <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#F75221] border-t-transparent" />
-          <p className="mt-3 text-[13px] text-[#737373]">
+          <p className="mt-3 text-[12px] text-[#737373]">
             Verifying your reset link...
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function ResetPasswordPage() {
               Reset your password
             </h1>
 
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#737373]">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-[#737373]">
               {validSession
                 ? "Create a new password to secure your Vendbaze account."
                 : "Your password reset link may have expired. Request a new one to continue."}
@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
             <div className="space-y-4">
               <p
                 role="alert"
-                className="rounded-lg border border-red-100 bg-red-50 p-3 text-[13px] leading-relaxed text-red-600"
+                className="rounded-lg border border-red-100 bg-red-50 p-3 text-[12px] leading-relaxed text-red-600"
               >
                 This password reset link is invalid or has expired. Please
                 request a new one.
@@ -105,7 +105,7 @@ export default function ResetPasswordPage() {
               <button
                 type="button"
                 onClick={() => router.push("/forgot-password")}
-                className="h-[41px] w-full rounded-lg bg-[#F75221] px-4 text-[13px] font-semibold text-white transition hover:bg-[#E84618]"
+                className="h-[41px] w-full rounded-lg bg-[#F75221] px-4 text-[12px] font-semibold text-white transition hover:bg-[#E84618]"
               >
                 Request a new reset link
               </button>
@@ -115,7 +115,7 @@ export default function ResetPasswordPage() {
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-1.5 block text-[13px] font-semibold text-[#292929]"
+                  className="mb-1.5 block text-[12px] font-semibold text-[#292929]"
                 >
                   New password
                 </label>
@@ -130,20 +130,20 @@ export default function ResetPasswordPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your new password"
-                    className="h-[41px] w-full rounded-lg border border-[#DEDEDE] bg-white px-3 pr-14 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+                    className="h-[41px] w-full rounded-lg border border-[#DEDEDE] bg-white px-3 pr-14 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
                   />
 
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute inset-y-0 right-3 text-[11px] font-semibold text-[#737373] transition hover:text-[#F75221]"
+                    className="absolute inset-y-0 right-3 text-[12px] font-semibold text-[#737373] transition hover:text-[#F75221]"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
                 </div>
 
-                <p className="mt-1.5 text-[11px] text-[#8A8A8A]">
+                <p className="mt-1.5 text-[12px] text-[#8A8A8A]">
                   Use at least 8 characters.
                 </p>
               </div>
@@ -151,7 +151,7 @@ export default function ResetPasswordPage() {
               <div>
                 <label
                   htmlFor="confirmPassword"
-                  className="mb-1.5 block text-[13px] font-semibold text-[#292929]"
+                  className="mb-1.5 block text-[12px] font-semibold text-[#292929]"
                 >
                   Confirm new password
                 </label>
@@ -166,7 +166,7 @@ export default function ResetPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Enter your password again"
-                    className="h-[41px] w-full rounded-lg border border-[#DEDEDE] bg-white px-3 pr-14 text-[13px] text-[#171717] outline-none transition placeholder:text-[13px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
+                    className="h-[41px] w-full rounded-lg border border-[#DEDEDE] bg-white px-3 pr-14 text-[12px] text-[#171717] outline-none transition placeholder:text-[12px] placeholder:text-[#A3A3A3] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10"
                   />
 
                   <button
@@ -177,7 +177,7 @@ export default function ResetPasswordPage() {
                     aria-label={
                       showConfirmPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute inset-y-0 right-3 text-[11px] font-semibold text-[#737373] transition hover:text-[#F75221]"
+                    className="absolute inset-y-0 right-3 text-[12px] font-semibold text-[#737373] transition hover:text-[#F75221]"
                   >
                     {showConfirmPassword ? "Hide" : "Show"}
                   </button>
@@ -187,7 +187,7 @@ export default function ResetPasswordPage() {
               {error && (
                 <p
                   role="alert"
-                  className="rounded-lg border border-red-100 bg-red-50 p-2.5 text-[13px] text-red-600"
+                  className="rounded-lg border border-red-100 bg-red-50 p-2.5 text-[12px] text-red-600"
                 >
                   {error}
                 </p>
@@ -196,7 +196,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-[41px] w-full rounded-lg bg-[#F75221] px-4 text-[13px] font-semibold text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-[41px] w-full rounded-lg bg-[#F75221] px-4 text-[12px] font-semibold text-white transition hover:bg-[#E84618] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Updating password..." : "Update password"}
               </button>

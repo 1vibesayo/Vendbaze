@@ -225,7 +225,7 @@ function EmptyState({
         <Icon size={19} strokeWidth={1.7} />
       </div>
 
-      <p className="mt-3 text-[13px] font-semibold text-[#404040]">
+      <p className="mt-3 text-[12px] font-semibold text-[#404040]">
         {title}
       </p>
 
@@ -1051,7 +1051,7 @@ export default function AnalyticsClient({
                 ) : (
                   <div className="p-1">
                     <div className="mb-4">
-                      <p className="text-[13px] font-semibold text-[#262626]">
+                      <p className="text-[12px] font-semibold text-[#262626]">
                         Custom date range
                       </p>
                     </div>
@@ -1149,8 +1149,8 @@ export default function AnalyticsClient({
               }`}
             >
               <span
-                className={`absolute top-[2px] h-[11px] w-[11px] rounded-full bg-white transition-all ${
-                  compareEnabled ? "left-[13px]" : "left-[2px]"
+                className={`absolute top-[2px] h-[12px] w-[12px] rounded-full bg-white transition-all ${
+                  compareEnabled ? "left-[12px]" : "left-[2px]"
                 }`}
               />
             </span>
@@ -1211,7 +1211,7 @@ export default function AnalyticsClient({
                 className="rounded-xl border border-[#EAEAEA] bg-white p-1"
               >
                 <div className="rounded-lg bg-white px-3 pb-2 pt-3">
-                  <p className="text-[13px] font-semibold text-[#555555]">
+                  <p className="text-[12px] font-semibold text-[#555555]">
                     {metric.label}
                   </p>
                 </div>

@@ -38,7 +38,7 @@ export default function NotFound() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#df5c17]"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F75221] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#df5c17]"
             >
               <ArrowLeft size={15} />
               Back home

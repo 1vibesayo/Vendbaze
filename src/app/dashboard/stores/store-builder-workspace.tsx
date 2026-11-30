@@ -111,7 +111,7 @@ function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`h-9 w-full rounded-md border border-[#e5e5e5] bg-white px-3 text-[13px] text-[#222] outline-none transition-colors placeholder:text-[#aaa] hover:border-[#ccc] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10 ${props.className ?? ""}`}
+      className={`h-9 w-full rounded-md border border-[#e5e5e5] bg-white px-3 text-[12px] text-[#222] outline-none transition-colors placeholder:text-[#aaa] hover:border-[#ccc] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10 ${props.className ?? ""}`}
     />
   );
 }
@@ -120,7 +120,7 @@ function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
       {...props}
-      className={`min-h-20 w-full rounded-md border border-[#e5e5e5] bg-white p-3 text-[13px] text-[#222] outline-none transition-colors placeholder:text-[#aaa] hover:border-[#ccc] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10 ${props.className ?? ""}`}
+      className={`min-h-20 w-full rounded-md border border-[#e5e5e5] bg-white p-3 text-[12px] text-[#222] outline-none transition-colors placeholder:text-[#aaa] hover:border-[#ccc] focus:border-[#F75221] focus:ring-2 focus:ring-[#F75221]/10 ${props.className ?? ""}`}
     />
   );
 }
@@ -170,7 +170,7 @@ function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-9 w-full items-center justify-between gap-3 rounded-md border bg-white px-3 text-left text-[13px] outline-none transition-all ${
+        className={`flex h-9 w-full items-center justify-between gap-3 rounded-md border bg-white px-3 text-left text-[12px] outline-none transition-all ${
           open
             ? "border-[#F75221] ring-2 ring-[#F75221]/10"
             : "border-[#e5e5e5] hover:border-[#ccc]"
@@ -323,7 +323,7 @@ function ColorPicker({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-[11px] text-[#888] transition-colors hover:text-[#F75221]"
+              className="text-[12px] text-[#888] transition-colors hover:text-[#F75221]"
             >
               Done
             </button>
@@ -688,7 +688,7 @@ export default function MyStoreWorkspace({
                   )}
                 </div>
 
-                <label className="cursor-pointer rounded-md border border-[#e5e5e5] px-3 py-2 text-[11px] font-semibold text-[#444] transition-colors hover:border-[#F75221] hover:text-[#F75221]">
+                <label className="cursor-pointer rounded-md border border-[#e5e5e5] px-3 py-2 text-[12px] font-semibold text-[#444] transition-colors hover:border-[#F75221] hover:text-[#F75221]">
                   Upload logo
                   <input
                     type="file"
@@ -1082,7 +1082,7 @@ export default function MyStoreWorkspace({
                 </Field>
 
                 {!socialOptions.length && (
-                  <p className="text-[11px] text-amber-700">
+                  <p className="text-[12px] text-amber-700">
                     Add a social profile in Settings → Socials to enable
                     a working contact link.
                   </p>

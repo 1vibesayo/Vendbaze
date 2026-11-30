@@ -56,7 +56,7 @@ export default async function DomainsSettingsPage() {
           Domains
         </h1>
 
-        <p className="mt-1.5 max-w-[640px] text-[13px] leading-6 text-[#777777]">
+        <p className="mt-1.5 max-w-[640px] text-[12px] leading-6 text-[#777777]">
           Connect a custom domain to give your storefront a
           professional, recognizable web address.
         </p>
