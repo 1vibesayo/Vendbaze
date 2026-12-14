@@ -20,7 +20,7 @@ export default function EditorialTheme({ data, config = DEFAULT_STOREFRONT_CONFI
   const { store, products, categories } = data;
   const sorted = [...products].sort((a,b) => config.products.sort === "oldest" ? a.created_at.localeCompare(b.created_at) : config.products.sort === "price_low" ? Number(a.price)-Number(b.price) : config.products.sort === "price_high" ? Number(b.price)-Number(a.price) : b.created_at.localeCompare(a.created_at));
   const image = config.homepage.heroImage || products.find(product => product.image_urls?.[0])?.image_urls?.[0];
-  const logo = config.appearance.logoUrl || store.logo_url;
+  const logo = store.logo_url;
   return <main className="min-h-screen bg-white text-[#222]" style={{ fontFamily: config.appearance.fontFamily }}>
     {config.homepage.announcementEnabled && <div className="px-4 py-2 text-center text-[12px]" style={{ background: config.homepage.announcementBackground, color: config.homepage.announcementColor }}>{config.homepage.announcementText}</div>}
     <header className="flex min-h-20 items-center justify-between border-b border-[#eee] px-6 py-4 md:px-12"><Link href="/" className="text-xl font-semibold tracking-tight">{logo ? <img src={logo} alt={`${store.name} logo`} className="max-h-10 max-w-36 object-contain"/> : store.name}</Link><nav className="hidden items-center gap-7 text-[12px] md:flex"><Link href="/">Home</Link><Link href="#editorial-collection">Shop</Link>{categories.slice(0,3).map(category => <a key={category.id} href={`#category-${category.id}`}>{category.name}</a>)}</nav><span className="text-[12px] uppercase tracking-[.15em]">{store.currency}</span></header>

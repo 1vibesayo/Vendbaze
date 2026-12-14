@@ -11,6 +11,7 @@ export type StoreSettingsInput = {
   description: string;
   email: string;
   phone: string;
+  whatsappPhone: string;
   category: string;
   address: string;
   facebook: string;
@@ -28,6 +29,7 @@ type ActionResult = {
   success: boolean;
   message: string;
   logoUrl?: string | null;
+  iconUrl?: string | null;
 };
 
 const allowedCurrencies = [
@@ -100,7 +102,7 @@ async function getAuthenticatedStore(storeId: string) {
 
   const { data: store, error } = await supabase
     .from("stores")
-    .select("id, logo_url")
+    .select("id, logo_url, store_icon_url")
     .eq("id", storeId)
     .eq("merchant_id", user.id)
     .maybeSingle();
@@ -149,6 +151,8 @@ function getOwnedLogoPath(
 
 function refreshSettingsPaths() {
   revalidatePath("/dashboard/settings/general");
+  revalidatePath("/dashboard/settings/checkout");
+  revalidatePath("/dashboard/stores");
   revalidatePath("/dashboard");
 }
 
@@ -217,6 +221,10 @@ export async function saveStoreSettings(
       return { success: false, message: "Email address is too long." };
     }
 
+    if (input.whatsappPhone && input.whatsappPhone.length > 40) {
+      return { success: false, message: "WhatsApp number is too long." };
+    }
+
     const { supabase, user, error } = await getAuthenticatedStore(
       input.storeId
     );
@@ -236,6 +244,7 @@ export async function saveStoreSettings(
         description: nullable(input.description, 2000),
         email: nullable(input.email, 254),
         phone: nullable(input.phone, 40),
+        whatsapp_phone: nullable(input.whatsappPhone, 40),
         category: nullable(input.category, 100),
         address: nullable(input.address, 300),
         facebook_url: nullable(input.facebook, 500),
@@ -405,6 +414,107 @@ export async function uploadStoreLogo(
           ? `Logo upload failed: ${error.message}`
           : "Something went wrong while uploading your logo.",
     };
+  }
+}
+
+// =========================================================
+// UPLOAD OR REPLACE STORE ICON (FAVICON)
+// =========================================================
+
+export async function uploadStoreIcon(
+  storeId: string,
+  formData: FormData
+): Promise<ActionResult> {
+  try {
+    if (!storeId) return { success: false, message: "A store must be selected." };
+    const file = formData.get("icon");
+    if (!(file instanceof File) || file.size === 0) {
+      return { success: false, message: "Please select an image to upload." };
+    }
+    if (file.size > MAX_LOGO_SIZE) {
+      return { success: false, message: "Your store icon must be 5MB or smaller." };
+    }
+    const allowedTypes: Record<string, string> = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+      "image/x-icon": "ico",
+      "image/vnd.microsoft.icon": "ico",
+    };
+    const extension = allowedTypes[file.type];
+    if (!extension) {
+      return { success: false, message: "Upload a JPG, PNG, WebP or ICO image." };
+    }
+
+    const { supabase, store, error } = await getAuthenticatedStore(storeId);
+    if (error || !store) {
+      return { success: false, message: error ?? "Unable to access this store." };
+    }
+
+    const filePath = `${storeId}/icon/${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await supabase.storage
+      .from("store-logos")
+      .upload(filePath, file, {
+        contentType: file.type,
+        cacheControl: "3600",
+        upsert: false,
+      });
+    if (uploadError) {
+      return { success: false, message: `Icon upload failed: ${uploadError.message}` };
+    }
+
+    const { data: publicData } = supabase.storage.from("store-logos").getPublicUrl(filePath);
+    const { error: updateError } = await supabase
+      .from("stores")
+      .update({ store_icon_url: publicData.publicUrl, updated_at: new Date().toISOString() })
+      .eq("id", storeId)
+      .eq("merchant_id", (await supabase.auth.getUser()).data.user?.id ?? "");
+
+    if (updateError) {
+      await supabase.storage.from("store-logos").remove([filePath]);
+      return { success: false, message: `Icon uploaded, but could not be saved: ${updateError.message}` };
+    }
+
+    const oldIconPath = getOwnedLogoPath(store.store_icon_url, storeId);
+    if (oldIconPath) {
+      const { error: cleanupError } = await supabase.storage.from("store-logos").remove([oldIconPath]);
+      if (cleanupError) console.error("Previous store icon cleanup failed:", cleanupError);
+    }
+
+    refreshSettingsPaths();
+    revalidatePath("/dashboard/stores");
+    return { success: true, message: "Your store icon has been updated.", iconUrl: publicData.publicUrl };
+  } catch (error) {
+    console.error("Store icon upload error:", error);
+    return { success: false, message: "Something went wrong while uploading your store icon." };
+  }
+}
+
+export async function removeStoreIcon(storeId: string): Promise<ActionResult> {
+  try {
+    const { supabase, user, store, error } = await getAuthenticatedStore(storeId);
+    if (error || !store || !user) {
+      return { success: false, message: error ?? "Unable to access this store." };
+    }
+    const { error: updateError } = await supabase
+      .from("stores")
+      .update({ store_icon_url: null, updated_at: new Date().toISOString() })
+      .eq("id", storeId)
+      .eq("merchant_id", user.id);
+    if (updateError) {
+      return { success: false, message: `Unable to remove your store icon: ${updateError.message}` };
+    }
+    const iconPath = getOwnedLogoPath(store.store_icon_url, storeId);
+    if (iconPath) {
+      const { error: cleanupError } = await supabase.storage.from("store-logos").remove([iconPath]);
+      if (cleanupError) console.error("Store icon cleanup failed:", cleanupError);
+    }
+    refreshSettingsPaths();
+    revalidatePath("/dashboard/stores");
+    return { success: true, message: "Your store icon has been removed." };
+  } catch (error) {
+    console.error("Remove store icon error:", error);
+    return { success: false, message: "Something went wrong while removing your store icon." };
   }
 }
 

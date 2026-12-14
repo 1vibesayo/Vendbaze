@@ -7,9 +7,16 @@ export type StorefrontStore = {
   description: string | null;
   tagline: string | null;
   logo_url: string | null;
+  store_icon_url: string | null;
   currency: string;
   themeId: string;
   socials?: { facebook: string | null; instagram: string | null; x: string | null; snapchat: string | null; tiktok: string | null };
+  whatsapp_phone: string | null;
+  whatsapp_checkout_message: string | null;
+  whatsapp_checkout_button_label: string | null;
+  checkout_collect_name: boolean;
+  checkout_collect_email: boolean;
+  checkout_collect_address: boolean;
 };
 
 export type StorefrontCategory = {

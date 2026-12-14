@@ -14,6 +14,7 @@ type StoreRow = {
   name: string;
   slug: string;
   logo_url: string | null;
+  store_icon_url: string | null;
   status: string;
   description: string | null;
   tagline: string | null;
@@ -48,7 +49,7 @@ export default async function MyStorePage() {
   if (profile?.selected_store_id) {
     const { data, error } = await supabase
       .from("stores")
-      .select("id, name, slug, logo_url, status, description, tagline, currency")
+      .select("id, name, slug, logo_url, store_icon_url, status, description, tagline, currency")
       .eq("id", profile.selected_store_id)
       .eq("merchant_id", user.id)
       .maybeSingle();
@@ -64,7 +65,7 @@ export default async function MyStorePage() {
   if (!store) {
     const { data, error } = await supabase
       .from("stores")
-      .select("id, name, slug, logo_url, status, description, tagline, currency")
+      .select("id, name, slug, logo_url, store_icon_url, status, description, tagline, currency")
       .eq("merchant_id", user.id)
       .order("created_at", { ascending: true })
       .limit(1)
@@ -91,7 +92,7 @@ export default async function MyStorePage() {
     ? await supabase.from("themes").select("slug").eq("id", design.draft_theme_id).maybeSingle()
     : { data: null };
   return <MyStoreWorkspace
-    store={{ id: selectedStore.id, name: selectedStore.name, slug: selectedStore.slug, logoUrl: selectedStore.logo_url, status: selectedStore.status, description: selectedStore.description, tagline: selectedStore.tagline, currency: selectedStore.currency ?? "NGN" }}
+    store={{ id: selectedStore.id, name: selectedStore.name, slug: selectedStore.slug, logoUrl: selectedStore.logo_url, iconUrl: selectedStore.store_icon_url, status: selectedStore.status, description: selectedStore.description, tagline: selectedStore.tagline, currency: selectedStore.currency ?? "NGN" }}
     socials={{ facebook: socials?.facebook_url ?? null, instagram: socials?.instagram_url ?? null, x: socials?.x_url ?? null, snapchat: socials?.snapchat_url ?? null, tiktok: socials?.tiktok_url ?? null }}
     initialConfig={normalizeStorefrontConfig(design?.draft_config)}
     initialTheme={draftTheme?.slug === "editorial" ? "editorial" : "default"}

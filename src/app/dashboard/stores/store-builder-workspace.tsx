@@ -19,6 +19,7 @@ import {
 
 import type { StorefrontConfig } from "../../../lib/storefront/config";
 import { normalizeStorefrontConfig } from "../../../lib/storefront/config";
+import { removeStoreIcon, uploadStoreIcon, uploadStoreLogo } from "../settings/general/actions";
 
 type Socials = {
   facebook: string | null;
@@ -34,6 +35,7 @@ type Props = {
     name: string;
     slug: string;
     logoUrl: string | null;
+    iconUrl: string | null;
     status: string;
     description: string | null;
     tagline: string | null;
@@ -441,6 +443,8 @@ export default function MyStoreWorkspace({
     normalizeStorefrontConfig(initialConfig)
   );
 
+  const [storeLogoUrl, setStoreLogoUrl] = useState<string | null>(store.logoUrl);
+  const [storeIconUrl, setStoreIconUrl] = useState<string | null>(store.iconUrl);
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [themeSlug, setThemeSlug] = useState<"default" | "editorial">(
     initialTheme
@@ -516,45 +520,64 @@ export default function MyStoreWorkspace({
     }
   }
 
-  async function uploadImage(file: File, target: "logo" | "hero") {
-    const form = new FormData();
-
-    form.append("file", file);
-    form.append("storeId", store.id);
-    form.append("target", target);
-
+  async function uploadImage(file: File, target: "logo" | "icon" | "hero") {
     setSaving(true);
     setNotice("");
 
     try {
-      const response = await fetch("/api/storefront-design/upload", {
-        method: "POST",
-        body: form,
-      });
+      if (target === "logo" || target === "icon") {
+        const form = new FormData();
+        form.append(target === "logo" ? "logo" : "icon", file);
+        const result = target === "logo"
+          ? await uploadStoreLogo(store.id, form)
+          : await uploadStoreIcon(store.id, form);
 
-      const result = (await response.json()) as {
-        url?: string;
-        error?: string;
-      };
+        if (!result.success) throw new Error(result.message);
 
-      if (!response.ok || !result.url) {
-        throw new Error(result.error || "Image upload failed.");
-      }
-
-      if (target === "logo") {
-        update("appearance", { logoUrl: result.url });
+        if (target === "logo") {
+          setStoreLogoUrl(result.logoUrl ?? null);
+          previewFrame.current?.contentWindow?.location.reload();
+          setNotice("Store logo updated across Vendbaze.");
+        } else {
+          setStoreIconUrl(result.iconUrl ?? null);
+          previewFrame.current?.contentWindow?.location.reload();
+          setNotice("Store icon updated. It will be used as your storefront favicon.");
+        }
       } else {
+        const form = new FormData();
+        form.append("file", file);
+        form.append("storeId", store.id);
+        form.append("target", "hero");
+        const response = await fetch("/api/storefront-design/upload", {
+          method: "POST",
+          body: form,
+        });
+        const result = (await response.json()) as { url?: string; error?: string };
+        if (!response.ok || !result.url) {
+          throw new Error(result.error || "Image upload failed.");
+        }
         update("homepage", { heroImage: result.url });
+        setNotice("Image uploaded. Publish your storefront to make it live.");
       }
-
-      setNotice("Image uploaded. Publish your storefront to make it live.");
     } catch (error) {
-      setNotice(
-        error instanceof Error ? error.message : "Image upload failed."
-      );
+      setNotice(error instanceof Error ? error.message : "Image upload failed.");
     } finally {
       setSaving(false);
     }
+  }
+
+  async function clearStoreIcon() {
+    setSaving(true);
+    setNotice("");
+    const result = await removeStoreIcon(store.id);
+    setSaving(false);
+    if (!result.success) {
+      setNotice(result.message);
+      return;
+    }
+    setStoreIconUrl(null);
+    previewFrame.current?.contentWindow?.location.reload();
+    setNotice("Store icon removed. Your store logo will be used as the favicon.");
   }
 
   const previewScale =
@@ -609,7 +632,7 @@ export default function MyStoreWorkspace({
   return (
     <div className="flex h-[calc(100dvh-64px)] min-h-0 flex-col overflow-hidden bg-[#fafafa]">
       {/* Workspace header */}
-      <div className="relative z-40 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#eaeaea] bg-white px-5 py-4">
+      <div className="relative z-0 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#eaeaea] bg-white px-5 py-4">
         <div>
           <h1 className="text-[20px] font-semibold tracking-tight text-[#222]">
             My Store
@@ -677,30 +700,41 @@ export default function MyStoreWorkspace({
             <Field label="Store logo">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#e8e8e8] bg-white">
-                  {config.appearance.logoUrl || store.logoUrl ? (
-                    <img
-                      src={config.appearance.logoUrl || store.logoUrl || ""}
-                      alt="Store logo"
-                      className="h-full w-full object-contain"
-                    />
+                  {storeLogoUrl ? (
+                    <img src={storeLogoUrl} alt="Store logo" className="h-full w-full object-contain" />
                   ) : (
-                    <span className="text-[10px] text-[#999]">No logo</span>
+                    <span className="text-[12px] text-[#999]">No logo</span>
                   )}
                 </div>
+                <div className="min-w-0">
+                  <label className="inline-flex cursor-pointer rounded-md border border-[#e5e5e5] px-3 py-2 text-[12px] font-semibold text-[#444] transition-colors hover:border-[#F75221] hover:text-[#F75221]">
+                    Upload logo
+                    <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(file, "logo"); event.currentTarget.value = ""; }} />
+                  </label>
+                </div>
+              </div>
+            </Field>
 
-                <label className="cursor-pointer rounded-md border border-[#e5e5e5] px-3 py-2 text-[12px] font-semibold text-[#444] transition-colors hover:border-[#F75221] hover:text-[#F75221]">
-                  Upload logo
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      if (file) void uploadImage(file, "logo");
-                      event.currentTarget.value = "";
-                    }}
-                  />
-                </label>
+            <Field label="Store icon *optional">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#e8e8e8] bg-white">
+                  {storeIconUrl ? (
+                    <img src={storeIconUrl} alt="Store icon" className="h-full w-full object-contain" />
+                  ) : storeLogoUrl ? (
+                    <img src={storeLogoUrl} alt="Store logo used as favicon" className="h-full w-full object-contain" />
+                  ) : (
+                    <span className="text-[12px] text-[#999]">No icon</span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex cursor-pointer rounded-md border border-[#e5e5e5] px-3 py-2 text-[12px] font-semibold text-[#444] transition-colors hover:border-[#F75221] hover:text-[#F75221]">
+                      Upload icon
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/x-icon" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(file, "icon"); event.currentTarget.value = ""; }} />
+                    </label>
+                    {storeIconUrl && <button type="button" disabled={saving} onClick={() => void clearStoreIcon()} className="text-[12px] font-medium text-[#b33b3b] hover:text-[#922d2d] disabled:opacity-50">Remove</button>}
+                  </div>
+                </div>
               </div>
             </Field>
 

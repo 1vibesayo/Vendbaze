@@ -1,6 +1,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "../../supabase/server";
+import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
 import DashboardClient from "./dashboard-client";
 
 export default async function DashboardPage() {
@@ -24,21 +25,45 @@ export default async function DashboardPage() {
     return <DashboardClient />;
   }
 
-  const { data: store, error: storeError } = await supabase
+  let dataClient: any = supabase;
+  let { data: store, error: storeError } = await supabase
     .from("stores")
     .select("id, name, slug, currency")
     .eq("id", storeId)
     .eq("merchant_id", user.id)
-    .single();
+    .maybeSingle();
 
-  if (storeError || !store) redirect("/dashboard");
+  if (storeError || !store) {
+    const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!adminUrl || !adminKey) redirect("/dashboard");
+    const admin = createSupabaseAdminClient(adminUrl, adminKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: membership } = await admin
+      .from("store_members")
+      .select("store_id,role,status")
+      .eq("user_id", user.id)
+      .eq("status", "active")
+      .eq("store_id", storeId)
+      .maybeSingle();
+    if (!membership) redirect("/dashboard");
+    const staffStoreResult = await admin
+      .from("stores")
+      .select("id, name, slug, currency")
+      .eq("id", membership.store_id)
+      .maybeSingle();
+    if (staffStoreResult.error || !staffStoreResult.data) redirect("/dashboard");
+    store = staffStoreResult.data;
+    dataClient = admin;
+  }
+
+  if (!store) redirect("/dashboard");
 
   const [
     { data: orders, error: ordersError },
     { count: productCount, error: productCountError },
     { data: products, error: productsError },
   ] = await Promise.all([
-    supabase
+    dataClient
       .from("orders")
       .select(
         `
@@ -68,21 +93,18 @@ export default async function DashboardPage() {
         `
       )
       .eq("store_id", store.id)
-      .eq("merchant_id", user.id)
       .order("created_at", { ascending: false })
       .limit(1000),
 
-    supabase
+    dataClient
       .from("products")
       .select("id", { count: "exact", head: true })
-      .eq("store_id", store.id)
-      .eq("merchant_id", user.id),
+      .eq("store_id", store.id),
 
-    supabase
+    dataClient
       .from("products")
       .select("id, name, image_urls")
-      .eq("store_id", store.id)
-      .eq("merchant_id", user.id),
+      .eq("store_id", store.id),
   ]);
 
   if (ordersError) {

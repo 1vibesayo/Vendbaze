@@ -25,6 +25,7 @@ import {
   type StoreSettingsInput,
 } from "./actions";
 import { createClient } from "../../../../supabase/client";
+import GoogleAddressField from "./google-address-field";
 
 type SettingsTab = "details" | "socials" | "defaults";
 
@@ -47,6 +48,7 @@ export type GeneralSettingsValues = {
   description: string;
   email: string;
   phone: string;
+  whatsappPhone: string;
   category: string;
   address: string;
   facebook: string;
@@ -167,6 +169,7 @@ function getFormValues(settings: GeneralSettingsValues): FormValues {
     description: settings.description,
     email: settings.email,
     phone: parsePhoneNumber(settings.phone).number,
+    whatsappPhone: parsePhoneNumber(settings.whatsappPhone).number,
     category: settings.category,
     address: settings.address,
     facebook: settings.facebook,
@@ -216,11 +219,13 @@ function PhoneField({
   onChange,
   countryCode,
   onCountryCodeChange,
+  label = "Store phone number",
 }: {
   value: string;
   onChange: (value: string) => void;
   countryCode: string;
   onCountryCodeChange: (value: string) => void;
+  label?: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -255,7 +260,7 @@ function PhoneField({
   return (
     <div>
       <label className="mb-1.5 block text-[12px] font-medium text-[#333333]">
-        Store phone number
+        {label}
       </label>
 
       <div
@@ -490,6 +495,7 @@ export default function GeneralSettingsForm({
   initialSettings,
 }: Props) {
   const initialPhone = parsePhoneNumber(initialSettings.phone);
+  const initialWhatsAppPhone = parsePhoneNumber(initialSettings.whatsappPhone);
 
   const [activeTab, setActiveTab] = useState<SettingsTab>("details");
 
@@ -507,6 +513,13 @@ export default function GeneralSettingsForm({
 
   const [initialPhoneCountryCode, setInitialPhoneCountryCode] = useState(
     initialPhone.country.dialCode
+  );
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState(
+    initialWhatsAppPhone.country.dialCode
+  );
+
+  const [initialWhatsappCountryCode, setInitialWhatsappCountryCode] = useState(
+    initialWhatsAppPhone.country.dialCode
   );
 
   const [logoUrl, setLogoUrl] = useState<string | null>(
@@ -609,6 +622,7 @@ export default function GeneralSettingsForm({
   const isDirty =
     JSON.stringify(form) !== JSON.stringify(initialForm) ||
     phoneCountryCode !== initialPhoneCountryCode ||
+    whatsappCountryCode !== initialWhatsappCountryCode ||
     logoFile !== null ||
     logoRemoved ||
     logoUrl !== initialLogoUrl;
@@ -678,6 +692,7 @@ export default function GeneralSettingsForm({
         storeId: initialSettings.storeId,
         ...form,
         phone: formatPhoneNumber(phoneCountryCode, form.phone),
+        whatsappPhone: formatPhoneNumber(whatsappCountryCode, form.whatsappPhone),
       };
 
       const settingsResult = await saveStoreSettings(settingsInput);
@@ -732,6 +747,7 @@ export default function GeneralSettingsForm({
       setLogoRemoved(false);
       setInitialForm({ ...form });
       setInitialPhoneCountryCode(phoneCountryCode);
+      setInitialWhatsappCountryCode(whatsappCountryCode);
       setInitialLogoUrl(nextLogoUrl);
 
       setFeedback({
@@ -1051,6 +1067,20 @@ export default function GeneralSettingsForm({
               }}
             />
 
+            <PhoneField
+              label="WhatsApp number"
+              value={form.whatsappPhone}
+              onChange={(value) => updateField("whatsappPhone", value)}
+              countryCode={whatsappCountryCode}
+              onCountryCodeChange={(value) => {
+                setWhatsappCountryCode(value);
+                setFeedback(null);
+              }}
+            />
+            <p className="-mt-3 text-[12px] text-[#777777]">
+              This number is used for WhatsApp checkout.
+            </p>
+
             <CustomDropdown
               label="Store category"
               value={form.category}
@@ -1062,11 +1092,11 @@ export default function GeneralSettingsForm({
               }))}
             />
 
-            <Field
+            <GoogleAddressField
               label="Store address"
               value={form.address}
               onChange={(value) => updateField("address", value)}
-              placeholder="Enter your store address"
+              placeholder="Start typing your store address"
             />
           </div>
         </div>

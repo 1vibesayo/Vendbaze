@@ -38,7 +38,7 @@ export async function getStorefrontData(
   const { data: storeRow, error: storeError } = await supabase
     .from("stores")
     .select(
-      "id, name, slug, description, tagline, logo_url, currency, status, maintenance_mode, facebook_url, instagram_url, x_url, snapchat_url, tiktok_url"
+      "id, name, slug, description, tagline, logo_url, store_icon_url, currency, status, maintenance_mode, facebook_url, instagram_url, x_url, snapchat_url, tiktok_url, whatsapp_phone, whatsapp_checkout_message, whatsapp_checkout_button_label, checkout_collect_name, checkout_collect_email, checkout_collect_address"
     )
     .eq("slug", slug)
     .eq("status", "published")
@@ -69,9 +69,16 @@ export async function getStorefrontData(
     description: storeRow.description,
     tagline: storeRow.tagline,
     logo_url: storeRow.logo_url,
+    store_icon_url: storeRow.store_icon_url,
     currency: storeRow.currency || "NGN",
     themeId: publishedTheme?.slug === "editorial" ? "editorial" : "default",
     socials: { facebook: storeRow.facebook_url ?? null, instagram: storeRow.instagram_url ?? null, x: storeRow.x_url ?? null, snapchat: storeRow.snapchat_url ?? null, tiktok: storeRow.tiktok_url ?? null },
+    whatsapp_phone: storeRow.whatsapp_phone ?? null,
+    whatsapp_checkout_message: storeRow.whatsapp_checkout_message ?? "Hello! I would like to place an order.",
+    whatsapp_checkout_button_label: storeRow.whatsapp_checkout_button_label ?? "Order via WhatsApp",
+    checkout_collect_name: storeRow.checkout_collect_name ?? true,
+    checkout_collect_email: storeRow.checkout_collect_email ?? false,
+    checkout_collect_address: storeRow.checkout_collect_address ?? true,
   };
 
   // 2. Retrieve active products and store categories.

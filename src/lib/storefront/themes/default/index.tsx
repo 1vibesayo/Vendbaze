@@ -142,7 +142,7 @@ export default function DefaultTheme({
     if (config.products.sort === "price_high") return Number(b.price) - Number(a.price);
     return b.created_at.localeCompare(a.created_at);
   }).slice(0, 8);
-  const logoUrl = config.appearance.logoUrl || store.logo_url;
+  const logoUrl = store.logo_url;
   const heroHeading = config.homepage.heroHeading || store.tagline || `Discover something special at ${store.name}.`;
   const heroDescription = config.homepage.heroDescription || store.description || "";
   const heroImageUrl = config.homepage.heroImage || heroImage;

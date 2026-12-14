@@ -1,4 +1,4 @@
-﻿
+
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
@@ -36,6 +36,9 @@ export default defineConfig({
       ),
 
       SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
+      CLOUDFLARE_API_TOKEN: bindings.secret(),
+      CLOUDFLARE_ZONE_ID: bindings.secret(),
+      GOOGLE_MAPS_API_KEY: bindings.secret(),
     },
   }),
 });

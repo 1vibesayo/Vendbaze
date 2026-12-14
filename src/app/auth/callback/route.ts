@@ -1,6 +1,7 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "../../../supabase/server";
+import { createClient as createAdminClient } from "@supabase/supabase-js";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -30,6 +31,25 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(
       new URL("/login?error=authentication", origin)
     );
+  }
+
+  const {
+    data: { user: authenticatedUser },
+  } = await supabase.auth.getUser();
+
+  if (authenticatedUser) {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (supabaseUrl && serviceRoleKey) {
+      const admin = createAdminClient(supabaseUrl, serviceRoleKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      await admin
+        .from("store_members")
+        .update({ status: "active", updated_at: new Date().toISOString() })
+        .eq("user_id", authenticatedUser.id)
+        .eq("status", "invited");
+    }
   }
 
   // Preserve explicit destinations such as password recovery.

@@ -1,4 +1,3 @@
-
 import { redirect } from "next/navigation";
 import GeneralSettingsForm, {
   type GeneralSettingsValues,
@@ -41,6 +40,7 @@ export default async function GeneralSettingsPage() {
       tagline,
       email,
       phone,
+      whatsapp_phone,
       category,
       address,
       facebook_url,
@@ -72,6 +72,7 @@ export default async function GeneralSettingsPage() {
     description: store.description ?? "",
     email: store.email ?? "",
     phone: store.phone ?? "",
+    whatsappPhone: store.whatsapp_phone ?? "",
     category: store.category ?? "",
     address: store.address ?? "",
 

@@ -12,7 +12,7 @@ export default async function StorePreviewPage({ params }: { params: Promise<{ s
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   if (!storeId) notFound();
-  const { data: store } = await supabase.from("stores").select("id,name,slug,description,tagline,logo_url,currency,facebook_url,instagram_url,x_url,snapchat_url,tiktok_url").eq("id", storeId).eq("merchant_id", user.id).maybeSingle();
+  const { data: store } = await supabase.from("stores").select("id,name,slug,description,tagline,logo_url,store_icon_url,currency,facebook_url,instagram_url,x_url,snapchat_url,tiktok_url,whatsapp_phone,whatsapp_checkout_message,whatsapp_checkout_button_label,checkout_collect_name,checkout_collect_email,checkout_collect_address").eq("id", storeId).eq("merchant_id", user.id).maybeSingle();
   if (!store) notFound();
   const [{ data: products }, { data: categories }, { data: design }] = await Promise.all([
     supabase.from("products").select("id,store_id,name,slug,description,product_type,category_id,tags,price,sale_price,sale_start_date,sale_end_date,sku,stock_quantity,track_inventory,allow_backorders,minimum_order,maximum_order,weight,weight_unit,published_at,image_urls,created_at").eq("store_id", store.id).eq("status", "active").order("created_at", { ascending: false }),
@@ -27,7 +27,7 @@ export default async function StorePreviewPage({ params }: { params: Promise<{ s
   for (const variant of variants) variantsByProduct.set(variant.product_id, [...(variantsByProduct.get(variant.product_id) ?? []), variant]);
   const { data: draftTheme } = design?.draft_theme_id ? await supabase.from("themes").select("slug").eq("id", design.draft_theme_id).maybeSingle() : { data: null };
   const data = {
-    store: { id: store.id, name: store.name, slug: store.slug, description: store.description, tagline: store.tagline, logo_url: store.logo_url, currency: store.currency ?? "NGN", themeId: draftTheme?.slug === "editorial" ? "editorial" : "default", socials: { facebook: store.facebook_url, instagram: store.instagram_url, x: store.x_url, snapchat: store.snapchat_url, tiktok: store.tiktok_url } },
+    store: { id: store.id, name: store.name, slug: store.slug, description: store.description, tagline: store.tagline, logo_url: store.logo_url, store_icon_url: store.store_icon_url, currency: store.currency ?? "NGN", themeId: draftTheme?.slug === "editorial" ? "editorial" : "default", socials: { facebook: store.facebook_url, instagram: store.instagram_url, x: store.x_url, snapchat: store.snapchat_url, tiktok: store.tiktok_url }, whatsapp_phone: store.whatsapp_phone ?? null, whatsapp_checkout_message: store.whatsapp_checkout_message ?? "Hello! I would like to place an order.", whatsapp_checkout_button_label: store.whatsapp_checkout_button_label ?? "Order via WhatsApp", checkout_collect_name: store.checkout_collect_name ?? true, checkout_collect_email: store.checkout_collect_email ?? false, checkout_collect_address: store.checkout_collect_address ?? true },
     products: rows.map(row => ({ ...row, variants: variantsByProduct.get(row.id) ?? [] })),
     categories: (categories ?? []) as StorefrontCategory[],
   };

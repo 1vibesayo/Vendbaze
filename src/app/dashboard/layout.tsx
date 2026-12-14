@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "../../supabase/server";
+import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
 import DashboardBreadcrumb from "./dashboard-breadcrumb";
 import UserMenu from "./user-menu";
 import NotificationsDrawer from "./notifications-drawer";
@@ -71,11 +72,29 @@ async function DashboardShell({
     throw new Error("Unable to verify your account access.");
   }
 
-  if (!profile?.onboarding_completed_at) {
+  const adminUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const adminKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const admin = adminUrl && adminKey
+    ? createSupabaseAdminClient(adminUrl, adminKey, { auth: { persistSession: false, autoRefreshToken: false } })
+    : null;
+
+  // Staff invitations create a store membership, not a merchant subscription.
+  // Let accepted staff enter the dashboard without completing merchant onboarding.
+  let staffStoreIds: string[] = [];
+  if (!profile?.onboarding_completed_at && admin) {
+    const { data: memberships } = await admin
+      .from("store_members")
+      .select("store_id")
+      .eq("user_id", user.id)
+      .eq("status", "active");
+    staffStoreIds = (memberships ?? []).map((item) => item.store_id);
+  }
+
+  if (!profile?.onboarding_completed_at && staffStoreIds.length === 0) {
     redirect("/subscriptions");
   }
 
-  const { data: stores, error: storesError } = await supabase
+  const { data: ownedStores, error: storesError } = await supabase
     .from("stores")
     .select("id, name, slug, logo_url, maintenance_mode")
     .eq("merchant_id", user.id)
@@ -86,9 +105,24 @@ async function DashboardShell({
     throw new Error("Unable to load your stores.");
   }
 
-  const storeList = stores ?? [];
+  let storeList = ownedStores ?? [];
+  if (storeList.length === 0 && staffStoreIds.length > 0 && admin) {
+    const { data: staffStores, error: staffStoresError } = await admin
+      .from("stores")
+      .select("id, name, slug, logo_url, maintenance_mode")
+      .in("id", staffStoreIds)
+      .order("created_at", { ascending: true });
+    if (staffStoresError) throw new Error("Unable to load your assigned store.");
+    storeList = staffStores ?? [];
+  }
 
-  let selectedStoreId = profile.selected_store_id;
+  let selectedStoreId = profile?.selected_store_id ?? null;
+  if (staffStoreIds.length > 0 && !storeList.some((store) => store.id === selectedStoreId)) {
+    selectedStoreId = staffStoreIds[0];
+    if (admin) {
+      await admin.from("profiles").update({ selected_store_id: selectedStoreId }).eq("id", user.id);
+    }
+  }
 
   const selectedStoreExists = storeList.some(
     (store) => store.id === selectedStoreId
@@ -97,18 +131,17 @@ async function DashboardShell({
   if (!selectedStoreExists) {
     selectedStoreId = storeList[0]?.id ?? null;
 
-    if (selectedStoreId) {
+    if (selectedStoreId && !staffStoreIds.includes(selectedStoreId)) {
       const { error: selectionError } = await supabase.rpc(
         "select_merchant_store",
-        {
-          requested_store_id: selectedStoreId,
-        }
+        { requested_store_id: selectedStoreId }
       );
-
       if (selectionError) {
         console.error("Unable to set default store:", selectionError);
         throw new Error("Unable to select your default store.");
       }
+    } else if (selectedStoreId && admin) {
+      await admin.from("profiles").update({ selected_store_id: selectedStoreId }).eq("id", user.id);
     }
   }
 
@@ -153,7 +186,7 @@ async function DashboardShell({
     .join("");
 
   const avatarUrl =
-    profile.avatar_url ||
+    profile?.avatar_url ||
     user.user_metadata?.avatar_url ||
     user.user_metadata?.picture ||
     null;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStorefrontData } from "../../../../lib/storefront/data";
 import { getStorefrontTheme } from "../../../../lib/storefront/themes/registry";
+import StorefrontCheckoutPage from "../../../../lib/storefront/themes/default/checkout-page";
 
 type PublicStorefrontPageProps = {
   params: Promise<{
@@ -81,6 +82,11 @@ export default async function PublicStorefrontPage({
         config={data.config}
       />
     );
+  }
+
+  // Customer checkout: /{store-slug}/checkout
+  if (path.length === 1 && path[0] === "checkout") {
+    return <StorefrontCheckoutPage data={data} />;
   }
 
   // Public product detail page: /{store-slug}/products/{product-slug}

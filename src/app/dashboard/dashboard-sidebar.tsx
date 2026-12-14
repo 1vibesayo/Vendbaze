@@ -26,6 +26,7 @@ import {
   Headset,
 } from "lucide-react";
 import StoreSwitcher from "./store-switcher";
+import DashboardSearch from "./dashboard-search";
 
 type StoreOption = {
   id: string;
@@ -214,6 +215,7 @@ export default function DashboardSidebar({
 
           {/* Main navigation */}
           <nav className="flex-1 overflow-y-auto py-5">
+            {!isCollapsed && <div className="px-3 pb-1"><DashboardSearch /></div>}
             <div className="px-2">
               {navigationGroups.map((group) => (
                 <div

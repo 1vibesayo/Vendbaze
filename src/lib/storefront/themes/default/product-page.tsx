@@ -8,7 +8,7 @@ import type {
   StorefrontProductPageProps,
   StorefrontVariant,
 } from "../../types";
-import { addStorefrontCartItem } from "../../cart";
+import { addStorefrontCartItem, STOREFRONT_OPEN_CART_EVENT } from "../../cart";
 import StorefrontCartButton from "./storefront-cart-button";
 
 function toNumber(value: unknown, fallback = 0): number {
@@ -69,7 +69,7 @@ export default function ProductPage({
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
-    variants[0]?.id ?? "",
+    "",
   );
   const [quantity, setQuantity] = useState(
     Math.max(1, toNumber(product.minimum_order, 1)),
@@ -175,6 +175,7 @@ export default function ProductPage({
 
   function handleAddToCart() {
     if (
+      (hasVariants && !selectedVariant) ||
       isOutOfStock ||
       (maxQuantity !== null && maxQuantity < minimumOrder)
     ) {
@@ -200,6 +201,7 @@ export default function ProductPage({
     });
 
     setAdded(true);
+    window.dispatchEvent(new CustomEvent(STOREFRONT_OPEN_CART_EVENT));
 
     window.setTimeout(() => {
       setAdded(false);
@@ -488,6 +490,7 @@ export default function ProductPage({
               type="button"
               onClick={handleAddToCart}
               disabled={
+                (hasVariants && !selectedVariant) ||
                 isOutOfStock ||
                 (maxQuantity !== null && maxQuantity < minimumOrder)
               }
@@ -497,7 +500,9 @@ export default function ProductPage({
                   : "bg-neutral-900 text-white hover:bg-neutral-700"
               } disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-400`}
             >
-              {isOutOfStock
+              {hasVariants && !selectedVariant
+                ? "Choose an option"
+                : isOutOfStock
                 ? "Out of stock"
                 : added
                   ? "Added to cart"

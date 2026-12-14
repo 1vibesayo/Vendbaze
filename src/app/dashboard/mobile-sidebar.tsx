@@ -29,6 +29,7 @@ import {
   Headset,
 } from "lucide-react";
 import StoreSwitcher from "./store-switcher";
+import DashboardSearch from "./dashboard-search";
 
 type StoreOption = {
   id: string;
@@ -290,6 +291,7 @@ export default function MobileSidebar({
               <>
                 {/* Main navigation */}
                 <nav className="flex-1 overflow-y-auto px-3 py-5">
+                  <DashboardSearch compact onNavigate={closeSidebar} />
                   {navigationGroups.map((group) => (
                     <div
                       key={group.title}
